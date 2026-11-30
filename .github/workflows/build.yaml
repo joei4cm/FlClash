@@ -611,12 +611,12 @@ jobs:
         continue-on-error: true
         with:
           pattern: artifact-macos-amd64-*
-          path: ./dist
-          merge-multiple: true
+          path: ./artifacts
+          merge-multiple: false
       - name: Publish needed flag
         id: publish
         run: |
-          if compgen -G './dist/*macos-amd64*' > /dev/null; then
+          if [[ -d ./artifacts ]] && find ./artifacts -type f -name '*macos-amd64*.dmg' | grep -q .; then
             echo "needed=false" >> "$GITHUB_OUTPUT"
           else
             echo "needed=true" >> "$GITHUB_OUTPUT"
@@ -660,12 +660,12 @@ jobs:
         continue-on-error: true
         with:
           pattern: artifact-macos-amd64-*
-          path: ./dist
-          merge-multiple: true
+          path: ./artifacts
+          merge-multiple: false
       - name: Publish needed flag
         id: publish
         run: |
-          if compgen -G './dist/*macos-amd64*' > /dev/null; then
+          if [[ -d ./artifacts ]] && find ./artifacts -type f -name '*macos-amd64*.dmg' | grep -q .; then
             echo "needed=false" >> "$GITHUB_OUTPUT"
           else
             echo "needed=true" >> "$GITHUB_OUTPUT"
@@ -805,12 +805,12 @@ jobs:
         continue-on-error: true
         with:
           pattern: artifact-macos-arm64-*
-          path: ./dist
-          merge-multiple: true
+          path: ./artifacts
+          merge-multiple: false
       - name: Publish needed flag
         id: publish
         run: |
-          if compgen -G './dist/*macos-arm64*' > /dev/null; then
+          if [[ -d ./artifacts ]] && find ./artifacts -type f -name '*macos-arm64*.dmg' | grep -q .; then
             echo "needed=false" >> "$GITHUB_OUTPUT"
           else
             echo "needed=true" >> "$GITHUB_OUTPUT"
@@ -854,12 +854,12 @@ jobs:
         continue-on-error: true
         with:
           pattern: artifact-macos-arm64-*
-          path: ./dist
-          merge-multiple: true
+          path: ./artifacts
+          merge-multiple: false
       - name: Publish needed flag
         id: publish
         run: |
-          if compgen -G './dist/*macos-arm64*' > /dev/null; then
+          if [[ -d ./artifacts ]] && find ./artifacts -type f -name '*macos-arm64*.dmg' | grep -q .; then
             echo "needed=false" >> "$GITHUB_OUTPUT"
           else
             echo "needed=true" >> "$GITHUB_OUTPUT"
@@ -924,9 +924,12 @@ jobs:
       - name: Download
         uses: actions/download-artifact@v4
         with:
-          path: ./dist/
+          path: ./artifacts
           pattern: artifact-*
-          merge-multiple: true
+          merge-multiple: false
+
+      - name: Stage and verify artifacts
+        run: python3 .github/scripts/stage_artifacts.py stage --artifacts ./artifacts --out ./dist --require-non-empty
 
       - name: Setup Flutter
         uses: subosito/flutter-action@v2
@@ -986,8 +989,7 @@ jobs:
           # Dual-name assets so clients that still embed the tag commit suffix
           # (FlClash-0.9.19_abcdef-…) can verify against SHA256SUMS.
           bash .github/scripts/alias_tag_assets.sh "$TAG" ./dist
-          cd ./dist
-          sha256sum ./* > SHA256SUMS
+          python3 .github/scripts/stage_artifacts.py update-sha256sums --dir ./dist --out ./dist/SHA256SUMS
 
       - name: Release
         if: ${{ env.IS_STABLE == 'true' }}
@@ -1043,17 +1045,17 @@ jobs:
         uses: actions/download-artifact@v4
         continue-on-error: true
         with:
-          path: ./dist/
+          path: ./artifacts/amd64
           pattern: artifact-macos-amd64-*
-          merge-multiple: true
+          merge-multiple: false
 
       - name: Download macOS arm64
         uses: actions/download-artifact@v4
         continue-on-error: true
         with:
-          path: ./dist/
+          path: ./artifacts/arm64
           pattern: artifact-macos-arm64-*
-          merge-multiple: true
+          merge-multiple: false
 
       - name: Attach to release
         if: ${{ env.IS_STABLE == 'true' }}
@@ -1063,26 +1065,33 @@ jobs:
           TAG: ${{ github.ref_name }}
         run: |
           set -euo pipefail
+          python3 .github/scripts/stage_artifacts.py stage \
+            --artifacts ./artifacts/amd64 \
+            --artifacts ./artifacts/arm64 \
+            --out ./dist
           if ! compgen -G './dist/*macos-amd64*' > /dev/null && \
              ! compgen -G './dist/*macos-arm64*' > /dev/null; then
             echo 'No macOS artifacts; skipping attach (use macos-arm64-attach for arm64).'
             exit 0
           fi
+
+          mkdir -p /tmp/existing
+          gh release download "$TAG" -D /tmp/existing -p manifest.json || true
+          python3 .github/scripts/stage_artifacts.py merge-manifest \
+            --existing /tmp/existing/manifest.json \
+            --incoming ./dist/manifest.json \
+            --out ./dist \
+            --only-if-existing
+
           bash .github/scripts/alias_tag_assets.sh "$TAG" ./dist
           mapfile -t files < <(find ./dist -type f ! -name '.*' | sort)
           printf 'Attaching %s\n' "${files[@]}"
           gh release upload "$TAG" "${files[@]}" --clobber
 
           mkdir -p /tmp/sums
-          if gh release download "$TAG" -D /tmp/sums -p SHA256SUMS; then
-            # Drop both bare and tag-suffixed macOS lines before re-adding.
-            grep -vE 'macos-(amd64|arm64)' /tmp/sums/SHA256SUMS > /tmp/SHA256SUMS || true
-          else
-            : > /tmp/SHA256SUMS
-          fi
-          (
-            cd ./dist
-            sha256sum ./*
-          ) >> /tmp/SHA256SUMS
-          sort -k2 /tmp/SHA256SUMS -o /tmp/SHA256SUMS
+          gh release download "$TAG" -D /tmp/sums -p SHA256SUMS || true
+          python3 .github/scripts/stage_artifacts.py update-sha256sums \
+            --existing /tmp/sums/SHA256SUMS \
+            --dir ./dist \
+            --out /tmp/SHA256SUMS
           gh release upload "$TAG" /tmp/SHA256SUMS --clobber

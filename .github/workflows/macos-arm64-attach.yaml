@@ -24,7 +24,7 @@ concurrency:
 env:
   IS_STABLE: ${{ !contains(inputs.tag, '-') }}
   BRANCH_CACHE: false
-  FLUTTER_VERSION: '3.47.6'
+  FLUTTER_VERSION: '3.50.0'
   GO_VERSION: '1.27.1'
 
 jobs:
@@ -109,7 +109,8 @@ jobs:
       - name: Setup
         env:
           GOPROXY: https://proxy.golang.org,direct
-        run: dart setup.dart macos ${{ env.IS_STABLE == 'true' && '--env stable' || '' }} -v
+          FLUTTER_MACOS_ARM64_ONLY: 'true'
+        run: dart tool/package.dart macos --tag "${{ inputs.tag }}" ${{ env.IS_STABLE == 'true' && '--env stable' || '' }} -v
 
       - name: Upload
         uses: actions/upload-artifact@v4
@@ -132,12 +133,12 @@ jobs:
         continue-on-error: true
         with:
           pattern: artifact-macos-arm64-*
-          path: ./dist
-          merge-multiple: true
+          path: ./artifacts
+          merge-multiple: false
       - name: Publish needed flag
         id: publish
         run: |
-          if compgen -G './dist/*macos-arm64*' > /dev/null; then
+          if [[ -d ./artifacts ]] && find ./artifacts -type f -name '*macos-arm64*.dmg' | grep -q .; then
             echo "Round 1 already has a macOS arm64 DMG"
             echo "needed=false" >> "$GITHUB_OUTPUT"
           else
@@ -179,12 +180,12 @@ jobs:
         continue-on-error: true
         with:
           pattern: artifact-macos-arm64-*
-          path: ./dist
-          merge-multiple: true
+          path: ./artifacts
+          merge-multiple: false
       - name: Publish needed flag
         id: publish
         run: |
-          if compgen -G './dist/*macos-arm64*' > /dev/null; then
+          if [[ -d ./artifacts ]] && find ./artifacts -type f -name '*macos-arm64*.dmg' | grep -q .; then
             echo "needed=false" >> "$GITHUB_OUTPUT"
           else
             echo "needed=true" >> "$GITHUB_OUTPUT"
@@ -218,23 +219,25 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
-        with:
-          ref: ${{ inputs.ref != '' && inputs.ref || inputs.tag }}
 
       - name: Download macOS arm64 artifacts
         uses: actions/download-artifact@v4
         with:
           pattern: artifact-macos-arm64-*
-          path: ./dist
-          merge-multiple: true
+          path: ./artifacts
+          merge-multiple: false
 
-      - name: Require a DMG
+      - name: Stage and verify DMG
         run: |
+          set -euo pipefail
+          python3 .github/scripts/stage_artifacts.py stage \
+            --artifacts ./artifacts \
+            --out ./dist \
+            --require-non-empty
           mapfile -t files < <(find ./dist -type f ! -name '.*' | sort)
           printf 'Found:\n'
           printf '  %s\n' "${files[@]}"
-          test "${#files[@]}" -gt 0
-          compgen -G './dist/*macos-arm64*' > /dev/null
+          compgen -G './dist/*macos-arm64*.dmg' > /dev/null
 
       - name: Attach assets and refresh SHA256SUMS
         if: ${{ env.IS_STABLE == 'true' }}
@@ -244,22 +247,25 @@ jobs:
           TAG: ${{ inputs.tag }}
         run: |
           set -euo pipefail
+          mkdir -p /tmp/existing
+          gh release download "$TAG" -D /tmp/existing -p manifest.json || true
+          python3 .github/scripts/stage_artifacts.py merge-manifest \
+            --existing /tmp/existing/manifest.json \
+            --incoming ./dist/manifest.json \
+            --out ./dist \
+            --only-if-existing
+
           bash .github/scripts/alias_tag_assets.sh "$TAG" ./dist
           mapfile -t files < <(find ./dist -type f ! -name '.*' | sort)
           printf 'Attaching %s\n' "${files[@]}"
           gh release upload "$TAG" "${files[@]}" --clobber
 
           mkdir -p /tmp/sums
-          if gh release download "$TAG" -D /tmp/sums -p SHA256SUMS; then
-            grep -v 'macos-arm64' /tmp/sums/SHA256SUMS > /tmp/SHA256SUMS || true
-          else
-            : > /tmp/SHA256SUMS
-          fi
-          (
-            cd ./dist
-            sha256sum ./*
-          ) >> /tmp/SHA256SUMS
-          sort -k2 /tmp/SHA256SUMS -o /tmp/SHA256SUMS
+          gh release download "$TAG" -D /tmp/sums -p SHA256SUMS || true
+          python3 .github/scripts/stage_artifacts.py update-sha256sums \
+            --existing /tmp/sums/SHA256SUMS \
+            --dir ./dist \
+            --out /tmp/SHA256SUMS
           gh release upload "$TAG" /tmp/SHA256SUMS --clobber
 
           # Drop the capacity warning from the release body once arm64 is present.
