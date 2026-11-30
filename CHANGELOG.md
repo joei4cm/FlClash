@@ -1,5 +1,11 @@
 # Changelog
 
+## v0.9.27 (2026-11-30)
+
+**Bug Fixes**
+
+- **ci** Fix macOS Apple Silicon DMG corruption during release packaging (31826f5)
+
 ## v0.9.26 (2026-11-24)
 
 **Bug Fixes**
