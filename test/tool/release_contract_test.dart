@@ -199,4 +199,71 @@ void main() {
       ]);
     });
   });
+
+  group('release workflow artifacts', () {
+    test('never use merge-multiple: true on download-artifact', () {
+      final workflowDir = Directory(
+        p.join(Directory.current.path, '.github', 'workflows'),
+      );
+      final workflows = workflowDir.listSync().whereType<File>().where(
+        (file) => file.path.endsWith('.yaml') || file.path.endsWith('.yml'),
+      );
+
+      for (final file in workflows) {
+        final workflow = loadYaml(file.readAsStringSync()) as YamlMap;
+        final jobs = workflow['jobs'];
+        if (jobs is! YamlMap) continue;
+        for (final MapEntry(key: jobName, value: job) in jobs.entries) {
+          if (job is! YamlMap) continue;
+          final steps = job['steps'];
+          if (steps is! YamlList) continue;
+          for (final step in steps) {
+            if (step is! YamlMap) continue;
+            final uses = step['uses']?.toString() ?? '';
+            if (!uses.startsWith('actions/download-artifact')) continue;
+            final withMap = step['with'];
+            final mergeMultiple = withMap is YamlMap
+                ? withMap['merge-multiple']
+                : null;
+            expect(
+              mergeMultiple,
+              isNot(isTrue),
+              reason:
+                  '${p.basename(file.path)} job $jobName must not use '
+                  'merge-multiple: true (concurrent extraction corrupts '
+                  'duplicate-runner macOS DMGs)',
+            );
+          }
+        }
+      }
+    });
+
+    test('macos-arm64-attach stays aligned with build.yaml', () {
+      final build = loadYaml(_read('.github/workflows/build.yaml')) as YamlMap;
+      final attachText = _read('.github/workflows/macos-arm64-attach.yaml');
+      final attach = loadYaml(attachText) as YamlMap;
+
+      expect(
+        (attach['env'] as YamlMap)['FLUTTER_VERSION'],
+        (build['env'] as YamlMap)['FLUTTER_VERSION'],
+      );
+      expect(attachText, contains('dart tool/package.dart macos'));
+      expect(attachText, isNot(contains('dart setup.dart')));
+      expect(attachText, contains("FLUTTER_MACOS_ARM64_ONLY: 'true'"));
+    });
+
+    test('stage_artifacts.py unit tests pass', () {
+      final probe = Process.runSync('python3', ['--version']);
+      if (probe.exitCode != 0) return;
+
+      final script = p.join(
+        Directory.current.path,
+        '.github',
+        'scripts',
+        'stage_artifacts_test.py',
+      );
+      final result = Process.runSync('python3', [script]);
+      expect(result.exitCode, 0, reason: '${result.stdout}\n${result.stderr}');
+    });
+  });
 }
