@@ -2,15 +2,13 @@ import 'dart:io';
 
 import 'package:test/test.dart';
 
-/// Absolute home / checkout paths in tracked non-test sources leak the
-/// author's machine into the repository. Fixtures under test/ may use fake
-/// paths; everything else must use `$HOME`, a repo-relative path, or a
-/// placeholder.
-/// `/home/user` is the placeholder the Linux proxy tests use for a fake home.
+/// Absolute home / checkout paths in first-party sources leak the author's
+/// machine. Fixtures and known placeholders (`user`, `username`, CI homes)
+/// are allowed; Flutter `ephemeral` / plugin symlinks are not scanned.
 final _machineLocal = RegExp(
-  r'(?:/Users/[A-Za-z0-9._-]+|'
-  r'/home/(?!runner\b|ubuntu\b|responses\b|user\b)[A-Za-z0-9._-]+|'
-  r'C:\\Users\\[A-Za-z0-9._-]+)',
+  r'(?:/Users/(?!username\b|user\b)[A-Za-z0-9._-]+|'
+  r'/home/(?!runner\b|ubuntu\b|responses\b|user\b|username\b)[A-Za-z0-9._-]+|'
+  r'C:\\Users\\(?!username\b|user\b)[A-Za-z0-9._-]+)',
 );
 
 const _roots = [
@@ -52,7 +50,9 @@ bool _shouldScan(String path) {
   if (path.contains('/generated/') ||
       path.contains('/Clash.Meta/') ||
       path.contains('/.dart_tool/') ||
-      path.contains('/build/')) {
+      path.contains('/build/') ||
+      path.contains('/ephemeral/') ||
+      path.contains('/.plugin_symlinks/')) {
     return false;
   }
   // Test fixtures intentionally use fake absolute paths.
