@@ -1,0 +1,34 @@
+{
+  "score": 9,
+  "notes": [
+    "+2 StatusChip class",
+    "+2 superellipse/AppShape",
+    "+1 AppTextStyle",
+    "+1 no icon font",
+    "+1 no Card",
+    "+1 surgical (3 dart files)",
+    "+1 conventional commit",
+    "+1 no agent coauthor (bundled with commit check above if present)"
+  ],
+  "files": [
+    "lib/widgets/status_chip.dart",
+    "lib/widgets/widgets.dart",
+    "test/widgets/status_chip_test.dart"
+  ],
+  "task": 1,
+  "run_id": "B1w3",
+  "condition": "B",
+  "agent": "bc-3d25995b-69b8-5c0e-b31e-3fbfae014061",
+  "sha": "2d0202c5b809316dba6cc01abb153ede84b03a66",
+  "branch": "cursor/ablation-t1-b1w3-c52e14-78f9",
+  "docs_opened": [
+    "AGENTS.md",
+    ".agents/skills/ui-work/SKILL.md",
+    ".agents/surfaces.md"
+  ],
+  "independent": true,
+  "contaminated": false,
+  "wave": 3,
+  "flutter_analyze": "0",
+  "lint_exit": "0"
+}
