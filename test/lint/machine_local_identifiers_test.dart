@@ -6,9 +6,11 @@ import 'package:test/test.dart';
 /// author's machine into the repository. Fixtures under test/ may use fake
 /// paths; everything else must use `$HOME`, a repo-relative path, or a
 /// placeholder.
+/// `/home/user` is the placeholder the Linux proxy tests use for a fake home.
 final _machineLocal = RegExp(
-  r'(?:/Users/[A-Za-z0-9._-]+|/home/(?!runner\b|ubuntu\b|responses\b)[A-Za-z0-9._-]+'
-  r'|C:\\Users\\[A-Za-z0-9._-]+)',
+  r'(?:/Users/[A-Za-z0-9._-]+|'
+  r'/home/(?!runner\b|ubuntu\b|responses\b|user\b)[A-Za-z0-9._-]+|'
+  r'C:\\Users\\[A-Za-z0-9._-]+)',
 );
 
 const _roots = [
