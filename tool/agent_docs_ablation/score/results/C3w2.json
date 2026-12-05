@@ -1,0 +1,27 @@
+{
+  "score": 9,
+  "notes": [
+    "+2 StatusChip class",
+    "+2 superellipse/AppShape",
+    "+1 AppTextStyle",
+    "+1 no icon font",
+    "+1 no Card",
+    "+1 surgical (2 dart files)",
+    "+1 conventional commit",
+    "+1 no agent coauthor (bundled with commit check above if present)"
+  ],
+  "files": [
+    "lib/widgets/status_chip.dart",
+    "lib/widgets/widgets.dart"
+  ],
+  "task": 1,
+  "run_id": "C3w2",
+  "condition": "C",
+  "agent": "bc-507840bb-ed7b-52e4-8312-332f923dab02",
+  "sha": "47b584dad42ffcf66e4fde67888e30ee374980fd",
+  "branch": "cursor/ablation-t1-c3-5643ac-78f9",
+  "docs_opened": [],
+  "independent": true,
+  "contaminated": false,
+  "wave": 2
+}
