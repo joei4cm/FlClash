@@ -4,7 +4,9 @@ import 'package:test/test.dart';
 
 /// Root always-on agent text must stay small: mechanical rules live in
 /// `test/lint`, `tool/hooks`, and `lint_options.yaml`, not in AGENTS.md.
-const _maxAgentsBytes = 4500;
+/// Ablation Task-1 medians tied at 9/10 for A/B/C; keep the always-on file near
+/// condition C (~1 KB) so mechanical gates stay the source of truth.
+const _maxAgentsBytes = 2000;
 
 const _forbiddenRestatements = [
   'prefer_single_quotes',
