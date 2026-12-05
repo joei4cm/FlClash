@@ -21,9 +21,7 @@ void main() {
       for (final match in _asyncDispose.allMatches(source)) {
         final line =
             '\n'.allMatches(source.substring(0, match.start)).length + 1;
-        offenders.add(
-          '${entity.path}:$line — dispose must not be async',
-        );
+        offenders.add('${entity.path}:$line — dispose must not be async');
       }
       // Only flag await-before-super inside a dispose method body.
       for (final disposeMatch in RegExp(
@@ -54,9 +52,7 @@ void main() {
           final line =
               '\n'.allMatches(source.substring(0, disposeMatch.start)).length +
               1;
-          offenders.add(
-            '${entity.path}:$line — await before super.dispose()',
-          );
+          offenders.add('${entity.path}:$line — await before super.dispose()');
         }
       }
     }

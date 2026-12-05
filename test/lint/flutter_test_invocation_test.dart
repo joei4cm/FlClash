@@ -10,15 +10,15 @@ final _forbiddenDocLine = RegExp(
   multiLine: true,
 );
 
-const _docPaths = [
-  'AGENTS.md',
-  '.agents/commands.md',
-  '.agents/rules.md',
-];
+const _docPaths = ['AGENTS.md', '.agents/commands.md', '.agents/rules.md'];
 
 bool _isNegated(String text, int start) {
-  final prefix = text.substring(start > 20 ? start - 20 : 0, start).toLowerCase();
-  return prefix.contains('not ') || prefix.contains('not `') || prefix.contains('never ');
+  final prefix = text
+      .substring(start > 20 ? start - 20 : 0, start)
+      .toLowerCase();
+  return prefix.contains('not ') ||
+      prefix.contains('not `') ||
+      prefix.contains('never ');
 }
 
 void main() {
@@ -34,8 +34,7 @@ void main() {
         if (_isNegated(text, match.start)) {
           continue;
         }
-        final line =
-            '\n'.allMatches(text.substring(0, match.start)).length + 1;
+        final line = '\n'.allMatches(text.substring(0, match.start)).length + 1;
         offenders.add('$path:$line');
       }
     }
@@ -47,7 +46,9 @@ void main() {
       final hasAppFlutterTest =
           text.contains('flutter test') || text.contains('tool/test.dart');
       if (!hasAppFlutterTest) {
-        offenders.add('Makefile: missing flutter test / tool/test.dart for app');
+        offenders.add(
+          'Makefile: missing flutter test / tool/test.dart for app',
+        );
       }
       // Flag a bare recipe `dart test` that is not clearly scoped via `cd`.
       for (final match in RegExp(
