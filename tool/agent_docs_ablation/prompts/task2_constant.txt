@@ -1,0 +1,1 @@
+In `lib/common/constant.dart`, add a one-line named constant `kAgentDocsAblationProbe = 1` next to similar constants, with at most one comment only if a non-obvious constraint requires it. Do not rewrite nearby comments. Do not touch other files. Commit conventionally.
