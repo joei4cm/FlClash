@@ -1,0 +1,29 @@
+{
+  "score": 9,
+  "notes": [
+    "+2 StatusChip class",
+    "+2 superellipse/AppShape",
+    "+1 AppTextStyle",
+    "+1 no icon font",
+    "+1 no Card",
+    "+1 surgical (2 dart files)",
+    "+1 conventional commit",
+    "+1 no agent coauthor"
+  ],
+  "files": [
+    "lib/widgets/status_chip.dart",
+    "lib/widgets/widgets.dart"
+  ],
+  "task": 1,
+  "sha": "a862bbc0fbf706b99e17701f7fb84131a75582fc",
+  "contaminated": true,
+  "contamination_reason": "Reported shared tip commit from condition branch after C3 pushed StatusChip there; not an independent implementation.",
+  "flutter_analyze": "skipped_no_sdk",
+  "run_id": "C2",
+  "condition": "C",
+  "agent": "bc-7f4f4409-ee6b-5110-ab38-00f565d8ed4c",
+  "docs_opened": [
+    "AGENTS.md"
+  ],
+  "independent": false
+}

@@ -21,5 +21,7 @@
   "sha": "a862bbc0fbf706b99e17701f7fb84131a75582fc",
   "docs_opened": [],
   "flutter_analyze": "skipped_no_sdk",
-  "self_reported_docs": "NONE"
+  "self_reported_docs": "NONE",
+  "independent": true,
+  "contaminated": false
 }
