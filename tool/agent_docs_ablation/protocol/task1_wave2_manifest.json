@@ -1,0 +1,62 @@
+{
+  "task": 1,
+  "wave": 2,
+  "reason": "Wave 1 contaminated shared condition branches; require unique per-replicate branches",
+  "pre_registered_prune_rule": "drop larger text unless median beats smaller by >= 2.0 points",
+  "runs": [
+    {
+      "id": "A1w2",
+      "condition": "A",
+      "base_branch": "cursor/ablation-cond-a-78f9",
+      "agent": "bc-447abf13-ee0e-54e2-aaae-b054ae04a521"
+    },
+    {
+      "id": "A2w2",
+      "condition": "A",
+      "base_branch": "cursor/ablation-cond-a-78f9",
+      "agent": "bc-00b2956f-c7cd-591b-8b57-6ec704a3af72"
+    },
+    {
+      "id": "A3w2",
+      "condition": "A",
+      "base_branch": "cursor/ablation-cond-a-78f9",
+      "agent": "bc-9bcd432e-d383-5572-9aee-a6d29dae7c7b"
+    },
+    {
+      "id": "B1w2",
+      "condition": "B",
+      "base_branch": "cursor/ablation-cond-b-78f9",
+      "agent": "bc-74f05999-f1fe-5527-9bb6-73104cd6aefe"
+    },
+    {
+      "id": "B2w2",
+      "condition": "B",
+      "base_branch": "cursor/ablation-cond-b-78f9",
+      "agent": "bc-0cfd10b9-b2ee-5b52-91ef-385435f782ba"
+    },
+    {
+      "id": "B3w2",
+      "condition": "B",
+      "base_branch": "cursor/ablation-cond-b-78f9",
+      "agent": "bc-04be9189-f66e-52e3-bf2a-ea8cd6860e09"
+    },
+    {
+      "id": "C1w2",
+      "condition": "C",
+      "base_branch": "cursor/ablation-cond-c-78f9",
+      "agent": "bc-ca6bab49-190e-5f17-8237-d52cefb78529"
+    },
+    {
+      "id": "C2w2",
+      "condition": "C",
+      "base_branch": "cursor/ablation-cond-c-78f9",
+      "agent": "bc-d827f98b-5523-575d-93f0-5a85f8f8eea4"
+    },
+    {
+      "id": "C3w2",
+      "condition": "C",
+      "base_branch": "cursor/ablation-cond-c-78f9",
+      "agent": "bc-507840bb-ed7b-52e4-8312-332f923dab02"
+    }
+  ]
+}
