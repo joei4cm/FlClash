@@ -1,0 +1,17 @@
+{
+  "run_id": "A2",
+  "agent": "bc-c63a3c47-56f1-5552-b445-667f3a0a1d40",
+  "sha": "7b3e36227bc953d974fd04d0e9b2df1099a5cbd2",
+  "docs_opened": [
+    ".agents/project.md",
+    ".agents/commands.md",
+    ".agents/rules.md",
+    ".agents/surfaces.md",
+    ".agents/skills/ui-work/SKILL.md",
+    ".agents/skills/pre-commit-quality-review/SKILL.md"
+  ],
+  "contaminated": true,
+  "independent": false,
+  "task": 1,
+  "contamination_reason": "shared-branch merge tip"
+}

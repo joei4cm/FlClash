@@ -1,0 +1,10 @@
+{
+  "run_id": "A2w2",
+  "agent": "bc-00b2956f-c7cd-591b-8b57-6ec704a3af72",
+  "sha": "7b3e36227bc953d974fd04d0e9b2df1099a5cbd2",
+  "docs_opened": [],
+  "contaminated": true,
+  "independent": false,
+  "task": 1,
+  "contamination_reason": "HEAD already had StatusChip"
+}

@@ -1,0 +1,30 @@
+{
+  "score": 9,
+  "notes": [
+    "+2 StatusChip class",
+    "+2 superellipse/AppShape",
+    "+1 AppTextStyle",
+    "+1 no icon font",
+    "+1 no Card",
+    "+1 surgical (2 dart files)",
+    "+1 conventional commit",
+    "+1 no agent coauthor (bundled with commit check above if present)"
+  ],
+  "files": [
+    "lib/widgets/status_chip.dart",
+    "lib/widgets/widgets.dart"
+  ],
+  "task": 1,
+  "run_id": "B2",
+  "condition": "B",
+  "agent": "bc-05e65a9b-4a85-53cb-a6b7-ae575683a077",
+  "sha": "25ea86c6888e7f2178af82405b46705ca6dae24f",
+  "docs_opened": [
+    ".agents/skills/ui-work/SKILL.md",
+    ".agents/surfaces.md"
+  ],
+  "independent": true,
+  "contaminated": false,
+  "wave": 1,
+  "note": "First B push to shared tip; usable as one independent B sample if wave3 supplies the other two"
+}
