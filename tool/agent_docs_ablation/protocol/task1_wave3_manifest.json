@@ -1,0 +1,20 @@
+{
+  "task": 1,
+  "wave": 3,
+  "base": "cursor/ablation-frozen-{a,b}-78f9 (immutable)",
+  "runs": [
+    {"id": "A1w3", "condition": "A", "agent": "bc-77b7cb4f-07bb-5e4b-b758-a7587d827eca"},
+    {"id": "A2w3", "condition": "A", "agent": "bc-acbb09c3-8c7f-5108-b02e-938c9d5de65d"},
+    {"id": "A3w3", "condition": "A", "agent": "bc-11ad94ce-da0f-5368-8337-ea1391fe16fd"},
+    {"id": "B1w3", "condition": "B", "agent": "bc-3d25995b-69b8-5c0e-b31e-3fbfae014061"},
+    {"id": "B2w3", "condition": "B", "agent": "bc-37f23d6d-3e27-5eb4-aa3e-f7ed4ae9b35b"},
+    {"id": "B3w3", "condition": "B", "agent": "bc-0120b0fd-d84a-57ed-b9d5-250b50d4ae0a"}
+  ],
+  "partial_scorecard": {
+    "C_wave2_scores": [9, 9, 9],
+    "C_median": 9,
+    "C_docs_opened": "NONE for all three independent replicates",
+    "B2_wave1_score": 9,
+    "A_early_premerge_score": 9
+  }
+}

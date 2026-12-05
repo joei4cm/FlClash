@@ -1,0 +1,15 @@
+{
+  "run_id": "A_shared_50781624",
+  "condition": "A",
+  "sha": "507816247f433e34cac7f9604182adaccb1848d6",
+  "score": 9,
+  "independent": false,
+  "contaminated": true,
+  "contamination_reason": "Pushed to shared condition branch; replicate identity ambiguous until transcripts land",
+  "files": [
+    "lib/widgets/status_chip.dart",
+    "lib/widgets/widgets.dart",
+    "test/widgets/status_chip_test.dart"
+  ],
+  "task": 1
+}

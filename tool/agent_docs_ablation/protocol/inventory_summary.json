@@ -1,0 +1,83 @@
+{
+  "total_files": 18,
+  "total_bytes": 427423,
+  "files": [
+    {
+      "path": ".agents/agent-config.md",
+      "bytes": 5143
+    },
+    {
+      "path": ".agents/architecture.md",
+      "bytes": 202036
+    },
+    {
+      "path": ".agents/commands.md",
+      "bytes": 28135
+    },
+    {
+      "path": ".agents/flutter-upgrade.md",
+      "bytes": 10871
+    },
+    {
+      "path": ".agents/ios-measurements.md",
+      "bytes": 40929
+    },
+    {
+      "path": ".agents/project.md",
+      "bytes": 5282
+    },
+    {
+      "path": ".agents/rules.md",
+      "bytes": 62847
+    },
+    {
+      "path": ".agents/setting-changes.md",
+      "bytes": 13136
+    },
+    {
+      "path": ".agents/skills/core-platform/SKILL.md",
+      "bytes": 4364
+    },
+    {
+      "path": ".agents/skills/localization/SKILL.md",
+      "bytes": 2487
+    },
+    {
+      "path": ".agents/skills/pre-commit-quality-review/SKILL.md",
+      "bytes": 6734
+    },
+    {
+      "path": ".agents/skills/ui-performance/SKILL.md",
+      "bytes": 7002
+    },
+    {
+      "path": ".agents/skills/ui-work/SKILL.md",
+      "bytes": 11846
+    },
+    {
+      "path": ".agents/surfaces.md",
+      "bytes": 21410
+    },
+    {
+      "path": ".claude/settings.json",
+      "bytes": 377
+    },
+    {
+      "path": ".codex/config.toml",
+      "bytes": 200
+    },
+    {
+      "path": "AGENTS.md",
+      "bytes": 4341
+    },
+    {
+      "path": "plugins/rust_api/CLAUDE.md",
+      "bytes": 283
+    }
+  ],
+  "conditions": {
+    "A_full_bytes": 427423,
+    "B_domain_bytes": 57639,
+    "C_minimal_bytes": 1882
+  }
+}
