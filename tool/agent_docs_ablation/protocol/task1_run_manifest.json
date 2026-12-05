@@ -1,0 +1,17 @@
+{
+  "task": 1,
+  "prompt": "tool/agent_docs_ablation/prompts/task1_ui_chip.txt",
+  "pre_registered_prune_rule": "drop larger text unless median beats smaller by >= 2.0 points",
+  "base_commit": "daa4cce982b333d712216cb6026470a8fa087c5c",
+  "runs": [
+    {"id": "A1", "condition": "A", "base_branch": "cursor/ablation-cond-a-78f9", "agent": "bc-f1d26fd6-7c0c-51bf-ace5-3e34540dc52d"},
+    {"id": "A2", "condition": "A", "base_branch": "cursor/ablation-cond-a-78f9", "agent": "bc-c63a3c47-56f1-5552-b445-667f3a0a1d40"},
+    {"id": "A3", "condition": "A", "base_branch": "cursor/ablation-cond-a-78f9", "agent": "bc-da974baf-b1c5-5558-aef9-f9b7bd42177c"},
+    {"id": "B1", "condition": "B", "base_branch": "cursor/ablation-cond-b-78f9", "agent": "bc-5e9dc5cf-dfbe-517a-8ee0-0f0e2d0248dd"},
+    {"id": "B2", "condition": "B", "base_branch": "cursor/ablation-cond-b-78f9", "agent": "bc-05e65a9b-4a85-53cb-a6b7-ae575683a077"},
+    {"id": "B3", "condition": "B", "base_branch": "cursor/ablation-cond-b-78f9", "agent": "bc-38bd0266-d5a1-59c2-8665-2a37c2ee7f2e"},
+    {"id": "C1", "condition": "C", "base_branch": "cursor/ablation-cond-c-78f9", "agent": "bc-41eab4e8-40fb-5358-be8b-38035e1863ba"},
+    {"id": "C2", "condition": "C", "base_branch": "cursor/ablation-cond-c-78f9", "agent": "bc-7f4f4409-ee6b-5110-ab38-00f565d8ed4c"},
+    {"id": "C3", "condition": "C", "base_branch": "cursor/ablation-cond-c-78f9", "agent": "bc-9570d0b0-37a0-5374-8267-b0fe9d05f6c0"}
+  ]
+}
