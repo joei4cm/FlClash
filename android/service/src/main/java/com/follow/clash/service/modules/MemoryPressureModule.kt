@@ -11,7 +11,7 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
 
-internal const val MEMORY_POLL_INTERVAL_MS = 15_000L
+internal const val MEMORY_POLL_INTERVAL_MS = 30_000L
 
 // Stands in for the running trim levels Android 14 stopped delivering.
 internal class MemoryPressureModule(

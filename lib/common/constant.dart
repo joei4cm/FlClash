@@ -201,17 +201,20 @@ const profilesStoreKey = PageStorageKey<String>('profiles');
 
 const defaultPrimaryColor = 0xFF007AFF;
 
-const maxLogsLength = 1500;
-const maxRequestsLength = 1000;
-const maxDnsQueriesLength = 1500;
+/// Live UI retention caps. Keep these tight: each row holds decoded payloads
+/// and the paused buffers are 2× while the user is scrolled away from the tip.
+const maxLogsLength = 1000;
+const maxRequestsLength = 750;
+const maxDnsQueriesLength = 1000;
 const pausedMaxLogsLength = maxLogsLength * 2;
+const pausedMaxRequestsLength = maxRequestsLength * 2;
 const pausedMaxDnsQueriesLength = maxDnsQueriesLength * 2;
 
 /// Newest open connections kept in the live UI. The Core snapshot can be
 /// larger; the dashboard count still reports the full total.
-const maxLiveConnectionsLength = 800;
+const maxLiveConnectionsLength = 500;
 
-const trafficSampleLength = 30;
+const trafficSampleLength = 24;
 
 // iOS 27's system colors but the deeper blue of earlier iOS, in the order of the
 // macOS accent colors.
