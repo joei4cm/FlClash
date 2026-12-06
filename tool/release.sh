@@ -7,7 +7,9 @@ cd "$root"
 
 mode=""
 want_version=""
+rebuild=0
 do_push=0
+remote=origin
 assume_yes=0
 dry_run=0
 skip_geo=0
@@ -23,8 +25,11 @@ Usage: tool/release.sh <pre|stable> [options]
 Options:
   --version X.Y.Z    Target app version. Defaults to the pubspec version,
                      bumping the patch when that version is already tagged.
+  --rebuild          With pre: tag vX.Y.Z-pre.N+M, rebuilding the newest
+                     prerelease N instead of starting N+1.
   --push             Push the branch and the tag once the local steps pass.
-  --yes              Skip the confirmation prompt.
+  --remote NAME      Remote to push to (default origin).
+  --yes              Skip the confirmation prompt and the changelog pause.
   --dry-run          Report the plan and exit without changing anything.
   --skip-geo         Do not refresh MMDB/ASN/GEOIP/GEOSITE before tagging.
   -h, --help         Show this help.
@@ -51,7 +56,13 @@ while (($#)); do
       want_version="$1"
       ;;
     --version=*) want_version="${1#*=}" ;;
+    --rebuild) rebuild=1 ;;
     --push) do_push=1 ;;
+    --remote)
+      shift || die "--remote needs a value"
+      remote="$1"
+      ;;
+    --remote=*) remote="${1#*=}" ;;
     --yes | -y) assume_yes=1 ;;
     --dry-run) dry_run=1 ;;
     --skip-geo) skip_geo=1 ;;
@@ -122,17 +133,23 @@ if [[ "$mode" == "pre" ]]; then
     sort -n | tail -1)"
   tag="v$version-pre.$(((${last:-0}) + 1))"
 else
+  ((rebuild == 0)) || die "--rebuild only applies to pre"
   tag="v$version"
+fi
+
+rewritten=""
+if ((bumped)) && [[ "$mode" == "stable" ]]; then
+  rewritten=' (pubspec will be rewritten)'
 fi
 
 echo
 echo "mode      : $mode"
 echo "branch    : $branch"
-echo "version   : $current -> $version$([[ $bumped == 1 ]] && echo ' (pubspec will be rewritten)')"
+echo "version   : $current -> $version$rewritten"
 echo "tag       : $tag"
-if [[ "$mode" == "pre" ]]; then
+if [[ "$mode" != "stable" ]]; then
   echo "changelog : rendered by CI from build --unreleased; nothing committed"
-  echo "publishes : build artifacts + Telegram only, no GitHub release"
+  echo "publishes : GitHub prerelease with artifacts and SHA256SUMS, Telegram link"
 else
   echo "changelog : CHANGELOG.md + changelog.json regenerated and committed"
   echo "publishes : GitHub release with artifacts and SHA256SUMS"
@@ -142,7 +159,7 @@ if ((skip_geo)); then
 else
   echo "geo       : refresh MMDB/ASN/GEOIP/GEOSITE from MetaCubeX latest"
 fi
-echo "push      : $([[ $do_push == 1 ]] && echo yes || echo 'no (printed at the end)')"
+echo "push      : $([[ $do_push == 1 ]] && echo "yes, to $remote" || echo 'no (printed at the end)')"
 echo
 
 committed=0
@@ -156,14 +173,14 @@ if ((bumped)); then
   sed -i.bak "s/^version: [0-9]*\.[0-9]*\.[0-9]*/version: $version/" pubspec.yaml
   rm -f pubspec.yaml.bak
 fi
-tool/bump_version.sh minor
 
 echo "--- release notes for $tag ---"
-if dart run tool/changelog.dart build --unreleased >/dev/null 2>&1; then
+if build_error="$(dart run tool/changelog.dart build --unreleased 2>&1 >/dev/null)"; then
   dart run tool/changelog.dart render release 2>/dev/null |
     sed -n '/changelog:begin/,/changelog:end/p' | sed '1d;$d'
 else
-  echo "(preview unavailable: 'build --unreleased' found nothing to collect)"
+  echo "(preview unavailable: 'build --unreleased' failed)"
+  printf '%s\n' "$build_error" | sed 's/^/  /'
 fi
 git checkout -- changelog.json 2>/dev/null || true
 echo "--- end of notes ---"
@@ -200,6 +217,21 @@ fi
 
 if [[ "$mode" == "stable" ]]; then
   dart run tool/changelog.dart release --version "$version"
+  if ((assume_yes == 0)); then
+    echo
+    echo "changelog.json now holds the $tag notes. Edit their wording, merge"
+    echo "entries with \"merges\" or leave commits out with \"omit\" (see"
+    echo ".agents/commands.md), then press Enter; Ctrl-C undoes the release."
+    while true; do
+      read -r <"/dev/tty" || die "no answer read; pass --yes to run unattended"
+      dart run tool/changelog.dart markdown &&
+        dart run tool/changelog.dart verify &&
+        break
+      echo "Fix changelog.json, then press Enter again; Ctrl-C undoes the release."
+    done
+  else
+    dart run tool/changelog.dart verify
+  fi
   echo
   git --no-pager diff --stat -- CHANGELOG.md changelog.json pubspec.yaml assets/data
   echo
@@ -221,11 +253,11 @@ git tag "$tag"
 echo "tagged $tag at $(git rev-parse --short HEAD)"
 
 if ((do_push)); then
-  git push origin "$branch"
-  git push origin "$tag"
-  echo "pushed $branch and $tag"
+  git push "$remote" "$branch"
+  git push "$remote" "$tag"
+  echo "pushed $branch and $tag to $remote"
 else
   echo
   echo "Nothing was pushed. To publish:"
-  echo "  git push origin $branch && git push origin $tag"
+  echo "  git push $remote $branch && git push $remote $tag"
 fi

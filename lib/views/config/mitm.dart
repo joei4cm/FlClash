@@ -10,7 +10,6 @@ import 'package:fl_clash/models/models.dart';
 import 'package:fl_clash/plugins/app.dart';
 import 'package:fl_clash/providers/app.dart';
 import 'package:fl_clash/providers/config.dart';
-import 'package:fl_clash/providers/database.dart';
 import 'package:fl_clash/providers/mitm.dart';
 import 'package:fl_clash/state.dart';
 import 'package:fl_clash/ui/icons/icons.dart';
@@ -59,8 +58,16 @@ class _MitmOptionsViewState extends ConsumerState<MitmOptionsView> {
     super.initState();
     // The user may come back from installing the certificate in Settings.
     _lifecycle = AppLifecycleListener(onResume: _checkTrust);
-    _checkTrust();
   }
+
+  @override
+  void didSettleRoute() => unawaited(
+    whenNothingAnimates().then((_) {
+      if (mounted) {
+        _checkTrust();
+      }
+    }),
+  );
 
   @override
   void dispose() {

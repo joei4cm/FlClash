@@ -6,8 +6,8 @@
   <title>FlClash – Clash Meta (mihomo) proxy client for Android, Windows, macOS and Linux</title>
   <meta name="description" content="FlClash is a free, open-source Clash Meta (mihomo) proxy client for Android, Windows, macOS and Linux, with rule routing, TUN mode and subscription import. No ads.">
   <meta name="color-scheme" content="light dark">
-  <meta name="theme-color" content="#f3efea" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#181617" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#efedf0" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#131315" media="(prefers-color-scheme: dark)">
   <meta property="og:type" content="website">
   <meta property="og:title" content="FlClash">
   <meta property="og:description" content="A multi-platform proxy client based on Clash Meta (mihomo). Simple to use, open source and ad-free.">
@@ -15,6 +15,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="icon.png">
+  <link rel="preload" href="assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/style.css">
   <script>
     (function () {
@@ -22,8 +23,6 @@
       var page = root.dataset.pageLang;
       var lang = null;
       try {
-        var theme = localStorage.getItem('flclash.theme');
-        if (theme === 'light' || theme === 'dark') root.dataset.theme = theme;
         lang = localStorage.getItem('flclash.lang');
       } catch (e) {}
       if (page === 'zh') return;
@@ -75,55 +74,42 @@
         </button>
       </div>
     </div>
-    <span class="nav-progress" aria-hidden="true"></span>
   </header>
 
-  <main id="top">
-    <section class="hero">
-      <canvas class="field" id="field" aria-hidden="true"></canvas>
-      <div class="wrap">
-        <a class="eyebrow" id="hero-release" href="#changelog">
-          <span class="pulse" aria-hidden="true"></span>
-          <span id="hero-release-text" data-i18n="heroReleaseLoading">Latest release</span>
-          <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </a>
-
-        <div class="hero-grid">
-          <div class="hero-copy">
-            <h1 class="display">
-              <span class="line word" id="wordmark">FlClash</span>
-              <span class="line second" id="tagline"><span class="for" data-i18n="heroFor">for</span> <button class="reel" id="reel" type="button" aria-label="Switch platform"><span class="reel-track" id="reel-track" aria-hidden="true"><span>Android</span><span>Windows</span><span>macOS</span><span>Linux</span></span><span class="sr" id="reel-current">Android</span></button></span>
-            </h1>
-            <p class="lede" data-i18n="heroLede">A multi-platform proxy client based on Clash Meta (mihomo). Simple to use, open source and ad-free.</p>
-            <div class="cta">
-              <a class="btn primary" id="cta" href="#download">
-                <span class="ico-clip" aria-hidden="true"><svg class="ico-down" viewBox="0 0 20 20" width="20" height="20"><path d="M10 3.5v11m0 0-4.5-4.5m4.5 4.5 4.5-4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-                <span class="btn-text">
-                  <span id="cta-title" data-i18n="ctaChoose">Choose a download</span>
-                  <span class="btn-sub" id="cta-sub" hidden></span>
-                </span>
-              </a>
-              <a class="btn quiet" href="#download" data-i18n="heroOther">Other platforms</a>
-            </div>
-            <p class="cta-note" id="cta-note" hidden></p>
+  <main class="stage" id="top">
+    <div class="dock" id="dock" aria-hidden="true">
+      <div class="dock-view">
+        <div class="emblem" id="emblem">
+          <div class="emblem-press">
+            <svg class="emblem-shape" viewBox="0 0 1 1"><path id="emblem-path" d="M1 .5A.5 .5 0 1 1 0 .5A.5 .5 0 1 1 1 .5Z"/></svg>
+            <svg class="emblem-glyph" viewBox="0 0 24 24"><path id="emblem-glyph" d="M8.3 5.6 18.8 12 8.3 18.4Z"/></svg>
+            <span class="emblem-count" id="emblem-count"><span>01</span><span>02</span></span>
           </div>
-          <div class="stage" id="stage" aria-hidden="true"></div>
         </div>
-
-        <figure class="preview">
-          <picture>
-            <source id="shot-dark" srcset="preview-dark.png" media="(prefers-color-scheme: dark)">
-            <img class="shot" src="preview.png" width="2400" height="1500" decoding="async" alt="FlClash dashboard on a MacBook and a phone" data-i18n-alt="previewAlt">
-          </picture>
-        </figure>
-
-        <ul class="facts" id="facts">
-          <li><b data-i18n="fact1Title">mihomo core</b><span data-i18n="fact1">Rule routing, proxy groups and TUN mode.</span></li>
-          <li><b data-i18n="fact2Title">Subscriptions</b><span data-i18n="fact2">Import a profile from a subscription link.</span></li>
-          <li><b data-i18n="fact3Title">WebDAV sync</b><span data-i18n="fact3">Back up and restore your data across devices.</span></li>
-          <li><b data-i18n="fact4Title">Open source</b><span data-i18n="fact4">Licensed under GPL-3.0, with no ads.</span></li>
-        </ul>
+        <div class="dock-title">
+          <div class="dock-part"><p class="dock-name" data-i18n="dlTitle">Download</p><p class="dock-sub" id="dock-dl-meta"></p></div>
+          <div class="dock-part"><p class="dock-name" data-i18n="clTitle">Changelog</p><p class="dock-sub" id="dock-cl-meta"></p></div>
+        </div>
       </div>
+    </div>
+
+    <section class="hero" id="hero">
+      <div class="spot" id="spot"></div>
+      <div class="hero-copy" id="hero-copy">
+        <a class="release-tag" id="hero-release" href="#changelog"><span class="latest" data-i18n="clLatest">Latest</span><span id="hero-release-text"></span></a>
+        <h1 class="title">
+          <span class="title-word">FlClash</span>
+          <span class="title-for"><span data-i18n="heroFor">for</span> <span id="hero-platform">Android</span></span>
+        </h1>
+        <p class="lede" data-i18n="heroLede">A multi-platform proxy client based on Clash Meta (mihomo). Simple to use, open source and ad-free.</p>
+        <div class="cta-block">
+          <a class="cta" id="cta" href="#download"><span class="cta-icon"><svg viewBox="0 0 20 20" width="22" height="22" aria-hidden="true"><path d="M10 3.5v11m0 0-4.5-4.5m4.5 4.5 4.5-4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span id="cta-title" data-i18n="ctaChoose">Choose a download</span></a>
+          <p class="cta-sub" id="cta-sub" hidden></p>
+          <p class="cta-note" id="cta-note" hidden></p>
+        </div>
+      </div>
+
+      <p class="scroll-hint" id="scroll-hint" aria-hidden="true"><svg viewBox="0 0 16 16" width="14" height="14"><path d="M8 2.5v11m0 0-4-4m4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="scrollHint">Scroll for downloads and the changelog</span></p>
     </section>
 
     <section class="section wrap" id="download" aria-labelledby="download-title">
@@ -138,65 +124,29 @@
             <a href="https://github.com/joei4cm/FlClash/releases" data-i18n="dlAll">All releases on GitHub</a>
           </p>
         </div>
-        <div class="dl">
-          <div class="seg" id="platform-seg" role="tablist" aria-label="Platform">
-            <span class="seg-ink" aria-hidden="true"></span>
-            <button type="button" role="tab" id="tab-android" data-value="android" aria-controls="panel">Android</button>
-            <button type="button" role="tab" id="tab-windows" data-value="windows" aria-controls="panel">Windows</button>
-            <button type="button" role="tab" id="tab-macos" data-value="macos" aria-controls="panel">macOS</button>
-            <button type="button" role="tab" id="tab-linux" data-value="linux" aria-controls="panel">Linux</button>
-          </div>
-          <div class="panel" id="panel" role="tabpanel">
-            <div class="panel-top">
-              <p class="panel-hint" id="panel-hint"></p>
-              <div class="seg seg-sm" id="arch-seg" role="tablist" aria-label="Architecture" hidden>
-                <span class="seg-ink" aria-hidden="true"></span>
-                <button type="button" role="tab" id="arch-x64" data-value="x64">x64</button>
-                <button type="button" role="tab" id="arch-arm64" data-value="arm64">ARM64</button>
-              </div>
-            </div>
-            <ul class="files" id="files"></ul>
-            <p class="dl-error" id="dl-error" hidden></p>
-            <div class="extras" id="extras"></div>
-          </div>
-        </div>
-      </div>
-    </section>
+      </section>
 
-    <section class="section wrap" id="changelog" aria-labelledby="changelog-title">
-      <div class="rail-grid">
-        <div class="rail rail-sticky">
-          <p class="kicker" aria-hidden="true"><span class="cap"></span>02</p>
-          <h2 id="changelog-title" data-i18n="clTitle">Changelog</h2>
+      <section class="part" id="changelog" aria-labelledby="changelog-title">
+        <div class="part-head">
+          <h2 class="headline" id="changelog-title" data-i18n="clTitle">Changelog</h2>
           <p class="section-sub" id="cl-meta"></p>
-          <label class="search" for="cl-search">
-            <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><circle cx="9" cy="9" r="5.75" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="m13.25 13.25 3.5 3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
-            <input id="cl-search" type="search" autocomplete="off" spellcheck="false" placeholder="Search changes or versions" data-i18n-placeholder="clSearch">
-            <kbd aria-hidden="true">/</kbd>
-          </label>
-          <p class="cl-status" id="cl-status" aria-live="polite"></p>
         </div>
-        <div class="cl">
-          <div class="timeline" id="timeline"></div>
-          <button class="more" id="cl-more" type="button" hidden></button>
-        </div>
-      </div>
-    </section>
+        <label class="search" for="cl-search">
+          <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="9" cy="9" r="5.75" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="m13.25 13.25 3.5 3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+          <input id="cl-search" type="search" autocomplete="off" spellcheck="false" placeholder="Search changes or versions" data-i18n-placeholder="clSearch">
+          <kbd aria-hidden="true">/</kbd>
+        </label>
+        <p class="cl-status" id="cl-status" aria-live="polite"></p>
+        <div class="timeline" id="timeline"></div>
+        <button class="more" id="cl-more" type="button" hidden></button>
+      </section>
+    </div>
   </main>
 
-  <footer class="foot wrap">
-    <div class="foot-brand">
-      <svg class="glyph" viewBox="0 0 240 240" aria-hidden="true">
-        <g stroke-width="46.32" stroke-linecap="round">
-          <line class="sig sig-3" x1="59.68" y1="100.95" x2="180.02" y2="31.47"/>
-          <line class="sig sig-2" x1="90.56" y1="154.43" x2="150.74" y2="119.69"/>
-        </g>
-        <circle class="sig sig-1" cx="121.44" cy="207.92" r="23.16"/>
-      </svg>
-      <div>
-        <p class="foot-name">FlClash</p>
-        <p class="foot-text"><span data-i18n="footLicense">Free and open source under GPL-3.0.</span> <span data-i18n="footUpdated">This page updates with every release.</span></p>
-      </div>
+  <footer class="foot">
+    <div class="foot-main">
+      <p class="foot-name">FlClash</p>
+      <p class="foot-text"><span data-i18n="footLicense">Free and open source under GPL-3.0.</span> <span data-i18n="footUpdated">This page updates with every release.</span></p>
     </div>
     <nav class="foot-links" aria-label="Links">
       <a href="https://github.com/joei4cm/FlClash">GitHub</a>
@@ -206,7 +156,8 @@
   </footer>
 
   <script src="assets/shared.js"></script>
-  <script src="assets/field.js"></script>
   <script src="assets/app.js"></script>
+  <script src="assets/shapes.js"></script>
+  <script src="assets/scene.js"></script>
 </body>
 </html>

@@ -1,12 +1,9 @@
+import 'package:collection/collection.dart';
 import 'package:fl_clash/common/common.dart';
-import 'package:fl_clash/enum/enum.dart';
 import 'package:fl_clash/models/models.dart';
-import 'package:fl_clash/providers/config.dart';
 import 'package:fl_clash/ui/icons/icons.dart';
 import 'package:fl_clash/widgets/widgets.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'detail_tabs.dart';
 import 'mitm_exchanges.dart';
@@ -42,54 +39,83 @@ List<PopupMenuItem> trackerInfoMenuItems(
 }) {
   final appLocalizations = context.appLocalizations;
   final metadata = trackerInfo.metadata;
-  final destination = _endpointText(
+  final destination = trackerEndpointText(
     metadata.destinationIP,
     metadata.destinationPort,
   );
-  Future<void> copy(String text) async {
-    await Clipboard.setData(ClipboardData(text: text));
-    dialogs.showBanner(currentAppLocalizations.copySuccess);
-  }
-
+  final menuActions = TrackerMenuScope.of(context);
+  final close = onClose ?? menuActions?.close;
+  final onlyApp = menuActions?.onlyApp;
+  final hideHost = menuActions?.hideHost;
+  // The row that opened the menu can leave the list before its sheet opens.
+  final formHost = Navigator.of(context).overlay!.context;
   return [
-    if (metadata.host.isNotEmpty)
-      PopupMenuItem(
-        glyph: AppGlyphs.copy,
-        label: appLocalizations.copyHost,
-        onPressed: () => copy(metadata.host),
-      ),
-    if (destination.isNotEmpty)
-      PopupMenuItem(
-        glyph: AppGlyphs.copy,
-        label: appLocalizations.copyDestination,
-        onPressed: () => copy(destination),
-      ),
-    if (onClose != null)
+    if (close != null && trackerInfo.isActive)
       PopupMenuItem(
         glyph: AppGlyphs.block,
         label: appLocalizations.closeConnection,
+        danger: true,
+        onPressed: () => close(trackerInfo),
+      ),
+    if (metadata.host.isNotEmpty)
+      copyMenuItem(
+        appLocalizations.copyHost,
+        trackerCopyText(trackerInfo),
         section: const PopupMenuSection(),
-        onPressed: () => onClose(trackerInfo),
+      ),
+    if (metadata.host.isEmpty && destination.isNotEmpty)
+      copyMenuItem(
+        appLocalizations.copyDestination,
+        trackerCopyText(trackerInfo),
+        section: const PopupMenuSection(),
+      ),
+    if (onlyApp != null && metadata.process.isNotEmpty)
+      PopupMenuItem(
+        glyph: AppGlyphs.filter,
+        label: appLocalizations.onlyThisApp,
+        section: const PopupMenuSection(),
+        onPressed: () => onlyApp(trackerInfo),
+      ),
+    if (hideHost != null && trackerInfo.title.isNotEmpty)
+      PopupMenuItem(
+        glyph: AppGlyphs.eyeOff,
+        label: appLocalizations.hideThisHost,
+        section: onlyApp == null || metadata.process.isEmpty
+            ? const PopupMenuSection()
+            : null,
+        onPressed: () => hideHost(trackerInfo),
+      ),
+    if (rsFeature && metadata.mitm)
+      PopupMenuItem(
+        glyph: AppGlyphs.eye,
+        label: appLocalizations.viewHttp,
+        section: const PopupMenuSection(),
+        onPressed: () => showTrackerInfoDetail(
+          formHost,
+          trackerInfo,
+          appLocalizations.details(appLocalizations.connection),
+          opensRequests: true,
+        ),
       ),
   ];
 }
 
 class TrackerInfoItem extends StatelessWidget {
   final TrackerInfo trackerInfo;
-  final bool isLive;
   final ValueChanged<TrackerInfo>? onClose;
   final String detailTitle;
 
-  /// What the detail opens on, where a memoized row outlives its traffic.
+  /// With its latest traffic, which [traffic] tells of.
   final ValueGetter<TrackerInfo>? latest;
+  final Listenable? traffic;
 
   const TrackerInfoItem({
     super.key,
     required this.trackerInfo,
-    this.isLive = false,
     this.onClose,
     required this.detailTitle,
     this.latest,
+    this.traffic,
   });
 
   @override
@@ -108,53 +134,77 @@ class TrackerInfoItem extends StatelessWidget {
     );
   }
 
-  Widget _buildHeader(BuildContext context) {
-    final network = Text(
-      trackerInfo.metadata.network.toUpperCase(),
-      style: AppTextStyle.caption1
-          .of(context, emphasized: true)
-          .copyWith(color: context.colorScheme.onSurfaceVariant),
-    );
-    final mitm = trackerInfo.metadata.mitm;
-    if (!isLive) {
-      return RecordHeader(
-        children: [
-          RecordTimestamp(trackerInfo.start.showFull),
-          network,
-          if (mitm) const RecordLabel(label: 'MITM'),
-        ],
-      );
-    }
-    final color = context.colorScheme.onSurfaceVariant;
-    WidgetSpan arrow(Glyph glyph) => WidgetSpan(
-      alignment: PlaceholderAlignment.middle,
-      child: GlyphIcon(glyph, size: 12, color: color),
-    );
-    return RecordHeader(
-      trailing: Text.rich(
-        TextSpan(
-          children: [
-            arrow(AppGlyphs.arrowUp),
-            TextSpan(
-              text: ' ${(trackerInfo.uploadSpeed ?? 0).traffic.show}/s   ',
-            ),
-            arrow(AppGlyphs.arrowDown),
-            TextSpan(
-              text: ' ${(trackerInfo.downloadSpeed ?? 0).traffic.show}/s',
-            ),
-          ],
-        ),
+  Widget _buildRow(BuildContext context, {required bool selected}) {
+    final colorScheme = context.colorScheme;
+    final metadata = trackerInfo.metadata;
+    final secondary = colorScheme.onSurfaceVariant;
+    final failure = trackerInfo.failure;
+    final row = DecorationListItem(
+      isSelected: selected,
+      leading: TrackerAppWell(trackerInfo: trackerInfo, size: 40),
+      title: Text(
+        metadata.host.isNotEmpty
+            ? metadata.host
+            : trackerEndpointText(
+                metadata.destinationIP,
+                metadata.destinationPort,
+              ),
+        maxLines: 1,
+        overflow: TextOverflow.ellipsis,
+        style: AppTextStyle.subheadline.of(context),
       ),
-      children: [
-        Text(trackerInfo.start.getLastUpdateTimeDesc(context, compact: true)),
-        network,
-        if (mitm) const RecordLabel(label: 'MITM'),
-      ],
+      subtitle: DefaultTextStyle.merge(
+        style: AppTextStyle.caption1
+            .of(context)
+            .toTabular
+            .copyWith(color: secondary),
+        child: failure != null
+            ? RecordLabelLine(
+                labels: trackerLabels(context, trackerInfo),
+                underTitle: true,
+              )
+            : TrackerLifetime(
+                trackerInfo: trackerInfo,
+                builder: (lifetime) => RecordLabelLine(
+                  underTitle: true,
+                  labels: [
+                    if (trackerInfo.chains.lastOrNull case final node?
+                        when node.isNotEmpty)
+                      RecordLabel(label: node),
+                    RecordLabel(label: lifetime),
+                    ...trackerLabels(context, trackerInfo, failure: false),
+                  ],
+                ),
+              ),
+      ),
+      trailing: switch ((traffic, latest)) {
+        (final traffic?, final latest?) => ListenableBuilder(
+          listenable: traffic,
+          builder: (context, _) {
+            final trackerInfo = latest();
+            return MemoBuilder(
+              inputs: [trackerInfo],
+              builder: (_) => TrackerTraffic(trackerInfo: trackerInfo),
+            );
+          },
+        ),
+        _ => TrackerTraffic(trackerInfo: trackerInfo),
+      },
+      onPressed: () =>
+          openTrackerInfo(context, latest?.call() ?? trackerInfo, detailTitle),
+    );
+    return ContextMenuRegion(
+      menuBuilder: (context) => trackerInfoMenuItems(
+        context,
+        latest?.call() ?? trackerInfo,
+        onClose: onClose,
+      ),
+      child: selected ? RecordSelectedRow(child: row) : row,
     );
   }
 }
 
-class _TrackerInfoBody extends StatelessWidget {
+class TrackerTraffic extends StatelessWidget {
   final TrackerInfo trackerInfo;
 
   const _TrackerInfoBody({required this.trackerInfo});
@@ -204,44 +254,24 @@ class _TrackerInfoBody extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colorScheme = context.colorScheme;
-    final styles = RecordTextStyles.of(context);
-    final metadata = trackerInfo.metadata;
-    final rule = trackerInfo.ruleText;
-    final source = [
-      trackerInfo.progressText,
-      _endpointText(metadata.sourceIP, metadata.sourcePort),
-    ].where((text) => text.isNotEmpty).join('  ·  ');
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      spacing: 4,
-      children: [
-        _buildTitle(context, styles),
-        Wrap(
-          spacing: 6,
-          runSpacing: 4,
-          crossAxisAlignment: WrapCrossAlignment.center,
-          children: [
-            if (rule.isNotEmpty) Text(rule, style: styles.secondary),
-            for (final (index, chain) in trackerInfo.chains.reversed.indexed)
-              Row(
-                mainAxisSize: MainAxisSize.min,
-                spacing: 6,
-                children: [
-                  if (index > 0 || rule.isNotEmpty) const RecordArrow(),
-                  Flexible(
-                    child: TonalChip(
-                      label: chain,
-                      color: context.raisedSurfaceLevel.colorOf(colorScheme),
-                      foregroundColor: colorScheme.onSurfaceVariant,
-                      onPressed: () => RecordFilterScope.add(
-                        context,
-                        RecordFilter(RecordFacetKind.proxy, chain),
-                      ),
-                    ),
-                  ),
-                ],
-              ),
-          ],
+    final secondary = colorScheme.onSurfaceVariant;
+    final total = (trackerInfo.upload + trackerInfo.download).traffic.show;
+    final active = trackerInfo.isActive;
+    return PlainTextLines(spacing: 2, [
+      (
+        text: active ? trackerSpeedText(trackerInfo) : total,
+        style: AppTextStyle.footnote
+            .of(context, emphasized: active)
+            .toTabular
+            .copyWith(color: active ? colorScheme.onSurface : secondary),
+      ),
+      if (active)
+        (
+          text: total,
+          style: AppTextStyle.caption2
+              .of(context)
+              .toTabular
+              .copyWith(color: secondary),
         ),
         if (source.isNotEmpty) Text(source, style: styles.secondary),
       ],

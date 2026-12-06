@@ -60,6 +60,9 @@
   "logcat": "Logcat",
   "logcatDesc": "Turning off Logcat hides the logs entry.",
   "autoCheckUpdate": "Auto check for updates",
+  "updateChannel": "Update channel",
+  "updateChannelStable": "Stable",
+  "updateChannelPre": "Prerelease",
   "checkCertificate": "Verify TLS certificates",
   "checkCertificateDesc": "With TLS verification off, subscriptions and backups are open to man-in-the-middle attacks.",
   "accessControl": "Access control",
@@ -156,13 +159,12 @@
   "search": "Search",
   "allowBypass": "Allow apps to bypass VPN",
   "externalController": "External controller",
-  "externalControllerDesc": "The external controller lets you control the core on port 9090.",
+  "externalControllerDesc": "The external controller listens on port 9090.",
   "externalControllerSecret": "External controller secret",
   "ipv6Desc": "IPv6 traffic is received only while IPv6 is on.",
   "app": "App",
   "general": "General",
   "startupAndBackground": "Startup and background",
-  "requestsAndUpdates": "Requests and updates",
   "logsAndDiagnostics": "Logs and diagnostics",
   "userAgent": "User-Agent",
   "unifiedDelay": "Unified delay",
@@ -175,6 +177,126 @@
   "infiniteTime": "Never expires",
   "connections": "Connections",
   "liveConnections": "Live connections",
+  "speed": "Speed",
+  "closeActiveConnections": "Close all active connections",
+  "closeActiveConnectionsTip": "{count, plural, =1{1 active connection will close.} other{{count} active connections will close.}} Apps using them reconnect on their own, though downloads and calls in progress may drop.",
+  "@closeActiveConnectionsTip": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "connectionsAll": "All",
+  "connectionsActive": "Active",
+  "connectionsFailed": "Failed",
+  "connectionsDecrypted": "Decrypted",
+  "connectionRuleGlobal": "Global mode",
+  "connectionRuleNone": "No rule",
+  "failureRefused": "Refused",
+  "failureUnreachable": "Unreachable",
+  "failureDns": "DNS failed",
+  "dnsNoSuchDomain": "No such domain",
+  "dnsServerFailure": "The upstream failed",
+  "dnsRefused": "Refused by the upstream",
+  "dnsTimedOut": "Query timed out",
+  "dnsBlockedByRule": "Blocked by a rule",
+  "failureHandshake": "Handshake failed",
+  "failureOther": "Other error",
+  "connectionClosed": "Closed",
+  "timeline": "Timeline",
+  "connectionInfo": "Info",
+  "decryption": "Decryption",
+  "connectionRuleIndex": "#{number}",
+  "handshake": "Handshake",
+  "now": "Now",
+  "mitmCertificateRefused": "Certificate refused",
+  "connectionEndLocal": "Closed locally",
+  "connectionEndRemote": "Closed by the remote",
+  "connectionEndFinished": "Finished",
+  "connectionEndReset": "Reset",
+  "connectionEndCore": "Closed by the Core",
+  "fakeIpMapping": "fake-ip mapping",
+  "dnsFromHosts": "From hosts",
+  "condition": "Condition",
+  "addCondition": "Add condition",
+  "conditionField": "Field",
+  "conditionContains": "Contains",
+  "conditionEquals": "Equals",
+  "conditionTip": "Conditions on one field match any of them, on different fields all. Search takes the same form, as in host:github.com -app:chrome.",
+  "conditionNotContains": "Excludes",
+  "conditionNotEquals": "Not equal",
+  "editCondition": "Edit condition",
+  "conditionValuesIn": "{field} in the list",
+  "@conditionValuesIn": {
+    "placeholders": {
+      "field": {
+        "type": "String"
+      }
+    }
+  },
+  "conditionShows": "Connections shown: {count}",
+  "@conditionShows": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "conditionRows": "Any in a row, every row",
+  "clearAll": "Clear all",
+  "conditionOr": "or",
+  "selectConnection": "Select a connection",
+  "selectConnectionHint": "Its timeline, HTTP requests and connection details appear here",
+  "selectDnsQuery": "Select a query",
+  "selectDnsQueryHint": "Its answers, upstream and related connections appear here",
+  "relatedConnections": "Related connections",
+  "upstream": "Upstream",
+  "dnsQueryFields": "Query",
+  "dnsQueryAskedBy": "Asked by {initiator}",
+  "@dnsQueryAskedBy": {
+    "placeholders": {
+      "initiator": {
+        "type": "String"
+      }
+    }
+  },
+  "dnsConditionTip": "Conditions on one field match any of them, on different fields all.",
+  "dnsConditionValuesIn": "{field} in the list",
+  "@dnsConditionValuesIn": {
+    "placeholders": {
+      "field": {
+        "type": "String"
+      }
+    }
+  },
+  "dnsConditionShows": "Queries shown: {count}",
+  "@dnsConditionShows": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "connectionPath": "Path",
+  "processPath": "Process path",
+  "proxyNode": "Node",
+  "closingTime": "Closed at",
+  "processUid": "UID {uid}",
+  "@processUid": {
+    "placeholders": {
+      "uid": {
+        "type": "int"
+      }
+    }
+  },
+  "onlyThisApp": "Only this app",
+  "onlyThisDomain": "Only this domain",
+  "hideThisHost": "Hide this host",
+  "copySummary": "Copy summary",
+  "copyDomain": "Copy domain",
+  "copyAnswers": "Copy answers",
+  "viewHttp": "View HTTP",
   "inbound": "Inbound",
   "intranetIP": "Intranet IP",
   "view": "View",
@@ -252,11 +374,10 @@
   "ntpInterval": "Sync interval (minutes)",
   "dialerProxy": "Dialer proxy",
   "writeToSystem": "Write to system",
-  "writeToSystemDesc": "Write to system also sets the system clock; Android ignores it.",
+  "writeToSystemDesc": "Write to system has no effect on Android.",
   "sniffer": "Sniffer",
   "overrideDestination": "Override destination",
   "forceDnsMapping": "Force DNS mapping",
-  "forceDnsMappingDesc": "Force DNS mapping also sniffs connections whose domain came from a DNS mapping.",
   "parsePureIp": "Parse pure IP",
   "forceDomain": "Force domains",
   "forceDomainDesc": "Force domains are sniffed too; other connections that already have a domain are left alone.",
@@ -267,7 +388,7 @@
   "ports": "Ports",
   "overrideEntries": "Override entries",
   "addOverrideEntry": "Add override entry",
-  "dnsOverrideDesc": "Entries added here replace the DNS of every URL and file profile; anything not added keeps the profile's own setting. Custom profiles set their DNS in their content.",
+  "dnsOverrideDesc": "Added entries replace the DNS of URL and file profiles.",
   "settingEntries": "settings",
   "addSettingEntry": "Add setting",
   "profileSettingsDesc": "Applies to this profile only; anything not added uses its default.",
@@ -277,7 +398,7 @@
   "status": "Status",
   "statusDesc": "With DNS off, the system DNS is used.",
   "respectRules": "Respect rules",
-  "respectRulesDesc": "Respect rules routes DNS connections by the rules and needs a Proxy Server Nameserver.",
+  "respectRulesDesc": "Respect rules needs a Proxy Server Nameserver.",
   "dnsMode": "DNS mode",
   "fakeipRange": "Fake-IP range",
   "fakeipFilter": "Fake-IP filter",
@@ -351,7 +472,6 @@
   "iconStylePlain": "Plain",
   "iconStyleHidden": "Hidden",
   "filter": "Filter",
-  "groupBy": "Group by",
   "hideTimeoutProxies": "Hide timed-out proxies",
   "stackMode": "Stack mode",
   "network": "Network",
@@ -750,7 +870,6 @@
   "exitFullScreen": "Exit full screen",
   "torch": "Flashlight",
   "pickFromAlbum": "Choose from album",
-  "closeConnections": "Close connections",
   "scrollToSelected": "Scroll to selected",
   "showMore": "Expand",
   "showLess": "Collapse",
@@ -758,6 +877,12 @@
   "nextMatch": "Next match",
   "clearSearch": "Clear search",
   "noSearchResults": "No matching results",
+  "noActiveConnections": "No active connections",
+  "noFailedConnections": "No failed connections",
+  "noFailedDnsQueries": "No failed DNS queries",
+  "noCachedDnsQueries": "No DNS queries answered from cache",
+  "noFailedHttpRequests": "No failed HTTP requests",
+  "noRewrittenHttpRequests": "No rewritten HTTP requests",
   "showPassword": "Show password",
   "hidePassword": "Hide password",
   "authorize": "Authorize",
@@ -893,7 +1018,7 @@
   "keepAliveIdle": "TCP keep-alive idle",
   "disableKeepAlive": "Disable TCP keep-alive",
   "routingMark": "Routing mark",
-  "strictRouteDesc": "Strict route keeps traffic such as DNS from bypassing TUN, and with IPv6 off it blocks this device's IPv6 connections.",
+  "strictRouteDesc": "With IPv6 off, strict route also blocks this device’s IPv6 connections.",
   "initFailed": "Startup failed",
   "initFailedTip": "FlClash ran into an error while starting and can't continue. Copy the details to report the problem. If it keeps happening, clearing the data usually lets the app start again.",
   "errorDetails": "Error details",
@@ -902,10 +1027,10 @@
   "clearDataFailed": "Couldn't clear the data: {detail}",
   "bypassPrivateRoute": "Bypass private addresses",
   "disableIcmpForwarding": "Disable ICMP forwarding",
-  "disableIcmpForwardingDesc": "With ICMP forwarding disabled, TUN answers ping itself, so ping no longer shows the real latency.",
+  "disableIcmpForwardingDesc": "With ICMP forwarding disabled, ping no longer shows the real latency.",
   "excludeInterface": "Excluded interfaces",
   "includeInterface": "Included interfaces",
-  "includeInterfaceDesc": "Only traffic arriving on included interfaces goes through TUN, and excluded interfaces no longer apply.",
+  "includeInterfaceDesc": "Once set, excluded interfaces no longer apply.",
   "includeUid": "Included user IDs",
   "excludeUid": "Excluded user IDs",
   "excludeSrcPort": "Excluded source ports",
@@ -913,9 +1038,9 @@
   "udpTimeout": "UDP timeout",
   "udpTimeoutDesc": "The UDP timeout is in seconds and works only with the gvisor, system and mixed stacks.",
   "dnsHijackDesc": "Without this entry, TUN hijacks every DNS query to port 53 (any:53).",
-  "tunOverrideDesc": "Entries added here replace the TUN settings of every profile; anything not added keeps the profile's own setting. Entries a custom profile adds itself take precedence.",
-  "generalOverrideDesc": "Entries added here replace the setting of every profile; anything not added keeps the profile's own setting, or the core default when the profile has none.",
-  "profileTunSettingsDesc": "Applies to this profile only and takes precedence over the TUN override entries in the network settings.",
+  "tunOverrideDesc": "Added entries override every profile; a custom profile’s own entries win.",
+  "generalOverrideDesc": "Added entries replace every profile’s own setting.",
+  "profileTunSettingsDesc": "For this profile only; wins over the TUN overrides in network settings.",
   "settingsCount": "{count, plural, =1{1 setting} other{{count} settings}}",
   "sectionsInEffect": "{count} in effect",
   "itemsCount": "{count, plural, =1{1 item} other{{count} items}}",
@@ -1041,8 +1166,7 @@
   "mitm": "MITM",
   "httpsDecryption": "HTTPS decryption",
   "httpCapture": "HTTP capture",
-  "httpCaptureDesc": "Records requests to the hosts listed under Hostname, to view in connection details. Records stay in memory only.",
-  "httpCaptureNoHosts": "No host is listed, so nothing is recorded. Add hosts under Hostname on the MITM page, or from the details of a connection.",
+  "httpCaptureNoHosts": "Nothing is recorded until hosts are added under Hostname.",
   "httpCaptureLimit": "Maximum records",
   "httpCaptureLimitDesc": "The oldest records go first once this many are kept or they fill {memory} of memory. Each body keeps its first {body}.",
   "@httpCaptureLimitDesc": {
@@ -1052,13 +1176,33 @@
     }
   },
   "httpRequests": "HTTP requests",
+  "httpRequestCount": "{count, plural, =1{1 HTTP request} other{{count} HTTP requests}}",
+  "@httpRequestCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "latestHttpRequest": "Latest {request}",
+  "@latestHttpRequest": {
+    "placeholders": {
+      "request": {
+        "type": "String"
+      }
+    }
+  },
   "httpRequestsMissing": "Requests made before capture was on, or since cleared, are not listed.",
+  "noHttpRequests": "No requests yet",
+  "noHttpRequestsHint": "This connection is decrypted, and the HTTP requests on it will appear here",
   "httpRequestCleared": "This request is no longer kept",
   "httpCaptureOff": "Capture is off",
   "inProgress": "In progress",
   "method": "Method",
   "originalUrl": "Original URL",
-  "timeToFirstByte": "Time to first byte",
+  "httpTiming": "Timing",
+  "httpWaiting": "Waiting",
+  "httpReceiving": "Receiving",
   "requestBody": "Request body",
   "response": "Response",
   "responseBody": "Response body",

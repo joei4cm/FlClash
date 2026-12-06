@@ -155,11 +155,6 @@ void main() {
     await tester.pumpAndSettle();
   }
 
-  Future<void> openCapture(WidgetTester tester) async {
-    await tester.tap(find.text(currentAppLocalizations.httpCapture));
-    await tester.pumpAndSettle();
-  }
-
   Future<void> toggleEnable(WidgetTester tester) async {
     await tester.tap(
       find.descendant(
@@ -172,32 +167,6 @@ void main() {
     );
     await tester.pumpAndSettle();
   }
-
-  testWidgets('capture says when no listed host leaves it nothing to record', (
-    tester,
-  ) async {
-    await pumpView(
-      tester,
-      mitm: const Mitm(enable: true, capture: true, hostname: ['-a.example']),
-    );
-    await openCapture(tester);
-    expect(
-      find.text(currentAppLocalizations.httpCaptureNoHosts),
-      findsOneWidget,
-    );
-  });
-
-  testWidgets('capture keeps its description once a host is listed', (
-    tester,
-  ) async {
-    await pumpView(
-      tester,
-      mitm: const Mitm(enable: true, capture: true, hostname: ['a.example']),
-    );
-    await openCapture(tester);
-    expect(find.text(currentAppLocalizations.httpCaptureNoHosts), findsNothing);
-    expect(find.text(currentAppLocalizations.httpCaptureDesc), findsOneWidget);
-  });
 
   testWidgets('offers a certificate until one is generated', (tester) async {
     await pumpView(tester);

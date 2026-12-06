@@ -1,6 +1,4 @@
 import 'package:fl_clash/common/common.dart';
-import 'package:fl_clash/common/mitm_body.dart';
-import 'package:fl_clash/l10n/l10n.dart';
 import 'package:fl_clash/models/models.dart';
 import 'package:fl_clash/providers/core.dart';
 import 'package:fl_clash/providers/mitm.dart';
@@ -11,58 +9,9 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'detail_tabs.dart';
-import 'mitm_body.dart';
+import 'mitm_exchange_detail.dart';
 import 'mitm_exchange_menu.dart';
-
-String _millis(int milliseconds) {
-  if (milliseconds < 1000) {
-    return '$milliseconds ms';
-  }
-  return '${(milliseconds / 1000).toStringAsFixed(1)} s';
-}
-
-String _pathOf(String url) {
-  final uri = Uri.tryParse(url);
-  if (uri == null || !uri.hasAuthority) {
-    return url;
-  }
-  final path = uri.path.isEmpty ? '/' : uri.path;
-  return uri.hasQuery ? '$path?${uri.query}' : path;
-}
-
-EdgeInsets _detailPadding(BuildContext context) => const EdgeInsets.symmetric(
-  horizontal: 16,
-).copyWith(bottom: 20 + context.bottomInset, top: context.sectionsTopPadding);
-
-String _statusText(
-  AppLocalizations appLocalizations, {
-  required bool pending,
-  required int status,
-}) {
-  if (status != 0) {
-    return '$status';
-  }
-  return pending ? appLocalizations.inProgress : '';
-}
-
-String _actionLabel(AppLocalizations appLocalizations, MitmAction action) {
-  return switch (action.kind) {
-    'url-rewrite' => appLocalizations.urlRewrite,
-    'header-rewrite' => appLocalizations.headerRewrite,
-    'body-rewrite' => appLocalizations.bodyRewrite,
-    'map-local' => appLocalizations.mapLocal,
-    'script' => appLocalizations.script,
-    _ => action.kind,
-  };
-}
-
-String _phaseLabel(AppLocalizations appLocalizations, String phase) {
-  return switch (phase) {
-    'request' => appLocalizations.request,
-    'response' => appLocalizations.response,
-    _ => phase,
-  };
-}
+import 'mitm_texts.dart';
 
 Future<void> _copyError(BuildContext context, String text) async {
   await Clipboard.setData(ClipboardData(text: text));
@@ -94,6 +43,7 @@ class MitmExchangesView extends ConsumerWidget {
     final exchanges = list?.exchanges ?? const <MitmExchangeSummary>[];
     final since = list?.since;
     final missing = since != null && trackerInfo.start.isBefore(since);
+    final waiting = errorText == null && list?.capturing != false && !missing;
     return NullStatusSwitcher(
       isLoading: loading,
       isEmpty: exchanges.isEmpty,
@@ -119,11 +69,16 @@ class MitmExchangesView extends ConsumerWidget {
       child: CustomScrollView(
         slivers: [
           SliverPadding(
-            padding: _detailPadding(context),
+            padding: detailTabPaddingOf(context),
             sliver: generateSliverSection(
+              atTop: true,
               items: exchanges,
-              itemBuilder: (exchange) => _MitmExchangeItem(exchange: exchange),
+              itemBuilder: (exchange) => _MitmExchangeItem(
+                exchange: exchange,
+                host: trackerInfo.title,
+              ),
               footer: missing ? appLocalizations.httpRequestsMissing : null,
+              last: true,
             ),
           ),
         ],
@@ -134,18 +89,27 @@ class MitmExchangesView extends ConsumerWidget {
 
 class _MitmExchangeItem extends ConsumerWidget {
   final MitmExchangeSummary exchange;
+  final String host;
 
-  const _MitmExchangeItem({required this.exchange});
+  const _MitmExchangeItem({required this.exchange, required this.host});
+
+  void _open(BuildContext context) {
+    final pane = DetailPane.maybeOf(context);
+    if (pane == null) {
+      showNestedSheet<void>(
+        context,
+        builder: (_) => MitmExchangeView(id: exchange.id),
+      );
+      return;
+    }
+    pane.push(
+      back: host,
+      builder: (_) => MitmExchangeView(id: exchange.id, inPane: true),
+    );
+  }
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final colorScheme = context.colorScheme;
-    final failed = exchange.error.isNotEmpty;
-    final outcome = failed
-        ? exchange.error
-        : exchange.status == 0
-        ? ''
-        : '${exchange.status}';
     return ContextMenuRegion(
       menuItems: mitmExchangeMenuItems(
         context,
@@ -157,10 +121,12 @@ class _MitmExchangeItem extends ConsumerWidget {
         modules: watchLocalMitmModules(ref),
         load: () => ref.read(coreHandlerProvider).getMitmExchange(exchange.id),
       ),
-      child: ListItem(
+      child: DecorationListItem(
+        onPressed: () => _open(context),
+        contentPadding: ListItem.chevronPaddingOf(context),
         title: Text(
-          '${exchange.method} ${_pathOf(exchange.url)}',
-          maxLines: 2,
+          exchangePathOf(exchange.url),
+          maxLines: 1,
           overflow: TextOverflow.ellipsis,
         ),
         subtitle: outcome.isEmpty
@@ -205,9 +171,6 @@ class MitmExchangeView extends ConsumerWidget {
           ? const []
           : mitmExchangeMenuItems(
               context,
-              ref,
-              url: exchange.url,
-              pending: exchange.pending,
               status: exchange.status,
               responseSize: exchange.responseSize,
               modules: modules,
@@ -388,7 +351,9 @@ class _MitmSideView extends ConsumerWidget {
                 ),
               ],
             ),
-        ],
+          ),
+        ),
+        trailing: const GlyphIcon(AppGlyphs.chevronForward),
       ),
     );
   }

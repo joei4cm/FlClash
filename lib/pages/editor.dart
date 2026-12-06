@@ -519,7 +519,8 @@ class EditorViewState extends ConsumerState<EditorView> {
     }
     final controller = _controller;
     if (controller == null) {
-      _controller = _load(CodeForgeController(), document);
+      _controller = _load(CodeForgeController(), document)
+        ..setUndoController(_undoController);
       _findController = FindController(_controller!);
       WidgetsBinding.instance.addPostFrameCallback((_) {
         if (mounted) {

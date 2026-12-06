@@ -82,6 +82,12 @@ class ProbeAnswer<V> {
 /// microtask, so a widget may watch a target from its build.
 mixin RoutedProbe<K, V>
     on AnyNotifier<RoutedProbeState<K, V>, RoutedProbeState<K, V>> {
+  static const _recheckDelays = [
+    Duration(minutes: 1),
+    Duration(minutes: 2),
+    Duration(minutes: 5),
+  ];
+
   final Map<K, int> _watchers = {};
   final Map<K, _Due> _due = {};
   final Map<K, int> _inFlight = {};
@@ -107,6 +113,9 @@ mixin RoutedProbe<K, V>
 
   @protected
   bool isFailure(V value) => false;
+
+  @protected
+  bool get recheckFailures => false;
 
   @protected
   Duration get settleDuration => probeSettleDuration;
@@ -139,6 +148,18 @@ mixin RoutedProbe<K, V>
     _route = ref.read(routeTrackerProvider);
     ref.listen(routeTrackerProvider, _onRoute);
     ref.listen(appVisibleProvider, (_, visible) {
+      if (recheckFailures) {
+        for (final MapEntry(key: target, value: failure) in _failures.entries) {
+          if (!visible) {
+            _retries.remove(target)?.cancel();
+            if (_due[target]?.retry != null) _due.remove(target);
+          } else if (!_inFlight.containsKey(target) &&
+              !_due.containsKey(target) &&
+              !_landed.containsKey(target)) {
+            _armRetry(target, failure.step);
+          }
+        }
+      }
       if (!visible) {
         return;
       }
@@ -600,8 +621,12 @@ mixin RoutedProbe<K, V>
         _invalidate(target, entries);
         continue;
       }
+      // An unchanged exit cannot vouch for a failed dial through its front proxy.
       final held =
           check != null &&
+          (entry.phase != ProbePhase.failed ||
+              stamp.routeVersion ==
+                  max(check.routeVersion, current.routeVersion)) &&
           check.coreEpoch == stamp.coreEpoch &&
           index < check.held.length &&
           check.held[index];

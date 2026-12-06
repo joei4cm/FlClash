@@ -13,13 +13,17 @@ import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import '../helpers/detail_tabs.dart';
+import '../helpers/glyph_finders.dart';
 import '../helpers/test_app.dart';
 import '../helpers/host_scaffold.dart';
+import '../helpers/record_lines.dart';
 
 TrackerInfo _tracker({
   String rule = 'DOMAIN-SUFFIX',
   String rulePayload = '',
   String process = '',
+  String processPath = '',
   int uid = 0,
   String sourceIP = '',
   String sourcePort = '',
@@ -34,6 +38,7 @@ TrackerInfo _tracker({
     metadata: Metadata(
       network: 'tcp',
       process: process,
+      processPath: processPath,
       uid: uid,
       sourceIP: sourceIP,
       sourcePort: sourcePort,
@@ -75,9 +80,11 @@ void main() {
       ),
     );
     await tester.pump();
+    await openDetailTab(tester, 'Info');
 
-    expect(find.text('DOMAIN-SUFFIX(example.com)'), findsOneWidget);
-    expect(find.text('chrome(1000)'), findsOneWidget);
+    expect(find.text('DOMAIN-SUFFIX,example.com'), findsOneWidget);
+    expect(find.text('chrome'), findsOneWidget);
+    expect(findRecordLine('Process [UID 1000]'), findsOneWidget);
     expect(find.text('1.2.3.4:8080'), findsOneWidget);
     expect(find.text('5.6.7.8:443'), findsOneWidget);
     expect(find.text('example.com'), findsOneWidget);
@@ -90,6 +97,118 @@ void main() {
     expect(tester.takeException(), isNull);
 
     await tester.pumpWidget(const SizedBox.shrink());
+    await tester.pump(const Duration(seconds: 5));
+  });
+
+  for (final (width, columns, platform) in [
+    (1000.0, 2, TargetPlatform.macOS),
+    (700.0, 1, TargetPlatform.macOS),
+    (400.0, 1, TargetPlatform.android),
+  ]) {
+    testWidgets('at $width wide the info sets its address in $columns '
+        'column${columns == 1 ? '' : 's'} with the route', (tester) async {
+      tester.view.physicalSize = Size(width, 1600);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+      debugDefaultTargetPlatformOverride = platform;
+      addTearDown(() => debugDefaultTargetPlatformOverride = null);
+      await tester.pumpWidget(
+        TestApp(
+          wrapInProviderScope: true,
+          homeBuilder: (child) => HostScaffold(body: child),
+          child: SheetProvider(
+            type: SheetType.page,
+            child: TrackerInfoDetailView(
+              trackerInfo: _tracker(
+                sourceIP: '1.2.3.4',
+                sourcePort: '8080',
+                chains: const ['DIRECT'],
+              ),
+            ),
+          ),
+        ),
+      );
+      await tester.pump();
+      await openDetailTab(tester, 'Info');
+
+      final path = tester.getTopLeft(find.text('Path'));
+      final traffic = tester.getTopLeft(find.text('Traffic'));
+      final address = tester.getTopLeft(find.text('Address'));
+      if (columns == 2) {
+        expect(address.dy, path.dy);
+        expect(address.dx, greaterThan(path.dx + width / 3));
+      } else {
+        expect(address.dx, path.dx);
+        expect(address.dy, greaterThan(traffic.dy));
+      }
+      expect(
+        tester
+            .getSize(
+              find.ancestor(
+                of: find.text('1.2.3.4:8080'),
+                matching: find.byType(ListRow),
+              ),
+            )
+            .height,
+        listRowExtent(titleHeight: 20),
+      );
+      expect(tester.takeException(), isNull);
+
+      await tester.pumpWidget(const SizedBox.shrink());
+      await tester.pump(const Duration(seconds: 5));
+    });
+  }
+
+  testWidgets('a failed connection says so in red in its head, and leads its '
+      'info with the failure under an error glyph, its traffic without speed', (
+    tester,
+  ) async {
+    final failed = _tracker(process: 'curl', chains: const ['Proxy']).copyWith(
+      closedAt: DateTime(2026, 1, 1, 10, 30, 3),
+      download: 2048,
+      downloadSpeed: 512,
+      failure: const ConnectionFailure(
+        kind: ConnectionFailureKind.timeout,
+        message: 'i/o timeout',
+      ),
+    );
+    await tester.pumpWidget(
+      TestApp(
+        wrapInProviderScope: true,
+        homeBuilder: (child) => HostScaffold(body: child),
+        child: SheetProvider(
+          type: SheetType.page,
+          child: TrackerInfoDetailView(
+            trackerInfo: failed,
+            header: TrackerInfoHeader(trackerInfo: failed),
+          ),
+        ),
+      ),
+    );
+    await tester.pump();
+
+    expect(recordLinesIn(tester, find.byType(TrackerInfoHeader)), [
+      'curl [Proxy] [!Failed] [3 s]',
+    ]);
+
+    await openDetailTab(tester, 'Info');
+    final failure = find.ancestor(
+      of: find.text('i/o timeout'),
+      matching: find.byType(DetailRow),
+    );
+    expect(
+      find.descendant(of: failure, matching: find.byGlyph(AppGlyphs.error)),
+      findsOneWidget,
+    );
+    expect(
+      tester.getTopLeft(find.text('Timeout')).dy,
+      lessThan(tester.getTopLeft(find.text('i/o timeout')).dy),
+    );
+    expect(find.text(2048.traffic.show), findsOneWidget);
+    expect(find.textContaining('/s'), findsNothing);
+
+    await tester.pumpWidget(const SizedBox.shrink());
+    await tester.pump(const Duration(seconds: 5));
   });
 
   testWidgets('TrackerInfoDetailView omits empty fields', (tester) async {
@@ -104,6 +223,7 @@ void main() {
       ),
     );
     await tester.pump();
+    await openDetailTab(tester, 'Info');
 
     expect(find.textContaining('('), findsNothing);
     expect(find.text('tcp'), findsOneWidget);
@@ -112,136 +232,191 @@ void main() {
     await tester.pumpWidget(const SizedBox.shrink());
   });
 
-  testWidgets('TrackerInfoItem shows all chains and filters by them', (
+  testWidgets('a failed connection says why, in its row and its detail', (
     tester,
   ) async {
-    final clicked = <RecordFilter>[];
+    final failed = _tracker(host: 'example.com').copyWith(
+      closedAt: DateTime(2026, 1, 1, 10, 31),
+      failure: const ConnectionFailure(
+        kind: ConnectionFailureKind.timeout,
+        message: 'dial tcp 1.2.3.4:443: i/o timeout',
+      ),
+    );
     await tester.pumpWidget(
       TestApp(
         wrapInProviderScope: true,
         homeBuilder: (child) => HostScaffold(body: child),
-        child: RecordFilterScope(
-          onFilter: clicked.add,
-          child: TrackerInfoItem(
-            trackerInfo: _tracker(chains: const ['Proxy A', 'Proxy B']),
-            detailTitle: 'detail',
-          ),
-        ),
+        child: TrackerInfoItem(trackerInfo: failed, detailTitle: 'detail'),
       ),
     );
     await tester.pump();
+    expect(recordLinesIn(tester), ['[!Timeout]']);
 
-    expect(find.text('Proxy A'), findsOneWidget);
-    expect(find.text('Proxy B'), findsOneWidget);
-
-    await tester.tap(find.text('Proxy A'));
-    await tester.pump();
-    await tester.tap(find.text('Proxy B'));
-    await tester.pump();
-
-    expect(clicked, const [
-      RecordFilter(RecordFacetKind.proxy, 'Proxy A'),
-      RecordFilter(RecordFacetKind.proxy, 'Proxy B'),
-    ]);
-
-    await tester.pumpWidget(const SizedBox.shrink());
-  });
-
-  testWidgets('TrackerInfoItem reads from the rule to the node', (
-    tester,
-  ) async {
-    await tester.pumpWidget(
-      TestApp(
-        wrapInProviderScope: true,
-        homeBuilder: (child) => HostScaffold(body: child),
-        child: TrackerInfoItem(
-          trackerInfo: _tracker(
-            rulePayload: 'example.com',
-            process: 'chrome',
-            uid: 1000,
-            sourceIP: '1.2.3.4',
-            sourcePort: '8080',
-            destinationIP: '5.6.7.8',
-            destinationPort: '443',
-            host: 'example.com',
-            chains: const ['Node', 'Group'],
-          ),
-          detailTitle: 'detail',
-        ),
-      ),
-    );
-    await tester.pump();
-
-    final rule = tester.getCenter(find.text('DOMAIN-SUFFIX(example.com)'));
-    final group = tester.getCenter(find.text('Group'));
-    final node = tester.getCenter(find.text('Node'));
-    expect(rule.dx, lessThan(group.dx));
-    expect(group.dx, lessThan(node.dx));
-    expect(find.text('example.com:443  5.6.7.8'), findsOneWidget);
-    expect(find.text('chrome(1000)  ·  1.2.3.4:8080'), findsOneWidget);
-    expect(tester.takeException(), isNull);
-
-    await tester.pumpWidget(const SizedBox.shrink());
-  });
-
-  testWidgets('TrackerInfoItem shows speed only for a live connection', (
-    tester,
-  ) async {
-    Future<void> pumpItem({required bool isLive}) async {
-      await tester.pumpWidget(
-        TestApp(
-          wrapInProviderScope: true,
-          homeBuilder: (child) => HostScaffold(body: child),
-          child: TrackerInfoItem(
-            key: ValueKey(isLive),
-            trackerInfo: _tracker(
-              host: 'example.com',
-            ).copyWith(uploadSpeed: 2048, downloadSpeed: 4096),
-            isLive: isLive,
-            detailTitle: 'detail',
-          ),
-        ),
-      );
-      await tester.pump();
-    }
-
-    await pumpItem(isLive: false);
-    expect(find.text(DateTime(2026, 1, 1, 10, 30).showFull), findsOneWidget);
-    expect(find.textContaining('4KB/s'), findsNothing);
-
-    await pumpItem(isLive: true);
-    expect(find.text(DateTime(2026, 1, 1, 10, 30).showFull), findsNothing);
-    expect(find.textContaining('4KB/s'), findsOneWidget);
-
-    await tester.pumpWidget(const SizedBox.shrink());
-  });
-
-  testWidgets('TrackerInfoDetailView lists the chain from group to node', (
-    tester,
-  ) async {
     await tester.pumpWidget(
       TestApp(
         wrapInProviderScope: true,
         homeBuilder: (child) => HostScaffold(body: child),
         child: SheetProvider(
           type: SheetType.page,
+          child: TrackerInfoDetailView(trackerInfo: failed),
+        ),
+      ),
+    );
+    await tester.pump();
+    await openDetailTab(tester, 'Info');
+    expect(find.text('Failed'), findsOneWidget);
+    expect(find.text('dial tcp 1.2.3.4:443: i/o timeout'), findsOneWidget);
+    await tester.scrollUntilVisible(
+      find.text('Closed at'),
+      100,
+      scrollable: find.byType(Scrollable),
+    );
+    expect(find.text('Closed at'), findsOneWidget);
+
+    await tester.pumpWidget(const SizedBox.shrink());
+  });
+
+  Future<void> pumpItem(WidgetTester tester, TrackerInfo trackerInfo) async {
+    await tester.pumpWidget(
+      TestApp(
+        overrides: [packageIconSourceProvider.overrideWithValue(null)],
+        homeBuilder: (child) => HostScaffold(body: child),
+        child: TrackerInfoItem(
+          key: ValueKey(trackerInfo),
+          trackerInfo: trackerInfo,
+          detailTitle: 'detail',
+        ),
+      ),
+    );
+    await tester.pump();
+  }
+
+  testWidgets('TrackerInfoItem reads its host, then its app, exit and age', (
+    tester,
+  ) async {
+    final opened = DateTime.now().subtract(const Duration(seconds: 75));
+    await pumpItem(
+      tester,
+      _tracker(
+        process: 'chrome',
+        destinationIP: '5.6.7.8',
+        destinationPort: '443',
+        host: 'example.com',
+        chains: const ['Node', 'Group'],
+      ).copyWith(start: opened),
+    );
+
+    expect(find.text('example.com'), findsOneWidget);
+    expect(recordLinesIn(tester), ['[Group] [1:15]']);
+    expect(find.text('chrome'), findsNothing);
+    expect(find.text('C'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+
+    await pumpItem(
+      tester,
+      _tracker(destinationIP: '5.6.7.8', destinationPort: '443'),
+    );
+    expect(find.text('5.6.7.8:443'), findsOneWidget);
+
+    await tester.pumpWidget(const SizedBox.shrink());
+  });
+
+  testWidgets('TrackerInfoItem shows the speed of an open connection, and '
+      'what a closed one moved', (tester) async {
+    final open = _tracker(
+      host: 'example.com',
+    ).copyWith(uploadSpeed: 2048, downloadSpeed: 2048, download: 3072);
+    Finder dot() => find.descendant(
+      of: find.byType(TrackerAppWell),
+      matching: find.byType(PositionedDirectional),
+    );
+
+    await pumpItem(tester, open);
+    expect(_figure('4KB/s'), findsOneWidget);
+    expect(_figure('3KB'), findsOneWidget);
+    expect(dot(), findsOneWidget);
+
+    final closedAt = open.start.add(const Duration(seconds: 6));
+    await pumpItem(tester, open.copyWith(closedAt: closedAt));
+    expect(
+      find.byWidgetPredicate(
+        (widget) =>
+            widget is PlainTextLines &&
+            widget.lines.any((line) => line.text.contains('/s')),
+      ),
+      findsNothing,
+    );
+    expect(_figure('3KB'), findsOneWidget);
+    expect(find.textContaining('6 s'), findsOneWidget);
+    expect(dot(), findsNothing);
+
+    await tester.pumpWidget(const SizedBox.shrink());
+  });
+
+  testWidgets('a screen reader hears an open connection called active, and '
+      'a closed one not', (tester) async {
+    final semantics = tester.ensureSemantics();
+    final open = _tracker(host: 'example.com');
+    final active = find.bySemanticsLabel(RegExp(r'\bActive\b'));
+
+    await pumpItem(tester, open);
+    expect(active, findsOneWidget);
+
+    await pumpItem(
+      tester,
+      open.copyWith(closedAt: open.start.add(const Duration(seconds: 6))),
+    );
+    expect(active, findsNothing);
+
+    await tester.pumpWidget(const SizedBox.shrink());
+    semantics.dispose();
+  });
+
+  testWidgets('TrackerInfoDetailView lists the path from the app and rule '
+      'through the group to the node, each hop with what it is', (
+    tester,
+  ) async {
+    await tester.pumpWidget(
+      TestApp(
+        overrides: [
+          groupsProvider.overrideWithBuild(
+            (_, _) => const [
+              Group(
+                type: GroupType.URLTest,
+                name: 'Auto',
+                testUrl: 'https://group.test',
+                all: [Proxy(name: 'Tokyo 01', type: 'Trojan')],
+              ),
+            ],
+          ),
+          delayProvider(
+            proxyName: 'Tokyo 01',
+            testUrl: 'https://group.test',
+          ).overrideWithValue(38),
+        ],
+        homeBuilder: (child) => HostScaffold(body: child),
+        child: SheetProvider(
+          type: SheetType.page,
           child: TrackerInfoDetailView(
-            trackerInfo: _tracker(chains: const ['Node', 'Group']),
+            trackerInfo: _tracker(
+              process: 'chrome',
+              rulePayload: 'example.com',
+              chains: const ['Tokyo 01', 'Auto'],
+            ),
           ),
         ),
       ),
     );
     await tester.pump();
-    await tester.scrollUntilVisible(
-      find.text('Node'),
-      100,
-      scrollable: find.byType(Scrollable),
-    );
+    await openDetailTab(tester, 'Info');
 
-    expect(
-      tester.getCenter(find.text('Group')).dx,
-      lessThan(tester.getCenter(find.text('Node')).dx),
-    );
+    double topOf(String text) => tester.getTopLeft(find.text(text)).dy;
+    expect(topOf('chrome'), lessThan(topOf('DOMAIN-SUFFIX,example.com')));
+    expect(topOf('DOMAIN-SUFFIX,example.com'), lessThan(topOf('Auto')));
+    expect(topOf('Auto'), lessThan(topOf('Tokyo 01')));
+    expect(findRecordLine('Proxy group [URLTest]'), findsOneWidget);
+    expect(findRecordLine('Node [Trojan]'), findsOneWidget);
+    expect(find.text('38 ms'), findsOneWidget);
 
     await tester.pumpWidget(const SizedBox.shrink());
   });
@@ -548,3 +723,8 @@ void main() {
     });
   });
 }
+
+Finder _figure(String text) => find.byWidgetPredicate(
+  (widget) =>
+      widget is PlainTextLines && widget.lines.any((line) => line.text == text),
+);
