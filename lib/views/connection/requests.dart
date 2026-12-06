@@ -4,10 +4,12 @@ import 'package:fl_clash/common/common.dart';
 import 'package:fl_clash/core/controller.dart';
 import 'package:fl_clash/core/method.dart';
 import 'package:fl_clash/enum/enum.dart';
+import 'package:fl_clash/features/connection/tracker_speed_ranker.dart';
 import 'package:fl_clash/features/features.dart';
 import 'package:fl_clash/models/models.dart';
 import 'package:fl_clash/providers/providers.dart';
 import 'package:fl_clash/state.dart';
+import 'package:fl_clash/ui/icons/icons.dart';
 import 'package:fl_clash/widgets/widgets.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -26,6 +28,7 @@ class RequestsView extends ConsumerStatefulWidget {
   final ScrollController? scrollController;
   final RequestsSegment segment;
   final ConnectionStatus status;
+  final RequestFeed? initialFeed;
   final Future<List<TrackerInfo>> Function()? connectionsReader;
   final MitmQuery? httpQuery;
 
@@ -34,6 +37,7 @@ class RequestsView extends ConsumerStatefulWidget {
     this.scrollController,
     this.segment = RequestsSegment.connections,
     this.status = ConnectionStatus.all,
+    this.initialFeed,
     @visibleForTesting this.connectionsReader,
     @visibleForTesting this.httpQuery,
   });
@@ -50,9 +54,22 @@ class _RequestsViewState extends ConsumerState<RequestsView>
   final _rows = ConnectionRows();
   var _query = '';
   var _rowsQuery = '';
-  final _filters = connectionFilters();
+  late final _filters = connectionFilters(
+    grouping: savedRecordGrouping(ref, 'requests'),
+    onGroupingChanged: (grouping) =>
+        saveRecordGrouping(ref, 'requests', grouping),
+  );
   final _selected = ValueNotifier<String?>(null);
   late var _segment = widget.segment;
+  late var _feed =
+      widget.initialFeed ?? ref.read(appSettingProvider).requestFeed;
+  final _live = TrackerInfoListController();
+  late final _liveFilters = trackerInfoFilterController(ref, 'connections');
+  late final ScrollController _liveScroll;
+  var _ranking = TrackerRanking.empty;
+  var _liveReads = 0;
+  var _liveShownRead = 0;
+  var _liveLoaded = false;
 
   /// Each segment shown so far, kept as it was left while another shows.
   final _bodies = <RequestsSegment, Widget>{};
@@ -91,6 +108,8 @@ class _RequestsViewState extends ConsumerState<RequestsView>
   @override
   void initState() {
     super.initState();
+    _liveScroll = sheetScrollController(context);
+    _liveFilters.offer(const <TrackerInfo>[]);
     _rows
       ..addListener(_offerCounts)
       ..addListener(_dropGone);
@@ -173,109 +192,13 @@ class _RequestsViewState extends ConsumerState<RequestsView>
     }
   }
 
-  List<IconButtonData> _buildActions() {
-    if (_feed != RequestFeed.live) {
-      return const [];
+  void _offerHttp() {
+    final shown = _httpFeed.items;
+    if (identical(shown, _httpOffered)) {
+      return;
     }
-    return [
-      IconButtonData(
-        glyph: AppGlyphs.clearAll,
-        tooltip: context.appLocalizations.closeConnections,
-        onPressed: () => _liveFeed.currentState?.closeAll(),
-      ),
-    ];
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final body = RecordFilterScope(
-      onFilter: _filters.add,
-      child: ListenableBuilder(
-        listenable: _filters,
-        builder: (_, _) => _buildBody(),
-      ),
-    );
-    return ListenableBuilder(
-      listenable: Listenable.merge([_filters, _filters.options]),
-      child: body,
-      builder: (context, body) {
-        final pinned = !ViewScope.isMobileOf(context);
-        return Scaffold(
-          title: _labelOf(_feed),
-          titleMenuItems: _buildFeedMenu(),
-          searchState: AppBarSearchState(onSearch: _search),
-          keywords: _filters.keywordsOf(pinned: pinned),
-          iconActions: _buildActions(),
-          menuItems: _filters.menuItems(context, pinned: pinned),
-          body: body!,
-        );
-      },
-    );
-  }
-
-  String _labelOf(RequestFeed feed) => switch (feed) {
-    RequestFeed.recent => context.appLocalizations.recentRequests,
-    RequestFeed.live => context.appLocalizations.running,
-  };
-
-  List<PopupMenuItem> _buildFeedMenu() {
-    return [
-      for (final feed in RequestFeed.values)
-        PopupMenuItem(
-          label: _labelOf(feed),
-          checked: feed == _feed,
-          onPressed: () => _selectFeed(feed),
-        ),
-    ];
-  }
-
-  Widget _buildBody() {
-    return switch (_feed) {
-      RequestFeed.recent => _RecentFeed(
-        listController: _recent,
-        filters: _filters,
-        scrollController: widget.scrollController,
-        onResumeToEnd: _showLatestRequests,
-      ),
-      RequestFeed.live => _LiveFeed(
-        key: _liveFeed,
-        listController: _live,
-        filters: _filters,
-        scrollController: widget.scrollController,
-        connectionsReader: widget.connectionsReader,
-      ),
-    };
-  }
-}
-
-class _RecentFeed extends StatefulWidget {
-  final TrackerInfoListController listController;
-  final RecordFilterController<TrackerInfo> filters;
-  final ScrollController? scrollController;
-  final VoidCallback onResumeToEnd;
-
-  const _RecentFeed({
-    required this.listController,
-    required this.filters,
-    required this.scrollController,
-    required this.onResumeToEnd,
-  });
-
-  @override
-  State<_RecentFeed> createState() => _RecentFeedState();
-}
-
-class _RecentFeedState extends State<_RecentFeed> {
-  late final ScrollController _scrollController;
-  late final _physics = FollowEndScrollPhysics(
-    isFollowing: () => widget.listController.value.autoScrollToEnd,
-  );
-
-  @override
-  void initState() {
-    super.initState();
-    _scrollController =
-        widget.scrollController ?? sheetScrollController(context);
+    _httpOffered = shown;
+    _httpFilters.offer(shown);
   }
 
   @override
@@ -296,130 +219,10 @@ class _RecentFeedState extends State<_RecentFeed> {
     _httpFeed.dispose();
     _httpFilters.dispose();
     _httpSelected.dispose();
+    _live.dispose();
+    _liveFilters.dispose();
+    _liveScroll.dispose();
     super.dispose();
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final appLocalizations = context.appLocalizations;
-    return ValueListenableBuilder<TrackerInfosState>(
-      valueListenable: widget.listController,
-      builder: (context, state, _) {
-        final requests = widget.filters.apply(state.list);
-        return NullStatusSwitcher(
-          isEmpty: requests.isEmpty,
-          isSearching: state.isSearching || widget.filters.isFiltering,
-          nullStatus: NullStatus(
-            label: appLocalizations.nullTip(appLocalizations.requests),
-            illustration: NullStatusIllustration.requests,
-          ),
-          child: RecordTableFrame<TrackerInfo>(
-            tableId: 'requests',
-            items: requests,
-            reverse: true,
-            columnsOf: (width) =>
-                trackerInfoColumns(context, width: width, isLive: false),
-            builder: (context, table, requests) {
-              final padding = EdgeInsets.only(
-                top: context.contentTopPadding,
-                bottom: 16 + context.bottomInset,
-              );
-              final detailTitle = appLocalizations.details(
-                appLocalizations.request,
-              );
-              final groups = widget.filters.groupsOf(requests, reverse: true);
-              if (groups != null) {
-                return FloatingScrollbar(
-                  controller: _scrollController,
-                  hintBuilder: (fraction) {
-                    final index = (fraction * (groups.length - 1)).round();
-                    return groups[index].items.first.start.showFull;
-                  },
-                  child: TrackerInfoGroupedList(
-                    groups: groups,
-                    grouping: widget.filters.value.grouping!,
-                    isLive: false,
-                    controller: _scrollController,
-                    padding: padding,
-                    table: table,
-                    detailTitle: detailTitle,
-                  ),
-                );
-              }
-              return Align(
-                alignment: Alignment.topCenter,
-                child: FloatingScrollbar(
-                  controller: _scrollController,
-                  hintBuilder: (fraction) {
-                    final index = (fraction * (requests.length - 1)).round();
-                    return requests[index].start.showFull;
-                  },
-                  child: ScrollToEndBox(
-                    controller: _scrollController,
-                    enable: state.autoScrollToEnd,
-                    onCancelToEnd: () {
-                      widget.listController.setAutoScrollToEnd(false);
-                    },
-                    onResumeToEnd: () {
-                      widget.onResumeToEnd();
-                    },
-                    child: TrackerInfoList(
-                      reverse: true,
-                      shrinkWrap: true,
-                      physics: _physics,
-                      controller: _scrollController,
-                      padding: padding,
-                      trackerInfos: requests,
-                      table: table,
-                      detailTitle: detailTitle,
-                    ),
-                  ),
-                ),
-              );
-            },
-          ),
-        );
-      },
-    );
-  }
-}
-
-class _LiveFeed extends ConsumerStatefulWidget {
-  final TrackerInfoListController listController;
-  final RecordFilterController<TrackerInfo> filters;
-  final ScrollController? scrollController;
-  final Future<List<TrackerInfo>> Function()? connectionsReader;
-
-  const _LiveFeed({
-    super.key,
-    required this.listController,
-    required this.filters,
-    required this.scrollController,
-    required this.connectionsReader,
-  });
-
-  @override
-  ConsumerState<_LiveFeed> createState() => _LiveFeedState();
-}
-
-class _LiveFeedState extends ConsumerState<_LiveFeed>
-    with
-        WidgetsBindingObserver,
-        ActivePollingMixin<_LiveFeed>,
-        RouteMotionHoldMixin<_LiveFeed> {
-  CoreController get _core => ref.read(coreHandlerProvider);
-
-  var _ranking = TrackerRanking.empty;
-  var _reads = 0;
-  var _shownRead = 0;
-  late final ScrollController _scrollController;
-  var _loaded = false;
-
-  @override
-  void initState() {
-    super.initState();
-    _scrollController =
-        widget.scrollController ?? sheetScrollController(context);
   }
 
   @override
@@ -428,9 +231,62 @@ class _LiveFeedState extends ConsumerState<_LiveFeed>
   @override
   Future<void> poll(PollGuard isCurrent) async {
     await Future.wait([
-      _readConnections(),
+      if (_segment == RequestsSegment.connections && _feed == RequestFeed.live)
+        _readLive()
+      else
+        _readConnections(),
       if (_segment == RequestsSegment.http) _readHttp(),
     ]);
+  }
+
+  Future<void> _readLive() async {
+    final read = ++_liveReads;
+    final rank = rankAfter(_ranking);
+    List<TrackerInfo>? trackerInfos;
+    try {
+      final connectionsReader = widget.connectionsReader;
+      final ranked = connectionsReader != null
+          ? rank(await connectionsReader())
+          : ref.read(coreStatusProvider) == CoreStatus.connected
+          ? await _core.getConnectionsWith(rank)
+          : rank(const []);
+      if (read < _liveShownRead) {
+        return;
+      }
+      _liveShownRead = read;
+      _ranking = ranked.ranking;
+      trackerInfos = ranked.trackerInfos;
+    } catch (error) {
+      commonPrint.log(
+        'updateConnections error: $error',
+        logLevel: coreFailureLogLevel(error),
+      );
+    }
+    if (!mounted || _feed != RequestFeed.live) {
+      return;
+    }
+    _showLive(trackerInfos);
+  }
+
+  void _showLive(List<TrackerInfo>? trackerInfos) {
+    if (!_liveLoaded) {
+      showFirstContent(() {
+        setState(() => _liveLoaded = true);
+        // The list already holds an empty constant, so a failed read has to
+        // hand it a new one or the loading flag beside it never rebuilds.
+        _applyLive(trackerInfos ?? <TrackerInfo>[]);
+      });
+      return;
+    }
+    updateWhenRouteSettled(() => _applyLive(trackerInfos));
+  }
+
+  void _applyLive(List<TrackerInfo>? trackerInfos) {
+    if (trackerInfos == null) {
+      return;
+    }
+    _live.setTrackerInfos(trackerInfos);
+    _liveFilters.offer(_live.value.trackerInfos);
   }
 
   Future<void> _readHttp() async {
@@ -462,49 +318,302 @@ class _LiveFeedState extends ConsumerState<_LiveFeed>
     }
   }
 
-  Future<List<TrackerInfo>?> _readConnections() async {
-    final read = ++_reads;
-    final rank = rankAfter(_ranking);
-    try {
-      final connectionsReader = widget.connectionsReader;
-      final ranked = connectionsReader != null
-          ? rank(await connectionsReader())
-          : ref.read(coreStatusProvider) == CoreStatus.connected
-          ? await _core.getConnectionsWith(rank)
-          : rank(const []);
-      // A refresh after closing a connection can overlap a poll.
-      if (read < _shownRead) {
-        return null;
+  Future<void> _readConnections() => _poller.read(
+    ref,
+    reader: widget.connectionsReader,
+    mounted: () => mounted,
+  );
+
+  void _scheduleRefresh() {
+    throttler.call(_refreshTag, () {
+      if (!mounted) {
+        return;
       }
-      _shownRead = read;
-      _ranking = ranked.ranking;
-      return ranked.trackerInfos;
+      updateWhenRouteSettled(() {
+        if (_segment != RequestsSegment.connections) {
+          _behind.add(RequestsSegment.connections);
+          return;
+        }
+        _rows.update(ref.read(requestsProvider));
+      });
+    }, duration: renderThrottleDuration);
+  }
+
+  void _follow() => _rows.follow(ref.read(requestsProvider));
+
+  void _offerCounts() => _filters.offerCounts(_rows.counts, () => _rows.held);
+
+  void _showWhere() {
+    _rowsQuery = _query;
+    final searched = trackerInfoQueryMatcher(_query);
+    final filtered = _filters.shows;
+    _rows.showWhere(
+      searched == null
+          ? filtered
+          : filtered == null
+          ? searched
+          : (trackerInfo) => searched(trackerInfo) && filtered(trackerInfo),
+      repeatKeyOf: _filters.mergesRepeats ? trackerRepeatKeyOf : null,
+    );
+  }
+
+  Future<void> _close(Future<void> Function() close) async {
+    await globalState.safeRun(close, title: 'close connections');
+    if (mounted) {
+      await _readConnections();
+    }
+    if (mounted) {
+      _scheduleRefresh();
+    }
+  }
+
+  String get _detailTitle => _detailTitleOf(context);
+
+  String _detailTitleOf(BuildContext context) {
+    final appLocalizations = context.appLocalizations;
+    return appLocalizations.details(appLocalizations.connection);
+  }
+
+  void _setSegment(RequestsSegment segment) {
+    if (segment == _segment) {
+      return;
+    }
+    setState(() => _segment = segment);
+    _searchShown();
+    final behind = _behind.remove(segment);
+    switch (segment) {
+      case RequestsSegment.connections when behind:
+        _rows.catchUp(ref.read(requestsProvider));
+      case RequestsSegment.dns when behind:
+        _setDnsQueries(ref.read(dnsQueriesProvider).list);
+      case RequestsSegment.http:
+        unawaited(_readHttp());
+      case RequestsSegment.connections || RequestsSegment.dns:
+        break;
+    }
+  }
+
+  void _openConnection(TrackerInfo trackerInfo) {
+    _setSegment(RequestsSegment.connections);
+    _selected.value = trackerInfo.id;
+  }
+
+  void _search(String query) {
+    _query = query;
+    _live.search(query);
+    _searchShown();
+  }
+
+  void _selectFeed(RequestFeed feed) {
+    if (feed == _feed) {
+      return;
+    }
+    setState(() {
+      _feed = feed;
+      _bodies.remove(RequestsSegment.connections);
+      _kept.remove(RequestsSegment.connections);
+    });
+    if (widget.initialFeed == null) {
+      ref
+          .read(appSettingProvider.notifier)
+          .update((state) => state.copyWith(requestFeed: feed));
+    }
+    if (feed == RequestFeed.live) {
+      unawaited(_readLive());
+    }
+  }
+
+  String _labelOf(RequestFeed feed) => switch (feed) {
+    RequestFeed.recent => context.appLocalizations.recentRequests,
+    RequestFeed.live => context.appLocalizations.running,
+  };
+
+  List<PopupMenuItem> _buildFeedMenu() => [
+    for (final feed in RequestFeed.values)
+      PopupMenuItem(
+        label: _labelOf(feed),
+        checked: feed == _feed,
+        onPressed: () => _selectFeed(feed),
+      ),
+  ];
+
+  List<IconButtonData> _liveActions() {
+    if (_segment != RequestsSegment.connections || _feed != RequestFeed.live) {
+      return const [];
+    }
+    return [
+      IconButtonData(
+        glyph: AppGlyphs.clearAll,
+        tooltip: context.appLocalizations.closeActiveConnections,
+        onPressed: _closeActiveConnections,
+      ),
+    ];
+  }
+
+  /// A hidden segment takes the search when shown.
+  void _searchShown() {
+    switch (_segment) {
+      case RequestsSegment.connections:
+        if (_rowsQuery != _query) {
+          _showWhere();
+        }
+      case RequestsSegment.dns:
+        _dnsFeed.search(_query);
+      case RequestsSegment.http:
+        _httpFeed.search(_query);
+    }
+  }
+
+  void _selectDns(DnsQuery dnsQuery) {
+    if (ViewScope.isMobileOf(context, listen: false)) {
+      showDnsQueryDetail(context, dnsQuery);
+      return;
+    }
+    _dnsSelected.value = _split && identical(_dnsSelected.value, dnsQuery)
+        ? null
+        : dnsQuery;
+    _showSelected();
+  }
+
+  void _selectHttp(MitmExchangeSummary exchange) {
+    if (ViewScope.isMobileOf(context, listen: false)) {
+      showNestedSheet<void>(
+        context,
+        builder: (_) =>
+            MitmExchangeView(id: exchange.id, showsConnection: true),
+      );
+      return;
+    }
+    _httpSelected.value = _split && _httpSelected.value == exchange.id
+        ? null
+        : exchange.id;
+    _showSelected();
+  }
+
+  void _showSelected() {
+    if (!_split && _sheet == null) {
+      _openSheet();
+    }
+  }
+
+  Future<void> _clearDnsCache() async {
+    final appLocalizations = context.appLocalizations;
+    var cleared = false;
+    try {
+      await _core.clearDnsCache();
+      cleared = true;
     } catch (error) {
       commonPrint.log(
         'clearDnsCache error: $error',
         logLevel: coreFailureLogLevel(error),
       );
     }
-  }
-
-  void _showConnections(List<TrackerInfo>? trackerInfos) {
-    if (!_loaded) {
-      showFirstContent(() {
-        setState(() => _loaded = true);
-        // A failed read must not leave the controller's list from the last visit.
-        _applyConnections(trackerInfos ?? const []);
-      });
+    if (!mounted) {
       return;
     }
-    updateWhenRouteSettled(() => _applyConnections(trackerInfos));
+    dialogs.showBanner(
+      cleared
+          ? appLocalizations.dnsCacheCleared
+          : appLocalizations.clearDnsCacheFailed,
+      level: cleared ? BannerLevel.success : BannerLevel.error,
+    );
   }
 
-  void _applyConnections(List<TrackerInfo>? trackerInfos) {
-    if (trackerInfos == null) {
+  /// Beside the list, choosing the selected row again empties the pane.
+  void _select(TrackerInfo trackerInfo) {
+    if (_split && _selected.value == trackerInfo.id) {
+      _selected.value = null;
       return;
     }
-    widget.listController.setTrackerInfos(trackerInfos);
-    widget.filters.offer(widget.listController.value.trackerInfos);
+    _selected.value = trackerInfo.id;
+    _showSelected();
+  }
+
+  /// The selection of the segment shown, which closing the sheet drops.
+  Future<void> _openSheet() async {
+    final segment = _segment;
+    final dnsQuery = _dnsSelected.value;
+    final httpId = _httpSelected.value;
+    await showNestedSheet<void>(
+      context,
+      builder: (context) {
+        _sheet = context;
+        return switch (segment) {
+          RequestsSegment.connections => TrackerMenuScope(
+            actions: _menuActions,
+            child: TrackerClock(
+              child: TrackerInfoDetailSheet(
+                selected: _selected,
+                rows: _rows,
+                title: _detailTitle,
+              ),
+            ),
+          ),
+          RequestsSegment.dns => DnsQueryDetailSheet(dnsQuery: dnsQuery!),
+          RequestsSegment.http => MitmExchangeView(
+            id: httpId!,
+            showsConnection: true,
+          ),
+        };
+      },
+    );
+    _sheet = null;
+    if (mounted && !_split) {
+      _dropSelectionsBut(null);
+    }
+  }
+
+  void _dropSelectionsBut(RequestsSegment? kept) {
+    if (kept != RequestsSegment.connections) {
+      _selected.value = null;
+    }
+    if (kept != RequestsSegment.dns) {
+      _dnsSelected.value = null;
+    }
+    if (kept != RequestsSegment.http) {
+      _httpSelected.value = null;
+    }
+  }
+
+  bool get _hasSelection => switch (_segment) {
+    RequestsSegment.connections => _selected.value != null,
+    RequestsSegment.dns => _dnsSelected.value != null,
+    RequestsSegment.http => _httpSelected.value != null,
+  };
+
+  void _closeSheet() {
+    final sheet = _sheet;
+    if (sheet != null && sheet.mounted) {
+      SheetProvider.of(sheet)?.nestedNavigatorPop?.call();
+    }
+  }
+
+  /// A filtered-out connection stays selected, as the log or the rows still
+  /// hold it.
+  void _dropGone() {
+    final id = _selected.value;
+    if (id != null && _infoOf(id) == null) {
+      _selected.value = null;
+      _closeSheet();
+    }
+  }
+
+  TrackerInfo? _infoOf(String id) =>
+      ref.read(requestsProvider)[id] ?? _rows.heldInfoOf(id);
+
+  void _onlyApp(TrackerInfo trackerInfo) {
+    _filters.only(RecordFacetKind.app, trackerInfo.metadata.process);
+  }
+
+  void _hideHost(TrackerInfo trackerInfo) {
+    final host = trackerInfo.metadata.host;
+    _filters.addCondition(
+      ConnectionCondition(
+        ConnectionField.host,
+        host.isNotEmpty ? host : trackerInfo.title,
+        excludes: true,
+      ),
+    );
   }
 
   Future<void> _closeConnection(TrackerInfo trackerInfo) =>
@@ -547,6 +656,10 @@ class _LiveFeedState extends ConsumerState<_LiveFeed>
         ),
       ...switch (_segment) {
         RequestsSegment.connections => [
+          ...(_feed == RequestFeed.live ? _liveFilters : _filters).menuItems(
+            context,
+            pinned: true,
+          ),
           PopupMenuItem(
             label: appLocalizations.closeActiveConnections,
             danger: true,
@@ -630,16 +743,18 @@ class _LiveFeedState extends ConsumerState<_LiveFeed>
   }
 
   Widget _buildSegment(RequestsSegment segment) {
-    final scrollController = _scrollControllers[segment] =
+    final scrollController = _scrollControllers[segment] ??=
         segment == widget.segment
         ? widget.scrollController ?? sheetScrollController(context)
         : sheetScrollController(context);
     return switch (segment) {
+      RequestsSegment.connections when _feed == RequestFeed.live =>
+        _buildLive(),
       RequestsSegment.connections => TrackerClock(
         child: RecordFilterScope(
           onFilter: _filters.add,
           child: ListenableBuilder(
-            listenable: _rows,
+            listenable: Listenable.merge([_rows, _filters]),
             builder: (context, _) => _buildBody(context, scrollController),
           ),
         ),
@@ -685,7 +800,13 @@ class _LiveFeedState extends ConsumerState<_LiveFeed>
         : TrackerSelection(selected: _selected, onSelect: _select, child: body);
     final header = _buildHeader(showsHttp: showsHttp);
     return Scaffold(
-      title: PageLabel.requests.label,
+      title: _segment == RequestsSegment.connections
+          ? _labelOf(_feed)
+          : PageLabel.requests.label,
+      titleMenuItems: _segment == RequestsSegment.connections
+          ? _buildFeedMenu()
+          : const [],
+      iconActions: _liveActions(),
       searchState: AppBarSearchState(onSearch: _search),
       header: split ? null : header,
       menuItems: _buildMenuItems(
@@ -770,6 +891,8 @@ class _LiveFeedState extends ConsumerState<_LiveFeed>
             ),
           ),
           switch (_segment) {
+            RequestsSegment.connections when _feed == RequestFeed.live =>
+              const SizedBox.shrink(),
             RequestsSegment.connections => ConditionFilterRow(
               controller: _filters,
             ),
@@ -809,31 +932,140 @@ class _LiveFeedState extends ConsumerState<_LiveFeed>
     );
   }
 
+  Widget _buildLive() {
+    final appLocalizations = context.appLocalizations;
+    return ValueListenableBuilder<TrackerInfosState>(
+      valueListenable: _live,
+      builder: (context, state, _) {
+        final connections = _liveFilters.apply(state.list);
+        return NullStatusSwitcher(
+          isLoading: !_liveLoaded,
+          loadingStatus: const Center(child: ActivityIndicator.page()),
+          isEmpty: connections.isEmpty,
+          isSearching: state.isSearching || _liveFilters.isFiltering,
+          nullStatus: NullStatus(
+            label: appLocalizations.nullTip(appLocalizations.connections),
+            illustration: NullStatusIllustration.connections,
+          ),
+          child: RecordTableFrame<TrackerInfo>(
+            tableId: 'connections',
+            items: connections,
+            columnsOf: (width) =>
+                trackerInfoColumns(context, width: width, isLive: true),
+            builder: (context, table, connections) {
+              final padding = EdgeInsets.only(
+                top: context.contentTopPadding,
+                bottom: 16 + context.bottomInset,
+              );
+              final detailTitle = appLocalizations.details(
+                appLocalizations.connection,
+              );
+              final groups = _liveFilters.groupsOf(connections);
+              if (groups != null) {
+                return TrackerInfoGroupedList(
+                  groups: groups,
+                  grouping: _liveFilters.value.grouping!,
+                  isLive: true,
+                  controller: _liveScroll,
+                  padding: padding,
+                  table: table,
+                  detailTitle: detailTitle,
+                  onClose: _closeConnection,
+                );
+              }
+              return TrackerInfoAnimatedList(
+                controller: _liveScroll,
+                padding: padding,
+                trackerInfos: connections,
+                table: table,
+                detailTitle: detailTitle,
+                onClose: _closeConnection,
+              );
+            },
+          ),
+        );
+      },
+    );
+  }
+
   Widget _buildBody(BuildContext context, ScrollController scrollController) {
     final appLocalizations = context.appLocalizations;
+    final detailTitle = _detailTitleOf(context);
+    final narrow = RecordFeedView<String>(
+      rows: _rows,
+      isEmpty: _rows.shownCount == 0,
+      isSearching: SearchQuery(_query).isNotEmpty || _filters.narrowsPastStatus,
+      nullStatus: NullStatus(
+        label: _filters.status.emptyLabel(appLocalizations),
+        illustration: NullStatusIllustration.connections,
+      ),
+      controller: scrollController,
+      timeAt: (fraction) => _rows.atFraction(fraction)?.start,
+      following: _rows.following,
+      onStopFollowing: () => _rows.following = false,
+      onFollow: _follow,
+      onHover: (hovered) => _rows.hovered = hovered,
+      itemBuilder: trackerInfoRows(
+        _rows,
+        detailTitle: detailTitle,
+        onClose: _closeConnection,
+      ),
+      addAutomaticKeepAlives: false,
+    );
     return TrackerRepeats(
       counts: _rows.repeats,
-      child: RecordFeedView<String>(
-        rows: _rows,
-        isEmpty: _rows.shownCount == 0,
-        isSearching:
-            SearchQuery(_query).isNotEmpty || _filters.narrowsPastStatus,
-        nullStatus: NullStatus(
-          label: _filters.status.emptyLabel(appLocalizations),
-          illustration: NullStatusIllustration.connections,
+      child: RecordTableFrame<TrackerInfo>(
+        tableId: 'requests',
+        items: _rows.shownInfos,
+        reverse: true,
+        columnsOf: (width) => trackerInfoColumns(
+          context,
+          width: width,
+          isLive: _filters.status == ConnectionStatus.active,
         ),
-        controller: scrollController,
-        timeAt: (fraction) => _rows.atFraction(fraction)?.start,
-        following: _rows.following,
-        onStopFollowing: () => _rows.following = false,
-        onFollow: _follow,
-        onHover: (hovered) => _rows.hovered = hovered,
-        itemBuilder: trackerInfoRows(
-          _rows,
-          detailTitle: _detailTitleOf(context),
-          onClose: _closeConnection,
-        ),
-        addAutomaticKeepAlives: false,
+        builder: (context, table, items) {
+          if (table == null) {
+            return narrow;
+          }
+          if (items.isEmpty) {
+            return NullStatus(
+              label: _filters.status.emptyLabel(appLocalizations),
+              illustration: NullStatusIllustration.connections,
+            );
+          }
+          final padding = EdgeInsets.only(
+            top: context.contentTopPadding,
+            bottom: 16 + context.bottomInset,
+          );
+          final groups = _filters.groupsOf(items, reverse: true);
+          final list = groups == null
+              ? TrackerInfoList(
+                  reverse: true,
+                  controller: scrollController,
+                  padding: padding,
+                  trackerInfos: items,
+                  table: table,
+                  detailTitle: detailTitle,
+                  onClose: _closeConnection,
+                )
+              : TrackerInfoGroupedList(
+                  groups: groups,
+                  grouping: _filters.value.grouping!,
+                  isLive: _filters.status == ConnectionStatus.active,
+                  controller: scrollController,
+                  padding: padding,
+                  table: table,
+                  detailTitle: detailTitle,
+                  onClose: _closeConnection,
+                );
+          return ScrollToEndBox(
+            controller: scrollController,
+            enable: _rows.following,
+            onCancelToEnd: () => _rows.following = false,
+            onResumeToEnd: _follow,
+            child: list,
+          );
+        },
       ),
     );
   }

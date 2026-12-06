@@ -2,6 +2,7 @@ import 'dart:isolate';
 import 'dart:typed_data';
 
 import 'package:fl_clash/models/models.dart';
+import 'package:fl_clash/models/tracker_speed_sampler.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 TrackerInfo _tracker(

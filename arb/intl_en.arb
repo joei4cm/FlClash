@@ -1166,6 +1166,7 @@
   "mitm": "MITM",
   "httpsDecryption": "HTTPS decryption",
   "httpCapture": "HTTP capture",
+  "httpCaptureDesc": "Records requests to the hosts listed under Hostname, to view in connection details. Records stay in memory only.",
   "httpCaptureNoHosts": "Nothing is recorded until hosts are added under Hostname.",
   "httpCaptureLimit": "Maximum records",
   "httpCaptureLimitDesc": "The oldest records go first once this many are kept or they fill {memory} of memory. Each body keeps its first {body}.",
@@ -1891,5 +1892,36 @@
   "forceRestartCore": "Force restart",
   "vpnPermissionNotGranted": "VPN permission was not granted, so the VPN did not start. An always-on VPN set for another app also blocks it.",
   "vpnServiceStartFailed": "The VPN service could not start.",
-  "findProcessMode": "Find process"
+  "findProcessMode": "Find process",
+  "contentKind": "Type",
+  "httpAnswerRedirect": "Redirected",
+  "httpAnswerReject": "Rejected",
+  "httpAnswerScript": "Script response",
+  "httpBodyImage": "Image",
+  "httpBodyText": "Text",
+  "httpCaptureMemoryOnly": "Kept in memory only",
+  "httpConditionShows": "Requests shown: {count}",
+  "@httpConditionShows": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "httpConditionTip": "Conditions on one field match any of them, on different fields all.",
+  "httpConditionValuesIn": "{field} in the list",
+  "@httpConditionValuesIn": {
+    "placeholders": {
+      "field": {
+        "type": "String"
+      }
+    }
+  },
+  "httpRewritten": "Rewritten",
+  "owningConnection": "Connection",
+  "regexReplace": "Regex replace",
+  "requestPath": "Path",
+  "selectHttpRequest": "Select a request",
+  "selectHttpRequestHint": "Its request, response and timing appear here",
+  "statusCode": "Status code"
 }

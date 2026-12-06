@@ -115,6 +115,11 @@ class ConnectionRows extends ChangeNotifier implements MinuteRows<String> {
 
   Listenable get traffic => _traffic;
 
+  /// Oldest first, each row as last seen.
+  List<TrackerInfo> get shownInfos => [
+    for (final held in _shown) infoOf(held.info.id),
+  ];
+
   /// The row at [fraction] of the way from the oldest.
   TrackerInfo? atFraction(double fraction) => _shown.isEmpty
       ? null

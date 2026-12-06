@@ -7,6 +7,7 @@ import 'package:dio/dio.dart';
 import 'package:dio/io.dart';
 import 'package:fl_clash/common/common.dart';
 import 'package:fl_clash/common/release_asset.dart';
+import 'package:fl_clash/common/release_version.dart';
 import 'package:fl_clash/enum/enum.dart';
 import 'package:fl_clash/plugins/app.dart';
 import 'package:fl_clash/models/common.dart';
@@ -302,23 +303,6 @@ class Request {
       commonPrint.log('checkGeoIdentity error $e', logLevel: LogLevel.warning);
       return Result.error(e.toString());
     }
-  }
-}
-
-// DownloadManager reports an HTTP failure by its status code.
-Future<T> _releaseFile<T>(String name, Future<T> Function() fetch) async {
-  try {
-    return await fetch();
-  } on DioException catch (error) {
-    if (error.response?.statusCode == HttpStatus.notFound) {
-      throw ReleaseFileMissingException(name);
-    }
-    rethrow;
-  } on SystemDownloadException catch (error) {
-    if (error.reason == HttpStatus.notFound) {
-      throw ReleaseFileMissingException(name);
-    }
-    rethrow;
   }
 }
 

@@ -80,7 +80,9 @@ Future<ProviderContainer> _pumpDetail(
   MitmBody responseBody = const MitmBody(),
   List<MitmModule> modules = const [],
   bool inSheet = false,
+  bool inPane = false,
   bool retry = false,
+  void Function()? onBodyRead,
 }) async {
   final contentType = mitmHeaderValue(
     (exchange ?? _exchange).responseHeader,
@@ -97,11 +99,17 @@ Future<ProviderContainer> _pumpDetail(
         7,
         response: true,
         contentType: contentType,
-      ).overrideWith(
-        (ref) async => bodyError == null
-            ? readMitmBody((responseBody, contentType, grpcOverLimitNote: null))
-            : throw bodyError,
-      ),
+      ).overrideWith((ref) async {
+        onBodyRead?.call();
+        if (bodyError != null) {
+          throw bodyError;
+        }
+        return readMitmBody((
+          responseBody,
+          contentType,
+          grpcOverLimitNote: null,
+        ));
+      }),
       mitmModulesProvider.overrideWith(() => _Modules(modules)),
     ],
   );

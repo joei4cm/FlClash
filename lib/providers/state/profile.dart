@@ -192,6 +192,26 @@ Future<List<MitmModuleSource>> mitmModuleSources(
   return sources;
 }
 
+typedef _CustomSetupRead = ({
+  List<Rule> rules,
+  List<ProxyGroup> proxyGroups,
+  List<ClashProvider> clashProviders,
+  List<CustomProxy> appProxies,
+  Map<int, String> proxyDialers,
+});
+
+Future<_CustomSetupRead> Function(Database) _customSetupReader(int profileId) =>
+    (db) async => (
+      rules: await db.rulesDao.queryProfileRules(profileId).get(),
+      proxyGroups: await db.proxyGroupsDao.query(profileId).get(),
+      clashProviders: await db.clashProvidersDao.query().get(),
+      appProxies: await db.customProxiesDao.query().get(),
+      proxyDialers: {
+        for (final dialer in await db.proxyDialersDao.query(profileId).get())
+          dialer.proxyId: dialer.target,
+      },
+    );
+
 Future<List<ProxyGroup>> _fallbackProxyGroups(int profileId) async {
   final stored = await database.proxyGroupsDao.query(profileId).get();
   return [

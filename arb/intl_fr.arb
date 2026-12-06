@@ -1026,6 +1026,7 @@
   "mitm": "MITM",
   "httpsDecryption": "Déchiffrement HTTPS",
   "httpCapture": "Capture HTTP",
+  "httpCaptureDesc": "Enregistre les requêtes vers les hôtes listés dans Nom d’hôte, à consulter dans les détails de la connexion. Les enregistrements restent uniquement en mémoire.",
   "httpCaptureNoHosts": "Rien n’est enregistré tant qu’aucun hôte n’est ajouté dans Nom d’hôte.",
   "httpCaptureLimit": "Nombre maximal d’enregistrements",
   "httpCaptureMemoryOnly": "Gardé en mémoire uniquement",

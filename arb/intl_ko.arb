@@ -1026,6 +1026,7 @@
   "mitm": "MITM",
   "httpsDecryption": "HTTPS 복호화",
   "httpCapture": "HTTP 캡처",
+  "httpCaptureDesc": "호스트 이름에 나열한 호스트의 요청을 기록하며, 연결 세부 정보에서 볼 수 있습니다. 기록은 메모리에만 보관됩니다.",
   "httpCaptureNoHosts": "호스트 이름에 호스트를 추가할 때까지 아무것도 기록되지 않습니다.",
   "httpCaptureLimit": "최대 기록 수",
   "httpCaptureMemoryOnly": "메모리에만 보관",

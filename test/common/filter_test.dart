@@ -33,15 +33,13 @@ void main() {
       dnsQuery('d.test', initiator: DnsQueryInitiator.direct, cached: true),
     ];
 
-    DnsQueryFeed searched(List<DnsQuery> queries, String query) =>
-        DnsQueryFeed()
-          ..offer(queries)
-          ..search(query);
+    DnsQueriesState searched(List<DnsQuery> queries, String query) =>
+        DnsQueriesState(dnsQueries: queries, query: query);
 
     List<String> domains(List<DnsQuery> queries, String query) => searched(
       queries,
       query,
-    ).shown.map((dnsQuery) => dnsQuery.domain).toList();
+    ).list.map((dnsQuery) => dnsQuery.domain).toList();
 
     List<String> filtered(RecordFacetKind kind, String value) => queries
         .whereFilters(dnsQueryFacets, [RecordFilter(kind, value)])

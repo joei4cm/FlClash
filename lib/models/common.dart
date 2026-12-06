@@ -347,10 +347,58 @@ final trackerInfoFacets = <RecordFacet<TrackerInfo>>[
   RecordFacet(RecordFacetKind.proxy, (info) => info.chains),
 ];
 
+final trackerInfoGroupers = <RecordGrouper<TrackerInfo>>[
+  RecordGrouper(RecordGrouping.app, (info) => info.metadata.process),
+  RecordGrouper(RecordGrouping.host, (info) => info.title),
+  RecordGrouper(RecordGrouping.rule, (info) => info.ruleText),
+  RecordGrouper(RecordGrouping.exit, (info) => info.chains.firstOrNull ?? ''),
+];
+
+@immutable
+class TrackerInfosState {
+  final List<TrackerInfo> trackerInfos;
+  final String query;
+  final bool autoScrollToEnd;
+
+  const TrackerInfosState({
+    this.trackerInfos = const [],
+    this.query = '',
+    this.autoScrollToEnd = true,
+  });
+
+  TrackerInfosState copyWith({
+    List<TrackerInfo>? trackerInfos,
+    String? query,
+    bool? autoScrollToEnd,
+  }) => TrackerInfosState(
+    trackerInfos: trackerInfos ?? this.trackerInfos,
+    query: query ?? this.query,
+    autoScrollToEnd: autoScrollToEnd ?? this.autoScrollToEnd,
+  );
+}
+
 final _trackerInfoSearchTexts = Expando<String>();
 
 /// Whether a connection matches what was typed in the search, or null when
 /// every connection does.
+extension TrackerInfosStateExt on TrackerInfosState {
+  bool get isSearching => SearchQuery(query).isNotEmpty;
+
+  List<TrackerInfo> get list {
+    final searchQuery = SearchQuery(query);
+    if (searchQuery.isEmpty) {
+      return trackerInfos;
+    }
+    return trackerInfos
+        .whereMatches(
+          searchQuery,
+          (trackerInfo) => trackerInfo.searchFields,
+          texts: _trackerInfoSearchTexts,
+        )
+        .toList();
+  }
+}
+
 bool Function(TrackerInfo trackerInfo)? trackerInfoQueryMatcher(String query) {
   final connectionQuery = ConnectionQuery.parse(query);
   final searchQuery = SearchQuery(connectionQuery.text);
@@ -426,6 +474,15 @@ extension DnsQueryExt on DnsQuery {
   ];
 }
 
+@freezed
+abstract class DnsQueriesState with _$DnsQueriesState {
+  const factory DnsQueriesState({
+    @Default([]) List<DnsQuery> dnsQueries,
+    @Default('') String query,
+    @Default(true) bool autoScrollToEnd,
+  }) = _DnsQueriesState;
+}
+
 final dnsQueryFacets = <RecordFacet<DnsQuery>>[
   RecordFacet(RecordFacetKind.type, (query) => [query.type]),
   for (final kind in const [
@@ -441,6 +498,20 @@ final dnsQueryFacets = <RecordFacet<DnsQuery>>[
       ],
     ),
 ];
+
+extension DnsQueriesStateExt on DnsQueriesState {
+  bool get isSearching => SearchQuery(query).isNotEmpty;
+
+  List<DnsQuery> get list {
+    final searchQuery = SearchQuery(query);
+    if (searchQuery.isEmpty) {
+      return dnsQueries;
+    }
+    return dnsQueries
+        .whereMatches(searchQuery, (dnsQuery) => dnsQuery.searchFields)
+        .toList();
+  }
+}
 
 const defaultDavFileName = 'backup.zip';
 const _davPasswordFormatVersion = 'v1';

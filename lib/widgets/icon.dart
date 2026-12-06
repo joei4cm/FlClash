@@ -391,7 +391,7 @@ class PackageIcon extends ConsumerStatefulWidget {
   ConsumerState<PackageIcon> createState() => _PackageIconState();
 }
 
-class _PackageIconState extends State<PackageIcon>
+class _PackageIconState extends ConsumerState<PackageIcon>
     with _PackageIconLoader<PackageIcon> {
   @override
   String packageNameOf(PackageIcon widget) => widget.packageName;
