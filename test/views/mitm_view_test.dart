@@ -155,6 +155,11 @@ void main() {
     await tester.pumpAndSettle();
   }
 
+  Future<void> openCapture(WidgetTester tester) async {
+    await tester.tap(find.text(currentAppLocalizations.httpCapture));
+    await tester.pumpAndSettle();
+  }
+
   Future<void> toggleEnable(WidgetTester tester) async {
     await tester.tap(
       find.descendant(

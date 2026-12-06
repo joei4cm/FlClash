@@ -56,6 +56,9 @@ class ConditionFilterController<T extends Object, S extends Enum>
 
   ConditionFilterController({
     required super.facets,
+    super.groupers,
+    super.grouping,
+    super.onGroupingChanged,
     required this.statuses,
     required this.fields,
     required this.labelOf,
@@ -299,8 +302,14 @@ class ConditionFilterController<T extends Object, S extends Enum>
 typedef ConnectionFilterController =
     ConditionFilterController<TrackerInfo, ConnectionStatus>;
 
-ConnectionFilterController connectionFilters() => ConditionFilterController(
+ConnectionFilterController connectionFilters({
+  RecordGrouping? grouping,
+  ValueChanged<RecordGrouping?>? onGroupingChanged,
+}) => ConditionFilterController(
   facets: trackerInfoFacets,
+  groupers: trackerInfoGroupers,
+  grouping: grouping,
+  onGroupingChanged: onGroupingChanged,
   statuses: ConnectionStatus.values,
   fields: ConnectionField.values,
   labelOf: (status) => status.label,

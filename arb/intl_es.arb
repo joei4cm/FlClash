@@ -1026,6 +1026,7 @@
   "mitm": "MITM",
   "httpsDecryption": "Descifrado HTTPS",
   "httpCapture": "Captura HTTP",
+  "httpCaptureDesc": "Registra las solicitudes a los hosts indicados en Nombre de host, para verlas en los detalles de la conexión. Los registros solo se guardan en memoria.",
   "httpCaptureNoHosts": "No se registra nada hasta que añadas hosts en Nombre de host.",
   "httpCaptureLimit": "Máximo de registros",
   "httpCaptureMemoryOnly": "Solo se guarda en memoria",

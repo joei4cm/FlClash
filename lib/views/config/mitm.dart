@@ -10,6 +10,7 @@ import 'package:fl_clash/models/models.dart';
 import 'package:fl_clash/plugins/app.dart';
 import 'package:fl_clash/providers/app.dart';
 import 'package:fl_clash/providers/config.dart';
+import 'package:fl_clash/providers/database.dart';
 import 'package:fl_clash/providers/mitm.dart';
 import 'package:fl_clash/state.dart';
 import 'package:fl_clash/ui/icons/icons.dart';
@@ -48,7 +49,8 @@ class MitmOptionsView extends ConsumerStatefulWidget {
   ConsumerState<MitmOptionsView> createState() => _MitmOptionsViewState();
 }
 
-class _MitmOptionsViewState extends ConsumerState<MitmOptionsView> {
+class _MitmOptionsViewState extends ConsumerState<MitmOptionsView>
+    with RouteSettledMixin<MitmOptionsView> {
   late final AppLifecycleListener _lifecycle;
 
   bool get isAndroid => widget.isAndroid;

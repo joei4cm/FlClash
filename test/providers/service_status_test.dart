@@ -279,6 +279,15 @@ void main() {
     scope.dispose();
   });
 
+  void answerWith(String Function() status) {
+    when(() => core.serviceCheck(any())).thenAnswer((invocation) async {
+      final params =
+          invocation.positionalArguments.single as ServiceCheckParams;
+      sweeps.add(params);
+      return [_item(params.names.single, status: status())];
+    });
+  }
+
   testWidgets('hiding a failed service cancels its recheck until shown again', (
     tester,
   ) async {

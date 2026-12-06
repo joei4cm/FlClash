@@ -42,6 +42,8 @@ final class _OpenAction extends _ListItemAction {
     required this.forceFull,
     required this.enabled,
   });
+
+  Widget buildPage(BuildContext context) => widget ?? builder!(context);
 }
 
 final class _OptionsAction<T> extends _ListItemAction {

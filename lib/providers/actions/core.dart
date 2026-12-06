@@ -147,6 +147,9 @@ class CoreAction extends _$CoreAction {
       }
       return applied;
     } catch (error) {
+      if (authorizedNow) {
+        setup._forgetTunAuthorization();
+      }
       _markStopped(error);
       rethrow;
     } finally {

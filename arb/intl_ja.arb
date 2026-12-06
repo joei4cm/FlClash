@@ -1026,6 +1026,7 @@
   "mitm": "MITM",
   "httpsDecryption": "HTTPS 復号",
   "httpCapture": "HTTP キャプチャ",
+  "httpCaptureDesc": "ホスト名に記載したホストへのリクエストを記録し、接続の詳細で確認できます。記録はメモリ上にのみ保持されます。",
   "httpCaptureNoHosts": "「ホスト名」にホストを追加するまで何も記録されません。",
   "httpCaptureLimit": "最大記録数",
   "httpCaptureMemoryOnly": "メモリにのみ保存",

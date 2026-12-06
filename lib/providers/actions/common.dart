@@ -177,7 +177,7 @@ class CommonAction extends _$CommonAction {
       );
       if (res == true) {
         if (asset == null) {
-          _openReleasePage();
+          _openReleasePage(tag);
         } else {
           unawaited(_downloadUpdate(tag, updateAssetName(tag, asset)));
         }
@@ -196,8 +196,8 @@ class CommonAction extends _$CommonAction {
     }
   }
 
-  void _openReleasePage() {
-    unawaited(openReleasePage());
+  void _openReleasePage(String tag) {
+    unawaited(openReleasePage(tag));
   }
 
   /// Downloads the latest release for this build even when it is not newer.
@@ -264,7 +264,7 @@ class CommonAction extends _$CommonAction {
         return;
       }
       if (error is ReleaseFileMissingException) {
-        _openReleasePage();
+        _openReleasePage(tag);
         dialogs.showBanner(currentAppLocalizations.updateFileMissing);
         return;
       }

@@ -7,8 +7,10 @@ import 'package:fl_clash/enum/enum.dart';
 import 'package:fl_clash/features/features.dart';
 import 'package:fl_clash/models/models.dart';
 import 'package:fl_clash/plugins/app.dart';
-import 'package:fl_clash/providers/app.dart';
+import 'package:fl_clash/providers/providers.dart';
+import 'package:fl_clash/ui/icons/icons.dart';
 import 'package:fl_clash/widgets/widgets.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -633,9 +635,11 @@ void main() {
           homeBuilder: (child) => HostScaffold(body: child),
           child: TrackerInfoGroupedList(
             groups: [
-              RecordGroup('com.own', [_tracker(process: 'com.own')]),
-              RecordGroup('com.plain', [_tracker(process: 'com.plain')]),
-              RecordGroup('', [_tracker(process: '')]),
+              RecordGroup('com.own', 'com.own', [_tracker(process: 'com.own')]),
+              RecordGroup('com.plain', 'com.plain', [
+                _tracker(process: 'com.plain'),
+              ]),
+              RecordGroup('', '', [_tracker(process: '')]),
             ],
             grouping: RecordGrouping.app,
             isLive: false,

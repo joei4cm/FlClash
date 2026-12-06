@@ -5,6 +5,7 @@ export 'tracker_detail_parts.dart';
 export 'tracker_clock.dart';
 export 'tracker_info_item.dart';
 export 'tracker_info_list.dart';
+export 'tracker_info_table.dart';
 export 'connection_rows.dart';
 export 'record_feed.dart';
 export 'tracker_texts.dart';
