@@ -39,7 +39,7 @@ int _minuteOf(int micros) => micros ~/ Duration.microsecondsPerMinute;
 class ConnectionRows extends ChangeNotifier implements MinuteRows<String> {
   final int rowLimit;
 
-  ConnectionRows({this.rowLimit = 2 * maxRequestsLength});
+  ConnectionRows({this.rowLimit = pausedMaxRequestsLength});
 
   ConnectionLog? _log;
   final _traffic = StaggeredNotifier();
