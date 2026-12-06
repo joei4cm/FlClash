@@ -1,7 +1,7 @@
 import 'dart:async';
 
+import 'package:fl_clash/common/constant.dart';
 import 'package:fl_clash/enum/enum.dart';
-import 'package:fl_clash/common/common.dart';
 import 'package:fl_clash/core/controller.dart';
 import 'package:fl_clash/core/interface.dart';
 import 'package:fl_clash/features/features.dart';
@@ -10,6 +10,7 @@ import 'package:fl_clash/providers/app.dart';
 import 'package:fl_clash/providers/core.dart';
 import 'package:fl_clash/providers/database.dart';
 import 'package:fl_clash/state.dart';
+import 'package:fl_clash/ui/icons/icons.dart';
 import 'package:fl_clash/ui/ui.dart';
 import 'package:fl_clash/views/connection/requests.dart';
 import 'package:fl_clash/widgets/record.dart';
@@ -89,9 +90,7 @@ void main() {
     await tester.pumpWidget(
       UncontrolledProviderScope(
         container: container,
-        child: const TestApp(
-          child: RequestsView(initialFeed: RequestFeed.live),
-        ),
+        child: const TestApp(child: RequestsView()),
       ),
     );
     await tester.pump();
@@ -124,19 +123,18 @@ void main() {
     await teardownView(tester);
   });
 
-  testWidgets('shows nothing until core answers, then its rows at once', (
+  testWidgets('lists a connection the Core reports that no event told of', (
     tester,
   ) async {
     final pending = Completer<List<TrackerInfo>>();
     whenConnections<RankedTrackerInfos>(core, () => pending.future);
 
     await pumpConnections(tester);
-    expect(find.byType(NullStatus), findsNothing);
     expect(find.textContaining('alpha.test'), findsNothing);
 
     pending.complete([_tracker(id: 'a', host: 'alpha.test')]);
     await tester.pump();
-    await tester.pump();
+    await pumpSettled(tester);
 
     expect(find.byType(NullStatus), findsNothing);
     expect(find.textContaining('alpha.test'), findsWidgets);
@@ -145,7 +143,7 @@ void main() {
     await teardownView(tester);
   });
 
-  testWidgets('shows its first connections while its page is pushed in', (
+  testWidgets('shows the connections it holds while its page is pushed in', (
     tester,
   ) async {
     whenConnections<RankedTrackerInfos>(
@@ -163,12 +161,9 @@ void main() {
         child: TestApp(
           child: Builder(
             builder: (context) => TextButton(
-              onPressed: () => Navigator.of(context).push(
-                HostPageRoute<void>(
-                  builder: (_) =>
-                      const RequestsView(initialFeed: RequestFeed.live),
-                ),
-              ),
+              onPressed: () => Navigator.of(
+                context,
+              ).push(HostPageRoute<void>(builder: (_) => const RequestsView())),
               child: const Text('open'),
             ),
           ),
@@ -207,7 +202,7 @@ void main() {
     await teardownView(tester);
   });
 
-  testWidgets('orders rows by total traffic, then newest first', (
+  testWidgets('lists the newest connection first, whatever its traffic', (
     tester,
   ) async {
     whenConnections<RankedTrackerInfos>(
@@ -218,26 +213,36 @@ void main() {
         _tracker(
           id: 'c',
           host: 'gamma.test',
-          download: 100,
-          start: DateTime.utc(2026, 2),
+          download: 300,
+          start: DateTime.utc(2026, 3),
         ),
       ],
     );
 
-    await pumpConnections(tester);
-    await pumpSettled(tester);
+    for (final width in [1400.0, 600.0]) {
+      await pumpConnections(tester, width: width);
+      await pumpSettled(tester);
 
-    double topOf(String host) =>
-        tester.getTopLeft(find.textContaining(host).first).dy;
-    expect(topOf('beta.test'), lessThan(topOf('gamma.test')));
-    expect(topOf('gamma.test'), lessThan(topOf('alpha.test')));
+      double topOf(String host) =>
+          tester.getTopLeft(find.textContaining(host).first).dy;
+      expect(
+        topOf('gamma.test'),
+        lessThan(topOf('beta.test')),
+        reason: '$width',
+      );
+      expect(
+        topOf('beta.test'),
+        lessThan(topOf('alpha.test')),
+        reason: '$width',
+      );
+    }
     expect(tester.takeException(), null);
 
     await teardownView(tester);
   });
 
-  testWidgets('a wide page lays the connections out as a table and closes '
-      'a row from its menu', (tester) async {
+  testWidgets('a wide page closes a row from its menu and keeps the rows '
+      'where they are', (tester) async {
     var connections = [
       _tracker(id: 'a', host: 'alpha.test', chains: const ['Tokyo', 'Proxy']),
       _tracker(id: 'b', host: 'beta.test'),
@@ -248,30 +253,12 @@ void main() {
     await pumpConnections(tester);
     await pumpSettled(tester);
 
-    for (final label in [
-      'Process',
-      'Target',
-      'Protocol',
-      'Rule',
-      'Exit',
-      'Download',
-      'Upload',
-      'Downloaded',
-      'Uploaded',
-      'Duration',
-    ]) {
-      expect(find.text(label), findsOneWidget);
-    }
-    expect(find.byType(TrackerInfoTableRow), findsNWidgets(2));
-    expect(find.byType(Divider), findsNothing);
-    expect(
-      tester
-          .widgetList<TrackerInfoTableRow>(find.byType(TrackerInfoTableRow))
-          .map((row) => row.striped)
-          .toSet(),
-      {true, false},
-    );
-    expect(find.text('Tokyo'), findsOneWidget);
+    expect(find.byType(TrackerInfoItem), findsNWidgets(2));
+
+    double topOf(String host) =>
+        tester.getTopLeft(find.textContaining(host).first).dy;
+    final alphaTop = topOf('alpha.test');
+    final betaTop = topOf('beta.test');
 
     await tester.longPress(find.textContaining('alpha.test').first);
     await tester.pumpAndSettle();
@@ -280,8 +267,10 @@ void main() {
     await tester.pumpAndSettle();
 
     verify(() => core.closeConnection('a')).called(1);
-    expect(find.textContaining('alpha.test'), findsNothing);
-    expect(find.textContaining('beta.test'), findsWidgets);
+    await pumpSettled(tester);
+    expect(container.read(requestsProvider)['a']!.isActive, isFalse);
+    expect(topOf('alpha.test'), alphaTop);
+    expect(topOf('beta.test'), betaTop);
     expect(tester.takeException(), null);
 
     await teardownView(tester);
@@ -297,8 +286,8 @@ void main() {
       ],
     );
 
-    await pumpConnections(tester, width: 1100);
-    await pumpSettled(tester);
+      await pumpConnections(tester, width: 900);
+      await pumpSettled(tester);
 
     expect(find.text('Downloaded'), findsOneWidget);
     expect(find.text('Uploaded'), findsOneWidget);
@@ -342,8 +331,30 @@ void main() {
           (widget) =>
               widget is TrackerTargetText && widget.trackerInfo.id == 'a',
         ),
+        findsOneWidget,
+      );
+      expect(tester.takeException(), null);
+
+      await teardownView(tester);
+    });
+  }
+
+  testWidgets('the menu closes every open connection once that is confirmed', (
+    tester,
+  ) async {
+    whenConnections<ConnectionPoll>(
+      core,
+      () async => [_tracker(id: 'a', host: 'alpha.test')],
+    );
+    when(() => core.closeConnections()).thenAnswer((_) async {});
+
+    await pumpConnections(tester, width: 600);
+    await pumpSettled(tester);
+    await tester.tap(
+      find.descendant(
+        of: find.byType(AppBar),
+        matching: find.byGlyph(AppGlyphs.more),
       ),
-      findsOneWidget,
     );
     expect(tester.takeException(), null);
 
@@ -369,12 +380,12 @@ void main() {
 
     await tester.tap(find.text('Process'));
     await tester.pumpAndSettle();
-    expect(topOf('beta.test'), lessThan(topOf('gamma.test')));
-    expect(topOf('gamma.test'), lessThan(topOf('alpha.test')));
+    await tester.tap(find.text('Close all active connections'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.widgetWithText(TextButton, 'Close'));
+    await tester.pumpAndSettle();
 
-    await pumpSettled(tester);
-    expect(topOf('beta.test'), lessThan(topOf('gamma.test')));
-    expect(topOf('gamma.test'), lessThan(topOf('alpha.test')));
+    verify(() => core.closeConnections()).called(1);
 
     await teardownView(tester);
   });
@@ -389,6 +400,34 @@ void main() {
 
     expect(find.byType(NullStatus), findsOneWidget);
     expect(tester.takeException(), null);
+
+    await teardownView(tester);
+  });
+
+  testWidgets('a late snapshot closes only the connections opened before it '
+      'was asked for', (tester) async {
+    final pending = Completer<List<TrackerInfo>>();
+    whenConnections<ConnectionPoll>(core, () => pending.future);
+    final requests = container.read(requestsProvider.notifier);
+    requests.addRequest(
+      _tracker(
+        id: 'before',
+        start: DateTime.now().subtract(const Duration(seconds: 5)),
+      ),
+    );
+
+    await pumpConnections(tester);
+    requests.addRequest(_tracker(id: 'after', start: DateTime.now()));
+    await tester.runAsync(
+      () => Future<void>.delayed(const Duration(milliseconds: 1100)),
+    );
+    pending.complete(const []);
+    await tester.pump();
+    await tester.pump();
+
+    final log = container.read(requestsProvider);
+    expect(log['before']!.isActive, isFalse);
+    expect(log['after']!.isActive, isTrue);
 
     await teardownView(tester);
   });

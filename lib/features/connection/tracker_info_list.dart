@@ -1,14 +1,12 @@
-import 'package:fl_clash/enum/enum.dart';
 import 'package:fl_clash/models/models.dart';
 import 'package:fl_clash/common/common.dart';
 import 'package:fl_clash/providers/app.dart';
 import 'package:fl_clash/ui/icons/icons.dart';
 import 'package:fl_clash/widgets/widgets.dart';
 import 'package:flutter/widgets.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import 'connection_rows.dart';
 import 'tracker_info_item.dart';
-import 'tracker_info_table.dart';
 
 class TrackerInfoListController extends ValueNotifier<TrackerInfosState> {
   TrackerInfoListController() : super(const TrackerInfosState());
@@ -334,8 +332,6 @@ Widget _buildTrackerInfoItem(
   TrackerInfo trackerInfo, {
   required bool isLive,
   required String detailTitle,
-  required RecordTable<TrackerInfo>? table,
-  required bool striped,
   ValueChanged<TrackerInfo>? onClose,
   ValueGetter<TrackerInfo>? latest,
 }) {
@@ -348,6 +344,44 @@ Widget _buildTrackerInfoItem(
       detailTitle: detailTitle,
       onClose: onClose,
     );
+
+class _TrackerInfoRow extends StatefulWidget {
+  final ConnectionRows rows;
+  final String id;
+  final TrackerInfo details;
+  final String detailTitle;
+  final ValueChanged<TrackerInfo>? onClose;
+
+  const _TrackerInfoRow({
+    required this.rows,
+    required this.id,
+    required this.details,
+    required this.detailTitle,
+    required this.onClose,
+  });
+
+  @override
+  State<_TrackerInfoRow> createState() => _TrackerInfoRowState();
+}
+
+class _TrackerInfoRowState extends State<_TrackerInfoRow> {
+  late var _details = widget.details;
+  var _due = false;
+  Widget? _built;
+
+  @override
+  void didUpdateWidget(_TrackerInfoRow oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (widget.detailTitle != oldWidget.detailTitle) {
+      _take();
+    } else if (identical(widget.details, _details)) {
+      return;
+    } else if (!widget.rows.staggersDetails) {
+      _take();
+    } else if (!_due) {
+      _due = true;
+      widget.rows.later(_takeLater);
+    }
   }
   return TrackerInfoItem(
     key: ValueKey(trackerInfo.id),

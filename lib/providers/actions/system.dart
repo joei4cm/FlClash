@@ -152,6 +152,8 @@ class SystemAction extends _$SystemAction {
         .update((state) => state.copyWith(autoLaunch: !state.autoLaunch));
   }
 
+  /// Logs a tray the platform refuses rather than throwing, as the first
+  /// show at startup has no caller to report to.
   Future<void> updateTray() async {
     await trayPort?.update(
       trayState: ref.read(trayStateProvider),

@@ -36,7 +36,9 @@ final class UpdateReady extends UpdateDownload {
 @visibleForTesting
 SelfUpdateAsset? Function() resolveSelfUpdateAsset = () => selfUpdateAssetFor(
   Abi.current(),
-  windowsInstalled: system.isWindows && isInstalledWindowsBuild,
+  replaceable: system.isWindows
+      ? isInstalledWindowsBuild
+      : macosAppUpdate?.canReplace ?? false,
 );
 
 SelfUpdateAsset? get selfUpdateAsset => resolveSelfUpdateAsset();

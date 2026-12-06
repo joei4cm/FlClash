@@ -7,8 +7,8 @@ import 'package:fl_clash/models/models.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 const _surge = r'''
-#!name=Ads
-#!desc=Removes ads\nfrom a few apps
+#!name=Sample
+#!desc=Rewrites a few\nsample hosts
 #!system=ios
 #!arguments=Toggle:true,Path:"a,b"
 
@@ -19,7 +19,7 @@ skip-proxy = example.com
 DOMAIN-SUFFIX,ads.example.com,REJECT
 DOMAIN,track.example.com,REJECT-TINYGIF,pre-matching
 IP-CIDR,10.0.0.1,REJECT-DROP,no-resolve
-AND,((DOMAIN-SUFFIX,googlevideo.com), (PROTOCOL,UDP)),REJECT
+AND,((DOMAIN-SUFFIX,video.a.test), (PROTOCOL,UDP)),REJECT
 URL-REGEX,"^https?://example\.com/ad,1",REJECT-DICT
 USER-AGENT,Example*,REJECT
 DOMAIN,proxied.example.com,PROXY
@@ -51,11 +51,11 @@ skip-server-cert-verify = true
 ''';
 
 const _loon = r'''
-#!name = Loon ads
+#!name = Loon sample
 #!desc = For Loon
 
 [Argument]
-Block = switch,true,false,tag=Block ads,desc=Blocks the ad requests
+Block = switch,true,false,tag=Block samples,desc=Blocks the ad requests
 Region = select,"US","JP",tag=Region
 
 [Rule]
@@ -1036,8 +1036,8 @@ URL-REGEX,^http://a\.com/ad,PROXY
     );
 
     test('reads its metadata and arguments', () {
-      expect(content.name, 'Ads');
-      expect(content.description, 'Removes ads\nfrom a few apps');
+      expect(content.name, 'Sample');
+      expect(content.description, 'Rewrites a few\nsample hosts');
       expect(content.system, 'ios');
       expect(
         [
@@ -1155,9 +1155,9 @@ hostname = %APPEND% {{{Host}}}
     );
 
     test('reads its arguments', () {
-      expect(content.name, 'Loon ads');
+      expect(content.name, 'Loon sample');
       final [block, region] = content.arguments;
-      expect(block.title, 'Block ads');
+      expect(block.title, 'Block samples');
       expect(block.type, MitmModuleArgumentType.toggle);
       expect(block.defaultValue, 'true');
       expect(block.description, 'Blocks the ad requests');
@@ -1204,21 +1204,21 @@ Region = select,"US","JP"
 Limit = input,"5",type=number
 
 [Script]
-Ads = type=http-response,pattern=^https?://(www\.)?a\.com/v\d{1,3},requires-body=1,max-size=-1,script-path=https://cdn.test/ads.js,engine=webview,argument="a=1,b=2"
-http-response ^https:\/\/b\.com\/x script-path=https://cdn.test/b.js, requires-body=true, timeout=10, tag=Loon B, argument=[{Block},{Region},{Limit}], enable={Block}
-http-request ^https:\/\/c\.com script-path=https://cdn.test/c.js, enable=false
-http-request = type=http-request,pattern=^https://d\.com,script-path=https://cdn.test/d.js
+Sample = type=http-response,pattern=^https?://(www\.)?a\.test/v\d{1,3},requires-body=1,max-size=-1,script-path=https://cdn.test/sample.js,engine=webview,argument="a=1,b=2"
+http-response ^https:\/\/b\.test\/x script-path=https://cdn.test/b.js, requires-body=true, timeout=10, tag=Loon B, argument=[{Block},{Region},{Limit}], enable={Block}
+http-request ^https:\/\/c\.test script-path=https://cdn.test/c.js, enable=false
+http-request = type=http-request,pattern=^https://d\.test,script-path=https://cdn.test/d.js
 cron "0 8 * * *" script-path=https://cdn.test/cron.js
 Event = type=event,event-name=network-changed,script-path=https://cdn.test/e.js
-Here = type=http-request,pattern=^https://e\.com,script-path=e.js
-Later = type=http-request,pattern=^https://f\.com,script-path=https://cdn.test/f.js
+Here = type=http-request,pattern=^https://e\.test,script-path=e.js
+Later = type=http-request,pattern=^https://f\.test,script-path=https://cdn.test/f.js
 network-changed script-path=https://cdn.test/net.js, tag=Loon Net
 Wake = type=event,event-name=notification,script-path=https://cdn.test/n.js
 generic script-path=https://cdn.test/tool.js, tag=Tool, timeout=60
 DNS = type=dns,script-path=https://cdn.test/dns.js
 ''';
     const resources = {
-      'https://cdn.test/ads.js': 'ads0.js',
+      'https://cdn.test/sample.js': 'ads0.js',
       'https://cdn.test/b.js': 'b0.js',
       'https://cdn.test/c.js': 'c0.js',
       'https://cdn.test/d.js': 'd0.js',
@@ -1236,16 +1236,16 @@ DNS = type=dns,script-path=https://cdn.test/dns.js
       );
 
       expect(content.script, [
-        r'Ads = type=http-response,pattern="^https?://(www\.)?a\.com/v\d{1,3}",script-path=ads0.js,requires-body=1,max-size=-1,argument="a=1,b=2"',
-        r'Loon B = type=http-response,pattern=^https:\/\/b\.com\/x,script-path=b0.js,requires-body=true,timeout=10,argument-json="{\"Block\":true,\"Region\":\"JP\",\"Limit\":5}"',
-        r'http-request = type=http-request,pattern=^https://d\.com,script-path=d0.js',
+        r'Sample = type=http-response,pattern="^https?://(www\.)?a\.test/v\d{1,3}",script-path=ads0.js,requires-body=1,max-size=-1,argument="a=1,b=2"',
+        r'Loon B = type=http-response,pattern=^https:\/\/b\.test\/x,script-path=b0.js,requires-body=true,timeout=10,argument-json="{\"Block\":true,\"Region\":\"JP\",\"Limit\":5}"',
+        r'http-request = type=http-request,pattern=^https://d\.test,script-path=d0.js',
         'cron.js = type=cron,cronexp="0 8 * * *",script-path=cron0.js',
         'Event = type=event,event-name=network-changed,script-path=e0.js',
         'Loon Net = type=event,event-name=network-changed,script-path=net0.js',
         'Tool = type=generic,script-path=tool0.js,timeout=60',
       ]);
       expect(content.resourceUrls, {
-        'https://cdn.test/ads.js',
+        'https://cdn.test/sample.js',
         'https://cdn.test/b.js',
         'https://cdn.test/d.js',
         'https://cdn.test/cron.js',
@@ -1278,7 +1278,7 @@ DNS = type=dns,script-path=https://cdn.test/dns.js
       );
 
       expect(content.script.map((line) => line.split(' = ').first), [
-        'Ads',
+        'Sample',
         'http-request',
         'cron.js',
         'Event',
@@ -1294,7 +1294,7 @@ DNS = type=dns,script-path=https://cdn.test/dns.js
 [Script]
 DNS = type=dns,script-path=https://cdn.test/dns.js
 [MITM]
-hostname = a.com
+hostname = a.test
 ''').declaredScripts,
         0,
       );
@@ -1342,7 +1342,7 @@ $line
       expect(mitmTaskName('generic script-path=t.js, tag=Tool'), 'Tool');
       expect(mitmTaskName('network-changed script-path=n.js'), 'n.js');
       expect(
-        mitmTaskName('Ads = type=http-response,pattern=a,script-path=a.js'),
+        mitmTaskName('Sample = type=http-response,pattern=a,script-path=a.js'),
         isNull,
       );
     });
@@ -1350,10 +1350,10 @@ $line
 
   group('a Quantumult X snippet', () {
     const snippet = r'''
-#!name=QX Ads
-hostname = a.com, -b.com
-host-suffix, ads.a.com, reject
-HOST, track.a.com, direct
+#!name=QX Sample
+hostname = a.test, -b.test
+host-suffix, ads.a.test, reject
+HOST, track.a.test, direct
 ip-cidr, 10.0.0.0/8, reject, no-resolve
 host-keyword, ad, proxy
 user-agent, App*, reject
@@ -1387,11 +1387,11 @@ some text that is not a line of a snippet
     final content = parseMitmModule(snippet, resources: resources);
 
     test('is read without sections', () {
-      expect(content.name, 'QX Ads');
-      expect(content.hostname, ['a.com', '-b.com']);
+      expect(content.name, 'QX Sample');
+      expect(content.hostname, ['a.test', '-b.test']);
       expect(content.rules, [
-        'DOMAIN-SUFFIX,ads.a.com,REJECT',
-        'DOMAIN,track.a.com,DIRECT',
+        'DOMAIN-SUFFIX,ads.a.test,REJECT',
+        'DOMAIN,track.a.test,DIRECT',
         'IP-CIDR,10.0.0.0/8,REJECT,no-resolve',
         'DOMAIN-KEYWORD,ad,PROXY',
       ]);
@@ -1407,7 +1407,11 @@ some text that is not a line of a snippet
         r"http-response-jq ^https?://a\.com/jq '.ads=[]'",
       ]);
       expect(content.mapLocal, [
-        r'^https?://a\.com/page data-type="file" data="page0.html" header="Content-Type:text/html|X-Mock:1"',
+        r'^https?://a\.test/page data-type="file" data="page0.html" header="Content-Type:text/html|X-Mock:1"',
+      ]);
+      expect(content.headerRewrite, [
+        r'http-request ^https?://a\.test/hdr header-text-replace (\r\n)X-Ad:.+(\r\n) $1',
+        r'http-response ^https?://a\.test/cache header-text-replace (\r\n)Cache-Control:.+(\r\n) "$1Cache-Control: no-cache$2"',
       ]);
       expect(content.headerRewrite, [
         r'http-request ^https?://a\.com/hdr header-text-replace (\r\n)X-Ad:.+(\r\n) $1',
@@ -1417,8 +1421,8 @@ some text that is not a line of a snippet
 
     test('turns script rewrites and tasks into script lines', () {
       expect(content.script, [
-        r'list.js = type=http-response,pattern=^https?://a\.com/list,requires-body=true,script-path=list0.js',
-        r'sign.js = type=http-request,pattern=^https?://a\.com/sign,script-path=sign0.js',
+        r'list.js = type=http-response,pattern=^https?://a\.test/list,requires-body=true,script-path=list0.js',
+        r'sign.js = type=http-request,pattern=^https?://a\.test/sign,script-path=sign0.js',
         'Check in = type=cron,cronexp="0 8 * * *",script-path=checkin0.js,timeout=120',
         'weekday.js = type=cron,cronexp="30 0 9 * * 1-5",script-path=weekday0.js,timeout=120',
         'Network = type=event,event-name=network-changed,script-path=net0.js,timeout=120',
@@ -1439,14 +1443,14 @@ some text that is not a line of a snippet
     test('reads its sections when it has them', () {
       final content = parseMitmModule(r'''
 [filter_local]
-host-suffix, x.com, reject
+host-suffix, x.test, reject
 [rewrite_local]
-^https://x\.com/a url reject
-hostname = x.com
+^https://x\.test/a url reject
+hostname = x.test
 [mitm]
-hostname = y.com
+hostname = y.test
 [general]
-network_check_url = http://bing.com
+network_check_url = http://check.test
 ''');
 
       expect(content.rules, ['DOMAIN-SUFFIX,x.com,REJECT']);
@@ -1459,7 +1463,7 @@ network_check_url = http://bing.com
   group('a Stash override', () {
     const override = r'''
 #!name=Ignored
-name: Stash Ads
+name: Stash Sample
 desc: Blocks ads
 arguments-version: 1
 arguments:
@@ -1480,45 +1484,45 @@ arguments:
     default: HK
 http:
   force-http-engine:
-    - a.com:80
+    - a.test:80
   mitm:
-    - a.com
-    - "*.b.com:*"
-    - c.com:8443
+    - a.test
+    - "*.b.test:*"
+    - c.test:8443
   url-rewrite:
-    - ^https?://a\.com/ad - reject-img
-    - ^https?://a\.com/old https://a.com/new 307
-    - ^https?://a\.com/in https://a.com/out transparent
+    - ^https?://a\.test/ad - reject-img
+    - ^https?://a\.test/old https://a.test/new 307
+    - ^https?://a\.test/in https://a.test/out transparent
   header-rewrite:
-    - ^https?://a\.com request-del X-Ad
-    - ^https?://a\.com response-add X-Seen 1
+    - ^https?://a\.test request-del X-Ad
+    - ^https?://a\.test response-add X-Seen 1
   body-rewrite:
-    - ^https?://a\.com/api response-replace-regex "ad":true "ad":false
-    - ^https?://a\.com/api response-jq del(.ads)
-    - ^https?://a\.com/api response-json-del ads
+    - ^https?://a\.test/api response-replace-regex "ad":true "ad":false
+    - ^https?://a\.test/api response-jq del(.ads)
+    - ^https?://a\.test/api response-json-del ads
   mock:
-    - match: ^https?://a\.com/empty
+    - match: ^https?://a\.test/empty
       text: '{}'
       status-code: 200
       headers:
         Content-Type: application/json
-    - match: ^https?://a\.com/blob
+    - match: ^https?://a\.test/blob
       base64: AAEC
-    - match: ^https?://a\.com/lines
+    - match: ^https?://a\.test/lines
       text: |
         one
         two
   script:
-    - match: ^https?://a\.com/list
+    - match: ^https?://a\.test/list
       name: list
       type: response
       require-body: true
       timeout: 10
       argument: '{"region":${args.region|json},"verbose":${args.verbose|json}}'
-    - match: ^https?://a\.com/req
+    - match: ^https?://a\.test/req
       name: missing
       type: request
-    - match: ^https?://a\.com/x
+    - match: ^https?://a\.test/x
       name: list
       type: dns
 cron:
@@ -1537,10 +1541,10 @@ script-providers:
 tiles:
   - name: panel
 rules:
-  - DOMAIN,ads.a.com,${args.policy}
-  - DOMAIN-SUFFIX,track.a.com,REJECT
+  - DOMAIN,ads.a.test,${args.policy}
+  - DOMAIN-SUFFIX,track.a.test,REJECT
   - RULE-SET,ads,REJECT
-  - DOMAIN,keep.a.com,$${args.policy}
+  - DOMAIN,keep.a.test,$${args.policy}
 dns:
   nameserver: [1.1.1.1]
 ''';
@@ -1555,7 +1559,7 @@ dns:
     );
 
     test('reads its metadata and arguments', () {
-      expect(content.name, 'Stash Ads');
+      expect(content.name, 'Stash Sample');
       expect(content.description, 'Blocks ads');
       expect(
         [
@@ -1585,13 +1589,13 @@ dns:
     test('spreads its http section over the lists', () {
       expect(content.hostname, ['a.com:80', 'a.com', '*.b.com', 'c.com:8443']);
       expect(content.urlRewrite, [
-        r'^https?://a\.com/ad reject-img',
-        r'^https?://a\.com/old https://a.com/new 307',
-        r'^https?://a\.com/in https://a.com/out header',
+        r'^https?://a\.test/ad reject-img',
+        r'^https?://a\.test/old https://a.test/new 307',
+        r'^https?://a\.test/in https://a.test/out header',
       ]);
       expect(content.headerRewrite, [
-        r'http-request ^https?://a\.com header-del X-Ad',
-        r'http-response ^https?://a\.com header-add X-Seen 1',
+        r'http-request ^https?://a\.test header-del X-Ad',
+        r'http-response ^https?://a\.test header-add X-Seen 1',
       ]);
       expect(content.bodyRewrite, [
         r'http-response ^https?://a\.com/api "ad":true "ad":false',
@@ -1599,15 +1603,15 @@ dns:
         r'http-response-jq ^https?://a\.com/api if (.ads | . != null and . != false) then del(.ads) else . end',
       ]);
       expect(content.mapLocal, [
-        r'^https?://a\.com/empty data-type="text" data="{}" status-code="200" header="Content-Type:application/json"',
-        r'^https?://a\.com/blob data-type="base64" data="AAEC"',
-        r'^https?://a\.com/lines data-type="base64" data="b25lCnR3bwo="',
+        r'^https?://a\.test/empty data-type="text" data="{}" status-code="200" header="Content-Type:application/json"',
+        r'^https?://a\.test/blob data-type="base64" data="AAEC"',
+        r'^https?://a\.test/lines data-type="base64" data="b25lCnR3bwo="',
       ]);
     });
 
     test('fills its scripts from the script providers', () {
       expect(content.script, [
-        r'list = type=http-response,pattern=^https?://a\.com/list,script-path=list0.js,requires-body=true,timeout=10,argument="{\"region\":\"JP\",\"verbose\":false}"',
+        r'list = type=http-response,pattern=^https?://a\.test/list,script-path=list0.js,requires-body=true,timeout=10,argument="{\"region\":\"JP\",\"verbose\":false}"',
         'checkin = type=cron,cronexp="0 8 * * *",script-path=checkin0.js,timeout=60',
       ]);
       expect(content.declaredScripts, 3);
@@ -1616,15 +1620,15 @@ dns:
 
     test('puts its arguments in its rules', () {
       expect(content.rules, [
-        'DOMAIN,ads.a.com,REJECT',
-        'DOMAIN-SUFFIX,track.a.com,REJECT',
+        'DOMAIN,ads.a.test,REJECT',
+        'DOMAIN-SUFFIX,track.a.test,REJECT',
       ]);
       expect(
         parseMitmModule(
           override,
           values: const {'policy': 'DIRECT'},
         ).rules.first,
-        'DOMAIN,ads.a.com,DIRECT',
+        'DOMAIN,ads.a.test,DIRECT',
       );
     });
 
@@ -1643,9 +1647,9 @@ dns:
     });
 
     test('is not taken for a Surge module or a snippet', () {
-      expect(parseMitmModule('[MITM]\nhostname = a.com').hostname, ['a.com']);
-      expect(parseMitmModule('rules:\n  - DOMAIN,a.com,REJECT').rules, [
-        'DOMAIN,a.com,REJECT',
+      expect(parseMitmModule('[MITM]\nhostname = a.test').hostname, ['a.test']);
+      expect(parseMitmModule('rules:\n  - DOMAIN,a.test,REJECT').rules, [
+        'DOMAIN,a.test,REJECT',
       ]);
       expect(parseMitmModule('name: Not a module').isEmpty, isTrue);
     });
@@ -1658,42 +1662,47 @@ dns:
   test('the user hostnames go first and module lines keep the list order', () {
     final first = parseMitmModule('''
 [MITM]
-hostname = %APPEND% a.com
-hostname = %INSERT% -b.a.com
+hostname = %APPEND% a.test
+hostname = %INSERT% -b.a.test
 [URL Rewrite]
 ^https://first _ reject
 [Rule]
-DOMAIN,first.com,REJECT
+DOMAIN,first.test,REJECT
 ''');
     final second = parseMitmModule('''
 [MITM]
-hostname = c.com
+hostname = c.test
 [URL Rewrite]
 ^https://second _ reject
 [Rule]
-DOMAIN,second.com,DIRECT
+DOMAIN,second.test,DIRECT
 ''');
 
-    final merged = mergeMitmModules(['-own.a.com'], [first, second]);
+    final merged = mergeMitmModules(['-own.a.test'], [first, second]);
 
-    expect(merged.mitm.hostname, ['-own.a.com', '-b.a.com', 'a.com', 'c.com']);
+    expect(merged.mitm.hostname, [
+      '-own.a.test',
+      '-b.a.test',
+      'a.test',
+      'c.test',
+    ]);
     expect(merged.mitm.urlRewrite, [
       '^https://first _ reject',
       '^https://second _ reject',
     ]);
     expect(merged.rules, [
-      'DOMAIN,first.com,REJECT',
-      'DOMAIN,second.com,DIRECT',
+      'DOMAIN,first.test,REJECT',
+      'DOMAIN,second.test,DIRECT',
     ]);
   });
 
   test('a resource is named by its content and keeps the extension', () {
-    final name = mitmResourceName('https://a.com/x/blank.JSON?v=1', [1, 2, 3]);
+    final name = mitmResourceName('https://a.test/x/blank.JSON?v=1', [1, 2, 3]);
 
     expect(name, endsWith('.json'));
     expect(name, hasLength(32 + '.json'.length));
-    expect(mitmResourceName('https://a.com/x/blank.JSON', [1, 2, 3]), name);
-    expect(mitmResourceName('https://a.com/x', [1, 2, 4]), hasLength(32));
+    expect(mitmResourceName('https://a.test/x/blank.JSON', [1, 2, 3]), name);
+    expect(mitmResourceName('https://a.test/x', [1, 2, 4]), hasLength(32));
   });
 
   test('a local module names its attachments by file name', () {
@@ -1703,9 +1712,9 @@ DOMAIN,second.com,DIRECT
 ^https://a data="one.json"
 ^https://b data="two.gif"
 [Script]
-Ads = type=http-response,pattern=^https://a,script-path=ads.js
+Sample = type=http-response,pattern=^https://a,script-path=sample.js
 ''',
-      resources: const {'one.json': 'h1.json', 'ads.js': 'h2.js'},
+      resources: const {'one.json': 'h1.json', 'sample.js': 'h2.js'},
     );
 
     expect(content.mapLocal, [contains('h1.json')]);
@@ -1809,7 +1818,7 @@ Ads = type=http-response,pattern=^https://a,script-path=ads.js
     test('is not added to a Stash override', () {
       expect(
         mitmAddLine(
-          'name: Ads\nhttp:\n  mitm:\n    - a.test\n',
+          'name: Sample\nhttp:\n  mitm:\n    - a.test\n',
           mitmUrlRewriteSection,
           mitmRejectLine(url),
         ),

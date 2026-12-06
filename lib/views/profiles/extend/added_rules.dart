@@ -101,7 +101,7 @@ class _AddedRulesContentState extends ConsumerState<AddedRulesContent> {
       child: ItemPositionProvider(
         position: ItemPosition.get(index, rules.length),
         child: Container(
-          margin: const EdgeInsets.symmetric(horizontal: 16),
+          margin: context.listInsets.page(),
           child: RuleItem(
             isEditing: selected.isNotEmpty,
             isSelected: selected.contains(rule.id),
@@ -135,7 +135,7 @@ class _AddedRulesContentState extends ConsumerState<AddedRulesContent> {
         slivers: [
           SliverToBoxAdapter(
             child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 16),
+              padding: context.listInsets.page(),
               child: ListHeader(
                 title: appLocalizations.addedRules,
                 caption: appLocalizations.addedRulesAfterScript,

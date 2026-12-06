@@ -128,9 +128,10 @@ Future<SetupState> setupState(Ref ref, int? profileId) async {
   Script? script;
   if (profileId != null) {
     if (profileType == ProfileType.custom) {
-      rules = await database.rulesDao.queryProfileRules(profileId).get();
-      proxyGroups = await database.proxyGroupsDao.query(profileId).get();
-      clashProviders = await database.clashProvidersDao.query().get();
+      final custom = await database.readApart(_customSetupReader(profileId));
+      rules = custom.rules;
+      proxyGroups = custom.proxyGroups;
+      clashProviders = custom.clashProviders;
       profileProviders = allProfileProviders;
       appProxies = await database.customProxiesDao.query().get();
       proxyDialers = {

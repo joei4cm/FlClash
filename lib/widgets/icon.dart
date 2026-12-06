@@ -12,6 +12,9 @@ import 'package:flutter_cache_manager/flutter_cache_manager.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_svg/svg.dart';
 
+export 'package:fl_clash/plugins/app_icon.dart'
+    show appIconBodies, appIconIdOf, hostAppIconBody;
+
 const _maxCachedIconBytes = 16 << 20;
 
 // The decode size is in dp and follows the pixel ratio an image resolves at,
@@ -378,14 +381,14 @@ class _ImageCacheWidgetState extends State<ImageCacheWidget> {
   }
 }
 
-class PackageIcon extends StatefulWidget {
+class PackageIcon extends ConsumerStatefulWidget {
   final String packageName;
   final double size;
 
   const PackageIcon({super.key, required this.packageName, required this.size});
 
   @override
-  State<PackageIcon> createState() => _PackageIconState();
+  ConsumerState<PackageIcon> createState() => _PackageIconState();
 }
 
 class _PackageIconState extends State<PackageIcon>

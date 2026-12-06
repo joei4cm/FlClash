@@ -46,7 +46,8 @@ final class _RustTrayHost implements TrayHost {
 final class Tray {
   Tray._();
 
-  static final Tray instance = Tray._();
+  @override
+  bool setTitle(String title) => setTrayTitle(title: title);
 
   final StreamController<TrayEvent> _events =
       StreamController<TrayEvent>.broadcast();
@@ -134,7 +135,7 @@ final class Tray {
     );
     if (!isApplied) {
       _signature = null;
-      return;
+      rethrow;
     }
     _itemsById = encoded.itemsById;
     _signature = encoded.signature;
