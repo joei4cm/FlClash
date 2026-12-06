@@ -1,5 +1,12 @@
 # Changelog
 
+## v0.9.28 (2026-12-07)
+
+**Features**
+
+- **upstream** Bring production onto upstream FlClash v0.9.5 (requests, proxies, dashboard, Core lifecycle) (d9ee842)
+- **core** Upgrade Clash.Meta to MetaCubeX Alpha and tighten live UI memory caps (818ec48)
+
 ## v0.9.27 (2026-11-30)
 
 **Bug Fixes**
