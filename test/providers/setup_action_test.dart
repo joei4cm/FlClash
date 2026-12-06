@@ -140,6 +140,7 @@ class TestSetupAction extends SetupAction {
     if (applyError case final error?) {
       throw error;
     }
+    await profileGate?.future;
     await preloadInvoke?.call();
     return true;
   }

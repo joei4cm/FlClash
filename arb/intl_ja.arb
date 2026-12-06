@@ -1707,5 +1707,42 @@
   "forceRestartCore": "強制再起動",
   "vpnPermissionNotGranted": "VPN の権限が許可されなかったため、VPN は起動しませんでした。ほかのアプリが常時接続 VPN に設定されている場合も起動できません。",
   "vpnServiceStartFailed": "VPN サービスを起動できませんでした。",
-  "findProcessMode": "プロセス検出"
+  "findProcessMode": "プロセス検出",
+  "contentKind": "種類",
+  "httpAnswerRedirect": "リダイレクト",
+  "httpAnswerReject": "拒否",
+  "httpAnswerScript": "スクリプトログの応答",
+  "httpBodyImage": "画像",
+  "httpBodyText": "テキスト",
+  "httpCaptureLimitDesc": "この件数を超えるか、メモリを {memory} 使うと、古い記録から消えます。本文は先頭の {body} だけ残します。",
+  "@httpCaptureLimitDesc": {
+    "placeholders": {
+      "memory": {},
+      "body": {}
+    }
+  },
+  "httpConditionShows": "表示するリクエスト: {count}",
+  "@httpConditionShows": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "httpConditionTip": "同じ項目の条件はいずれか、別の項目の条件はすべて満たす必要があります。",
+  "httpConditionValuesIn": "一覧にある{field}",
+  "@httpConditionValuesIn": {
+    "placeholders": {
+      "field": {
+        "type": "String"
+      }
+    }
+  },
+  "httpRewritten": "書き換え済み",
+  "owningConnection": "接続",
+  "regexReplace": "正規表現で置換",
+  "requestPath": "パス",
+  "selectHttpRequest": "リクエストを選択",
+  "selectHttpRequestHint": "リクエスト、応答、所要時間がここに表示されます",
+  "statusCode": "ステータスコード"
 }

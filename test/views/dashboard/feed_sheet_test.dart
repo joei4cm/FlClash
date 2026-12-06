@@ -101,7 +101,7 @@ void main() {
     await pumpCard(tester);
 
     for (final (label, status, empty) in [
-      ('Live connections', 'Active 0', 'No active connections'),
+      ('Live connections', null, 'No Connections yet'),
       ('Recent requests', 'All 0', 'No Connections yet'),
     ]) {
       await tester.tap(
@@ -112,7 +112,14 @@ void main() {
       );
       await tester.pumpAndSettle();
 
-      expect(shownStatusText(tester), status);
+      if (status == null) {
+        expect(
+          find.byType(ConditionFilterRow<TrackerInfo, ConnectionStatus>),
+          findsNothing,
+        );
+      } else {
+        expect(shownStatusText(tester), status);
+      }
       expect(find.text(empty), findsOneWidget);
 
       await tester.tap(find.byGlyph(AppGlyphs.close));

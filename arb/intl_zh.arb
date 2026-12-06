@@ -1724,4 +1724,13 @@
   "selectHttpRequest": "选择一个请求",
   "selectHttpRequestHint": "这里会显示它的请求、响应和耗时",
   "statusCode": "状态码"
+,
+  "httpCaptureLimitDesc": "达到这么多条，或占满 {memory} 内存后，最早的记录先被丢掉。每条正文只保留开头 {body}。",
+  "@httpCaptureLimitDesc": {
+    "placeholders": {
+      "memory": {},
+      "body": {}
+    }
+  }
 }
+

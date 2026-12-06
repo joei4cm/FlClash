@@ -190,7 +190,7 @@ void main() {
     await pumpCard(tester);
 
     for (final (label, list) in [
-      ('Live connections', ConditionFilterRow<TrackerInfo, ConnectionStatus>),
+      ('Live connections', null),
       ('Recent requests', ConditionFilterRow<TrackerInfo, ConnectionStatus>),
       ('DNS queries', ConditionFilterRow<DnsQuery, DnsStatus>),
     ]) {
@@ -199,10 +199,22 @@ void main() {
 
       final view = find.byType(RequestsView);
       expect(view, findsOneWidget);
-      expect(
-        find.descendant(of: view, matching: find.byType(list)),
-        findsOneWidget,
-      );
+      if (list == null) {
+        expect(
+          find.descendant(
+            of: view,
+            matching: find.byType(
+              ConditionFilterRow<TrackerInfo, ConnectionStatus>,
+            ),
+          ),
+          findsNothing,
+        );
+      } else {
+        expect(
+          find.descendant(of: view, matching: find.byType(list)),
+          findsOneWidget,
+        );
+      }
       expect(
         tester.getTopLeft(find.byType(SheetDragHandle)).dy,
         closeTo(_mobileSize.height * (1 - snapSheetDetents.first), 1),

@@ -1707,5 +1707,42 @@
   "forceRestartCore": "강제 다시 시작",
   "vpnPermissionNotGranted": "VPN 권한이 허용되지 않아 VPN을 시작하지 않았습니다. 다른 앱이 상시 사용 VPN으로 설정되어 있어도 시작할 수 없습니다.",
   "vpnServiceStartFailed": "VPN 서비스를 시작하지 못했습니다.",
-  "findProcessMode": "프로세스 찾기"
+  "findProcessMode": "프로세스 찾기",
+  "contentKind": "유형",
+  "httpAnswerRedirect": "리디렉션됨",
+  "httpAnswerReject": "거부됨",
+  "httpAnswerScript": "스크립트 응답",
+  "httpBodyImage": "이미지",
+  "httpBodyText": "텍스트",
+  "httpCaptureLimitDesc": "이 개수만큼 보관되거나 메모리를 {memory} 채우면 가장 오래된 기록부터 사라집니다. 본문은 앞부분 {body}만 남깁니다.",
+  "@httpCaptureLimitDesc": {
+    "placeholders": {
+      "memory": {},
+      "body": {}
+    }
+  },
+  "httpConditionShows": "표시할 요청: {count}",
+  "@httpConditionShows": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "httpConditionTip": "같은 항목의 조건은 하나만, 다른 항목의 조건은 모두 맞아야 합니다.",
+  "httpConditionValuesIn": "목록의 {field}",
+  "@httpConditionValuesIn": {
+    "placeholders": {
+      "field": {
+        "type": "String"
+      }
+    }
+  },
+  "httpRewritten": "다시 씀",
+  "owningConnection": "연결",
+  "regexReplace": "정규식 바꾸기",
+  "requestPath": "경로",
+  "selectHttpRequest": "요청 선택",
+  "selectHttpRequestHint": "요청, 응답, 소요 시간이 여기에 나타납니다",
+  "statusCode": "상태 코드"
 }
