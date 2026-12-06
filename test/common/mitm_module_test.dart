@@ -185,7 +185,7 @@ tcp-connection = true
 
     test('read Quantumult X MITM lines and interaction tasks', () {
       const snippet = r'''
-hostname = a.com
+hostname = a.test
 skip_dst_ip = 1.1.1.1, 8.8.8.8
 p12 = MIIJ...
 passphrase = secret
@@ -196,7 +196,7 @@ event-interaction https://cdn.test/info.js, tag=Info, img-url=info.system
         snippet,
         resources: const {'https://cdn.test/info.js': 'info0.js'},
       );
-      expect(content.mitm.hostname, ['-1.1.1.1', '-8.8.8.8', 'a.com']);
+      expect(content.mitm.hostname, ['-1.1.1.1', '-8.8.8.8', 'a.test']);
       expect(content.script, [
         'Info = type=generic,script-path=info0.js,timeout=120',
       ]);
@@ -204,7 +204,7 @@ event-interaction https://cdn.test/info.js, tag=Info, img-url=info.system
         MitmModuleSkipReason.managedCa,
         MitmModuleSkipReason.managedCa,
       ]);
-      expect(content.skipVerifyHostname, ['a.com']);
+      expect(content.skipVerifyHostname, ['a.test']);
     });
 
     test('turn IP rewrites into rules and name the sections FlClash lacks', () {
@@ -239,16 +239,16 @@ private-key = x
     test('split Loon header-add pairs and approximate reject-video', () {
       const plugin = r'''
 [Rewrite]
-^https://a\.com/x header-add X-A 1 X-B "two words"
-^https://a\.com/y header-add X-A 1 X-B
-^https://a\.com/v reject-video
+^https://a\.test/x header-add X-A 1 X-B "two words"
+^https://a\.test/y header-add X-A 1 X-B
+^https://a\.test/v reject-video
 ''';
       final content = parseMitmModule(plugin);
       expect(content.headerRewrite, [
-        r'http-request ^https://a\.com/x header-add X-A 1',
-        r'http-request ^https://a\.com/x header-add X-B "two words"',
+        r'http-request ^https://a\.test/x header-add X-A 1',
+        r'http-request ^https://a\.test/x header-add X-B "two words"',
       ]);
-      expect(content.urlRewrite, [r'^https://a\.com/v reject-200']);
+      expect(content.urlRewrite, [r'^https://a\.test/v reject-200']);
       expect(content.skipped.single.reason, MitmModuleSkipReason.unreadable);
     });
 
@@ -291,12 +291,14 @@ http:
   force-http-engine:
     - "api.example.com:8080"
   url-rewrite:
-    - ^https://a\.com/x https://b.com/x header
+    - ^https://a\.test/x https://b.test/x header
   ca: MIIJ...
 ''';
       final content = parseMitmModule(override);
       expect(content.mitm.hostname, ['api.example.com:8080']);
-      expect(content.urlRewrite, [r'^https://a\.com/x https://b.com/x header']);
+      expect(content.urlRewrite, [
+        r'^https://a\.test/x https://b.test/x header',
+      ]);
       expect(content.skipped.single.reason, MitmModuleSkipReason.managedCa);
     });
   });
@@ -307,7 +309,7 @@ http:
 name: Inline
 http:
   script:
-    - match: ^https?://a\.com/list
+    - match: ^https?://a\.test/list
       name: inline
       type: response
 script-providers:
@@ -322,7 +324,7 @@ script-providers:
       expect(pending.skipped.single.reason, MitmModuleSkipReason.notDownloaded);
       final written = parseMitmModule(override, resources: {key: 'in0.js'});
       expect(written.script, [
-        r'inline = type=http-response,pattern=^https?://a\.com/list,script-path=in0.js',
+        r'inline = type=http-response,pattern=^https?://a\.test/list,script-path=in0.js',
       ]);
       expect(written.skipped, isEmpty);
     });
@@ -332,16 +334,16 @@ script-providers:
     test("turn Loon's legacy JSON lines into jq", () {
       final content = parseMitmModule(r'''
 [Rewrite]
-^https:\/\/saas-ad\.cloudpnr\.com\/huifuad-base-api\/api\/tactics\/ad$ response-body-json-del data[0] data[1] data[2]
-^https:\/\/edith\.xiaohongshu\.com\/api\/sns\/v1\/search\/hot_list$ response-body-json-replace data.items []
-^https:\/\/api\.gamer\.com\.tw\/mobile_app\/anime\/v1\/vip_info\.php response-body-json-add expire "2099-02-27\x2005:20:14" type "web" info "∞"
+^https:\/\/saas-ad\.cloudpnr\.test\/huifuad-base-api\/api\/tactics\/ad$ response-body-json-del data[0] data[1] data[2]
+^https:\/\/edith\.xiaohongshu\.test\/api\/sns\/v1\/search\/hot_list$ response-body-json-replace data.items []
+^https:\/\/api\.gamer\.test\/mobile_app\/anime\/v1\/vip_info\.php response-body-json-add expire "2099-02-27\x2005:20:14" type "web" info "∞"
 ^http://example.com request-body-json-add data.apps[0] {"appName":"loon","appVersion":"3.2.1"} data.category tool
 ^http://example.com request-body-json-add data.apps[0]
 ''');
       expect(content.bodyRewrite, [
-        r'http-response-jq ^https:\/\/saas-ad\.cloudpnr\.com\/huifuad-base-api\/api\/tactics\/ad$ del(.data[0], .data[1], .data[2])',
-        r'http-response-jq ^https:\/\/edith\.xiaohongshu\.com\/api\/sns\/v1\/search\/hot_list$ if .data.items != null then .data.items = [] else . end',
-        r'http-response-jq ^https:\/\/api\.gamer\.com\.tw\/mobile_app\/anime\/v1\/vip_info\.php .expire = "2099-02-27 05:20:14" | .type = "web" | .info = "∞"',
+        r'http-response-jq ^https:\/\/saas-ad\.cloudpnr\.test\/huifuad-base-api\/api\/tactics\/ad$ del(.data[0], .data[1], .data[2])',
+        r'http-response-jq ^https:\/\/edith\.xiaohongshu\.test\/api\/sns\/v1\/search\/hot_list$ if .data.items != null then .data.items = [] else . end',
+        r'http-response-jq ^https:\/\/api\.gamer\.test\/mobile_app\/anime\/v1\/vip_info\.php .expire = "2099-02-27 05:20:14" | .type = "web" | .info = "∞"',
         r'http-request-jq ^http://example.com .data.apps[0] = {"appName":"loon","appVersion":"3.2.1"} | .data.category = "tool"',
       ]);
       expect(content.skipped.single.reason, MitmModuleSkipReason.unreadable);
@@ -352,13 +354,13 @@ script-providers:
 name: JSON
 http:
   body-rewrite:
-    - '^https://api\.zhihu\.com/questions/\d+/feeds\? response-json-del ad_info'
-    - ^https:\/\/edith\.xiaohongshu\.com\/api\/sns\/v1\/search\/hot_list$ response-json-replace data.items []
+    - '^https://api\.zhihu\.test/questions/\d+/feeds\? response-json-del ad_info'
+    - ^https:\/\/edith\.xiaohongshu\.test\/api\/sns\/v1\/search\/hot_list$ response-json-replace data.items []
     - ^https://example\.com/meta response-json-add meta.source "proxy" meta.version 1
 ''');
       expect(content.bodyRewrite, [
-        r'http-response-jq ^https://api\.zhihu\.com/questions/\d+/feeds\? if (.ad_info | . != null and . != false) then del(.ad_info) else . end',
-        r'http-response-jq ^https:\/\/edith\.xiaohongshu\.com\/api\/sns\/v1\/search\/hot_list$ if (.data.items | . != null and . != false) then .data.items = [] else . end',
+        r'http-response-jq ^https://api\.zhihu\.test/questions/\d+/feeds\? if (.ad_info | . != null and . != false) then del(.ad_info) else . end',
+        r'http-response-jq ^https:\/\/edith\.xiaohongshu\.test\/api\/sns\/v1\/search\/hot_list$ if (.data.items | . != null and . != false) then .data.items = [] else . end',
         r'http-response-jq ^https://example\.com/meta if .meta.source == null then .meta.source = "proxy" else . end | if .meta.version == null then .meta.version = 1 else . end',
       ]);
       expect(content.skipped, isEmpty);
@@ -397,13 +399,13 @@ skip-server-cert-verify = false
 
     test('read Quantumult X skip_src_ip and skip_validating_cert', () {
       final content = parseMitmModule(r'''
-hostname = a.com, -b.com
+hostname = a.test, -b.com
 skip_src_ip = 192.168.4.50, 192.168.4.51
 skip_validating_cert = true
-^https?://a\.com/ad url reject
+^https?://a\.test/ad url reject
 ''');
       expect(content.clientSourceAddress, ['-192.168.4.50, -192.168.4.51']);
-      expect(content.skipVerifyHostname, ['a.com']);
+      expect(content.skipVerifyHostname, ['a.test']);
       expect(content.skipped, isEmpty);
     });
 
@@ -475,9 +477,9 @@ RULE-SET,Missing,REJECT
 RULE-SET,https://example.com/p.list,Proxy
 
 [Ruleset Streaming]
-DOMAIN-SUFFIX,netflix.com
+DOMAIN-SUFFIX,netflix.test
 RULE-SET,https://example.com/nested.list
-DOMAIN,netflixdnstest0.com
+DOMAIN,netflixdnstest0.test
 ''';
       final content = parseMitmModule(module);
       expect(
@@ -512,7 +514,10 @@ DOMAIN,netflixdnstest0.com
       expect(providers[setOf(content, 4)], {
         'type': 'inline',
         'behavior': 'classical',
-        'payload': ['DOMAIN-SUFFIX,netflix.com', 'DOMAIN,netflixdnstest0.com'],
+        'payload': [
+          'DOMAIN-SUFFIX,netflix.test',
+          'DOMAIN,netflixdnstest0.test',
+        ],
       });
       expect(content.skipped.map((skip) => (skip.line, skip.reason)), [
         ('RULE-SET,Missing,REJECT', MitmModuleSkipReason.relativeData),
@@ -522,15 +527,15 @@ DOMAIN,netflixdnstest0.com
 
     test('of one name merge across modules, under names of their own', () {
       final a = parseMitmModule(
-        '[Ruleset Ads]\nDOMAIN,a.com\n[Rule]\nRULE-SET,Ads,REJECT',
+        '[Ruleset Ads]\nDOMAIN,a.test\n[Rule]\nRULE-SET,Ads,REJECT',
       );
-      final b = parseMitmModule('[Ruleset Ads]\nDOMAIN,b.com');
+      final b = parseMitmModule('[Ruleset Ads]\nDOMAIN,b.test');
       final merged = mergeMitmModules(const [], [a, b]);
       final name = setOf(a, 0);
       expect(name, startsWith('mitm-'));
       expect(merged.ruleProviders[name]!['payload'], [
-        'DOMAIN,a.com',
-        'DOMAIN,b.com',
+        'DOMAIN,a.test',
+        'DOMAIN,b.test',
       ]);
     });
 
@@ -591,11 +596,11 @@ rules:
       final content = parseMitmModule('''
 [General]
 dns-server = 223.5.5.5, system
-encrypted-dns-server = %APPEND% h3://dns.alidns.com/dns-query
+encrypted-dns-server = %APPEND% h3://dns.alidns.test/dns-query
 skip-proxy = %APPEND% *.local, 10.0.0.0/8
 tun-excluded-routes = 192.168.0.0/16, 1.1.1.1
 tun-included-routes = 10.8.0.0/16
-always-real-ip = *.srv.nintendo.net
+always-real-ip = *.srv.nintendo.test
 force-http-engine-hosts = api.test:8080
 hijack-dns = 8.8.8.8:53
 tun-excluded-routes = lan
@@ -609,7 +614,9 @@ bad host = 1.1.1.1
       final network = content.network;
       expect(
         network.nameserver,
-        const MitmListEdit(after: ['https://dns.alidns.com/dns-query#h3=true']),
+        const MitmListEdit(
+          after: ['https://dns.alidns.test/dns-query#h3=true'],
+        ),
       );
       expect(
         network.defaultNameserver,
@@ -629,7 +636,7 @@ bad host = 1.1.1.1
       expect(network.routeAddress, ['10.8.0.0/16']);
       expect(
         network.fakeIpFilter,
-        const MitmListEdit(replace: true, before: ['*.srv.nintendo.net']),
+        const MitmListEdit(replace: true, before: ['*.srv.nintendo.test']),
       );
       expect(network.hosts, {
         'ad.test': ['0.0.0.0'],
@@ -663,7 +670,7 @@ include-tun = 172.16.0.0/12
 real-ip = *.lan
 
 [Rewrite]
-^https://a\\.com/ad reject
+^https://a\\.test/ad reject
 ''').network;
       expect(
         network.nameserver,
@@ -745,8 +752,8 @@ DOMAIN,c.example,DIRECT
       ]);
       expect(surge.exits, {'Proxy', 'Media Group'});
       expect(surge.skipped.single.reason, MitmModuleSkipReason.httpRulePolicy);
-      expect(parseMitmModule('host-suffix, a.com, proxy').rules, [
-        'DOMAIN-SUFFIX,a.com,PROXY',
+      expect(parseMitmModule('host-suffix, a.test, proxy').rules, [
+        'DOMAIN-SUFFIX,a.test,PROXY',
       ]);
       expect(parseMitmModule('[Rule]\nDOMAIN,x,PROXY').exits, {'PROXY'});
       expect(parseMitmModule('[Rule]\nGEOSITE,nope,Proxy').exits, {'Proxy'});
@@ -787,41 +794,41 @@ DOMAIN,c.example,DIRECT
       final content = read(r'''
 request if ${url} ~= /^https:\/\/old\.example\.com(\/.*)$/ as m then url.replace("https://new.example.com${m.1}")
 request if ${url} ~= /^http:\/\/example\.com/ then redirect(302, "https://api.example.com")
-request if ${url} ~= /^https:\/\/a\.com\/(ad|track)/i || ${url} == "https://b.com/x" then reject_dict(200)
-request if ${url} ~= /^https:\/\/a\.com\/legal/ then reject(451, "Unavailable for legal reasons")
-request if ${url} ~= /^https:\/\/a\.com\/h/ then request.header.set("X-Loon", "true") | request.header.del(["Cookie", "Referer"])
-response if ${url} ~= /^https:\/\/a\.com\/b/ then response.body.replace(/"enabled":\s*(false)/, "\"enabled\":true") | response.json.delete("data.ads") | response.json.add("data.items[0].vip", true) | response.json.jq(".data.ads = []")
-response if ${url} ~= /^https:\/\/a\.com\/r/ then response.json.replace("data.price", 9.99) | response.header.replace("Server", /nginx(\d)/, "srv$1")
-response if ${url} ~= /^https:\/\/a\.com\/m$/ then response.body.mock("json", `{"code":0}`, 200)
-response if ${url} ~= /^https:\/\/a\.com\/f$/ then response.body.mock_file("json", "https://cdn.test/m.json")
-request if ${url} ~= /^https:\/\/a\.com\/s/ then script("https://cdn.test/s.js", "k=v") with tag="S", timeout=10, requires_body=true
+request if ${url} ~= /^https:\/\/a\.test\/(ad|track)/i || ${url} == "https://b.test/x" then reject_dict(200)
+request if ${url} ~= /^https:\/\/a\.test\/legal/ then reject(451, "Unavailable for legal reasons")
+request if ${url} ~= /^https:\/\/a\.test\/h/ then request.header.set("X-Loon", "true") | request.header.del(["Cookie", "Referer"])
+response if ${url} ~= /^https:\/\/a\.test\/b/ then response.body.replace(/"enabled":\s*(false)/, "\"enabled\":true") | response.json.delete("data.ads") | response.json.add("data.items[0].vip", true) | response.json.jq(".data.ads = []")
+response if ${url} ~= /^https:\/\/a\.test\/r/ then response.json.replace("data.price", 9.99) | response.header.replace("Server", /nginx(\d)/, "srv$1")
+response if ${url} ~= /^https:\/\/a\.test\/m$/ then response.body.mock("json", `{"code":0}`, 200)
+response if ${url} ~= /^https:\/\/a\.test\/f$/ then response.body.mock_file("json", "https://cdn.test/m.json")
+request if ${url} ~= /^https:\/\/a\.test\/s/ then script("https://cdn.test/s.js", "k=v") with tag="S", timeout=10, requires_body=true
 ''');
       expect(content.urlRewrite, [
         r'^https:\/\/old\.example\.com(\/.*)$ https://new.example.com$1 header',
         r'^http:\/\/example\.com https://api.example.com 302',
       ]);
       expect(content.headerRewrite, [
-        r'http-request ^https:\/\/a\.com\/h header-del X-Loon',
-        r'http-request ^https:\/\/a\.com\/h header-add X-Loon true',
-        r'http-request ^https:\/\/a\.com\/h header-del Cookie',
-        r'http-request ^https:\/\/a\.com\/h header-del Referer',
-        r'http-response ^https:\/\/a\.com\/r header-replace-regex Server nginx(\d) srv$1',
+        r'http-request ^https:\/\/a\.test\/h header-del X-Loon',
+        r'http-request ^https:\/\/a\.test\/h header-add X-Loon true',
+        r'http-request ^https:\/\/a\.test\/h header-del Cookie',
+        r'http-request ^https:\/\/a\.test\/h header-del Referer',
+        r'http-response ^https:\/\/a\.test\/r header-replace-regex Server nginx(\d) srv$1',
       ]);
       expect(content.bodyRewrite, [
-        r'http-response ^https:\/\/a\.com\/b "\"enabled\":\s*(false)" "\"enabled\":true"',
-        r'http-response-jq ^https:\/\/a\.com\/b del(.data.ads)',
-        r'http-response-jq ^https:\/\/a\.com\/b .data.items[0].vip = true',
-        r'http-response-jq ^https:\/\/a\.com\/b .data.ads = []',
-        r'http-response-jq ^https:\/\/a\.com\/r if .data.price != null then .data.price = 9.99 else . end',
+        r'http-response ^https:\/\/a\.test\/b "\"enabled\":\s*(false)" "\"enabled\":true"',
+        r'http-response-jq ^https:\/\/a\.test\/b del(.data.ads)',
+        r'http-response-jq ^https:\/\/a\.test\/b .data.items[0].vip = true',
+        r'http-response-jq ^https:\/\/a\.test\/b .data.ads = []',
+        r'http-response-jq ^https:\/\/a\.test\/r if .data.price != null then .data.price = 9.99 else . end',
       ]);
       expect(content.mapLocal, [
-        r'(?:(?i:^https:\/\/a\.com\/(ad|track)))|(?:^https://b\.com/x$) data-type="text" data="{}" status-code="200" header="Content-Type:application/json"',
-        r'^https:\/\/a\.com\/legal data-type="text" data="Unavailable for legal reasons" status-code="451"',
-        r'^https:\/\/a\.com\/m$ data-type="text" data="{\"code\":0}" status-code="200" header="Content-Type:application/json"',
-        r'^https:\/\/a\.com\/f$ data-type="file" data="m0.json" header="Content-Type:application/json"',
+        r'(?:(?i:^https:\/\/a\.test\/(ad|track)))|(?:^https://b\.test/x$) data-type="text" data="{}" status-code="200" header="Content-Type:application/json"',
+        r'^https:\/\/a\.test\/legal data-type="text" data="Unavailable for legal reasons" status-code="451"',
+        r'^https:\/\/a\.test\/m$ data-type="text" data="{\"code\":0}" status-code="200" header="Content-Type:application/json"',
+        r'^https:\/\/a\.test\/f$ data-type="file" data="m0.json" header="Content-Type:application/json"',
       ]);
       expect(content.script, [
-        r'S = type=http-request,pattern=^https:\/\/a\.com\/s,script-path=s0.js,requires-body=true,timeout=10,argument="k=v"',
+        r'S = type=http-request,pattern=^https:\/\/a\.test\/s,script-path=s0.js,requires-body=true,timeout=10,argument="k=v"',
       ]);
       expect(content.declaredScripts, 0);
       expect(content.skipped, isEmpty);
@@ -829,27 +836,27 @@ request if ${url} ~= /^https:\/\/a\.com\/s/ then script("https://cdn.test/s.js",
 
     test('match the method and headers on the request head', () {
       final content = read(r'''
-request if ${url} ~= /^https:\/\/a\.com\/api/ && ${request.method} == "POST" then reject_dict(200)
-request if ${url} ~= /^https:\/\/a\.com\/ua/ && ${request.header['User-Agent']} ~= /httpdns/i then reject(200)
-request if ${url} ~= /^https:\/\/a\.com\/x/ && ${request.method} == "GET" then request.header.del("X")
-request if ${url} ~= /^https:\/\/a\.com\/y/ && ${request.method} == "GET" then reject(403)
-response if ${url} ~= /^https:\/\/a\.com\/z/ && ${response.status} == 200 then response.header.del("X")
-request if ${url} ~= /^https:\/\/a\.com\/q/ then request.body.mock("json", "{}")
+request if ${url} ~= /^https:\/\/a\.test\/api/ && ${request.method} == "POST" then reject_dict(200)
+request if ${url} ~= /^https:\/\/a\.test\/ua/ && ${request.header['User-Agent']} ~= /httpdns/i then reject(200)
+request if ${url} ~= /^https:\/\/a\.test\/x/ && ${request.method} == "GET" then request.header.del("X")
+request if ${url} ~= /^https:\/\/a\.test\/y/ && ${request.method} == "GET" then reject(403)
+response if ${url} ~= /^https:\/\/a\.test\/z/ && ${response.status} == 200 then response.header.del("X")
+request if ${url} ~= /^https:\/\/a\.test\/q/ then request.body.mock("json", "{}")
 request if ${url} then reject(200)
 ''');
       expect(content.urlRewrite, [
-        r'^https:\/\/a\.com\/api "^(?=POST )" url-and-header reject-dict',
-        r'^https:\/\/a\.com\/ua "^(?=[\s\S]*\r\n(?i:User-Agent): [^\r\n]*(?:(?i:httpdns))[^\r\n]*\r\n)" url-and-header reject-200',
+        r'^https:\/\/a\.test\/api "^(?=POST )" url-and-header reject-dict',
+        r'^https:\/\/a\.test\/ua "^(?=[\s\S]*\r\n(?i:User-Agent): [^\r\n]*(?:(?i:httpdns))[^\r\n]*\r\n)" url-and-header reject-200',
       ]);
       expect(content.headerRewrite, [
-        r'http-request ^https:\/\/a\.com\/x request-head "^(?=GET )" header-del X',
-        r'http-response ^https:\/\/a\.com\/z response-head "^(?=\S+ 200(?: |\r\n))" header-del X',
+        r'http-request ^https:\/\/a\.test\/x request-head "^(?=GET )" header-del X',
+        r'http-response ^https:\/\/a\.test\/z response-head "^(?=\S+ 200(?: |\r\n))" header-del X',
       ]);
       expect(content.mapLocal, [
-        r'^https:\/\/a\.com\/y request-head "^(?=GET )" data-type="text" data="" status-code="403"',
+        r'^https:\/\/a\.test\/y request-head "^(?=GET )" data-type="text" data="" status-code="403"',
       ]);
       expect(content.requestBodyMock, [
-        r'^https:\/\/a\.com\/q data-type="text" data="{}" header="Content-Type:application/json"',
+        r'^https:\/\/a\.test\/q data-type="text" data="{}" header="Content-Type:application/json"',
       ]);
       expect(content.skipped.map((skip) => skip.reason), [
         MitmModuleSkipReason.unreadable,
@@ -859,20 +866,20 @@ request if ${url} then reject(200)
     test('match the status and both heads on a response', () {
       final content = read(r'''
 response if ${url} ~= /^https:\/\/api\.example\.com\/profile$/ && ${response.status} == 200 then response.json.replace("data.vip", true)
-response if ${url} ~= /^https:\/\/a\.com\/c/ && ${response.header['Content-Type']} ~= /json/i && ${request.method} == "POST" then response.json.delete("ads") | response.header.set("Cache-Control", "no-store")
-response if ${url} ~= /^https:\/\/a\.com\/s/ && ${response.status} ~= /^30[12]$/ then response.body.replace(/ad/, "")
-request if ${url} ~= /^https:\/\/a\.com\/q/ && ${response.status} == 200 then request.header.del("X")
-response if ${url} ~= /^https:\/\/a\.com\/m/ && ${response.status} == 200 then response.body.mock("json", "{}")
-response if ${url} ~= /^https:\/\/a\.com\/u/ && ${response.status} == 200 then reject(200)
+response if ${url} ~= /^https:\/\/a\.test\/c/ && ${response.header['Content-Type']} ~= /json/i && ${request.method} == "POST" then response.json.delete("ads") | response.header.set("Cache-Control", "no-store")
+response if ${url} ~= /^https:\/\/a\.test\/s/ && ${response.status} ~= /^30[12]$/ then response.body.replace(/ad/, "")
+request if ${url} ~= /^https:\/\/a\.test\/q/ && ${response.status} == 200 then request.header.del("X")
+response if ${url} ~= /^https:\/\/a\.test\/m/ && ${response.status} == 200 then response.body.mock("json", "{}")
+response if ${url} ~= /^https:\/\/a\.test\/u/ && ${response.status} == 200 then reject(200)
 ''');
       expect(content.bodyRewrite, [
         r'http-response-jq ^https:\/\/api\.example\.com\/profile$ response-head "^(?=\S+ 200(?: |\r\n))" if .data.vip != null then .data.vip = true else . end',
-        r'http-response-jq ^https:\/\/a\.com\/c request-head "^(?=POST )" response-head "^(?=[\s\S]*\r\n(?i:Content-Type): [^\r\n]*(?:(?i:json))[^\r\n]*\r\n)" del(.ads)',
-        r'http-response ^https:\/\/a\.com\/s response-head "^(?=\S+ (?:30[12])(?: |\r\n))" ad ""',
+        r'http-response-jq ^https:\/\/a\.test\/c request-head "^(?=POST )" response-head "^(?=[\s\S]*\r\n(?i:Content-Type): [^\r\n]*(?:(?i:json))[^\r\n]*\r\n)" del(.ads)',
+        r'http-response ^https:\/\/a\.test\/s response-head "^(?=\S+ (?:30[12])(?: |\r\n))" ad ""',
       ]);
       expect(content.headerRewrite, [
-        r'http-response ^https:\/\/a\.com\/c request-head "^(?=POST )" response-head "^(?=[\s\S]*\r\n(?i:Content-Type): [^\r\n]*(?:(?i:json))[^\r\n]*\r\n)" header-del Cache-Control',
-        r'http-response ^https:\/\/a\.com\/c request-head "^(?=POST )" response-head "^(?=[\s\S]*\r\n(?i:Content-Type): [^\r\n]*(?:(?i:json))[^\r\n]*\r\n)" header-add Cache-Control no-store',
+        r'http-response ^https:\/\/a\.test\/c request-head "^(?=POST )" response-head "^(?=[\s\S]*\r\n(?i:Content-Type): [^\r\n]*(?:(?i:json))[^\r\n]*\r\n)" header-del Cache-Control',
+        r'http-response ^https:\/\/a\.test\/c request-head "^(?=POST )" response-head "^(?=[\s\S]*\r\n(?i:Content-Type): [^\r\n]*(?:(?i:json))[^\r\n]*\r\n)" header-add Cache-Control no-store',
       ]);
       expect(content.skipped.map((skip) => skip.reason), [
         MitmModuleSkipReason.unreadable,
@@ -886,8 +893,8 @@ response if ${url} ~= /^https:\/\/a\.com\/u/ && ${response.status} == 200 then r
 request if ${url} ~= /^https:\/\/api\.example\.com\// && ${url} ~= /ad_id=/ then reject(200)
 request if ${url} ~= /^https:\/\/api\.example\.com\/feed/ && (${request.method} == "GET" || ${request.method} == "HEAD") then reject_dict(200)
 response if ${url} ~= /^https:\/\/api\.example\.com\/v1/ && (${response.status} == 204 || ${response.header['X-Ad']} == "1") then response.header.del("Set-Cookie")
-request if ${url} ~= /^https:\/\/a\.com/ || ${request.method} == "GET" then reject(200)
-request if ${url} ~= /a/ as m && ${url} ~= /b/ then url.replace("https://c.com${m.1}")
+request if ${url} ~= /^https:\/\/a\.test/ || ${request.method} == "GET" then reject(200)
+request if ${url} ~= /a/ as m && ${url} ~= /b/ then url.replace("https://c.test${m.1}")
 ''');
       expect(content.mapLocal, [
         r'^(?=[\s\S]*?(?:^https:\/\/api\.example\.com\/))(?=[\s\S]*?(?:ad_id=)) data-type="text" data="" status-code="200"',
@@ -906,12 +913,12 @@ request if ${url} ~= /a/ as m && ${url} ~= /b/ then url.replace("https://c.com${
 
     test('run scripts by the request and response heads', () {
       final content = read(r'''
-request if ${url} ~= /^https:\/\/a\.com\/s/ && ${request.method} == "POST" then script("https://cdn.test/s.js") with tag="S"
-response if ${url} ~= /^https:\/\/a\.com\/r/ && ${response.status} == 200 then script("https://cdn.test/s.js") with tag="R"
+request if ${url} ~= /^https:\/\/a\.test\/s/ && ${request.method} == "POST" then script("https://cdn.test/s.js") with tag="S"
+response if ${url} ~= /^https:\/\/a\.test\/r/ && ${response.status} == 200 then script("https://cdn.test/s.js") with tag="R"
 ''');
       expect(content.script, [
-        r'S = type=http-request,pattern=^https:\/\/a\.com\/s,request-head="^(?=POST )",script-path=s0.js,timeout=20',
-        r'R = type=http-response,pattern=^https:\/\/a\.com\/r,response-head="^(?=\S+ 200(?: |\r\n))",script-path=s0.js,timeout=20',
+        r'S = type=http-request,pattern=^https:\/\/a\.test\/s,request-head="^(?=POST )",script-path=s0.js,timeout=20',
+        r'R = type=http-response,pattern=^https:\/\/a\.test\/r,response-head="^(?=\S+ 200(?: |\r\n))",script-path=s0.js,timeout=20',
       ]);
       expect(content.skipped, isEmpty);
     });
@@ -941,7 +948,7 @@ USER-AGENT,"httpdns*",REJECT
 USER-AGENT,"Httpsdns*",REJECT
 USER-AGENT,Apple.News?(1)*,REJECT-DICT
 USER-AGENT,Instagram*,DIRECT
-URL-REGEX,^http://a\.com/ad,PROXY
+URL-REGEX,^http://a\.test/ad,PROXY
 ''';
       final content = parseMitmModule(module);
       expect(content.urlRewrite, [
@@ -963,13 +970,13 @@ URL-REGEX,^http://a\.com/ad,PROXY
     test('pass Quantumult X url-and-header rewrites on', () {
       const snippet = r'''
 ^http:\/\/.+\/amdc\/mobileDispatch %E8%8F%9C%E9%B8%9F%E8%A3%B9%E8%A3%B9* url-and-header reject
-^https?:\/\/weibointl\.api\.weibo\.cn\/portal\.php\?a=get_searching_info WeiboOverseas url-and-header reject-dict
+^https?:\/\/weibointl\.api\.weibo\.test\/portal\.php\?a=get_searching_info WeiboOverseas url-and-header reject-dict
 ^http://example\.com/resource1/1/ ^POST url-and-header 302 http://example.com/post
 ^http://example\.com/resource1/1/ \r\nUser-Agent: example-agent url-and-header reject
-^https:\/\/config\.ab\.qq\.com\/tab\/GetTabRemoteConfig(?:\?.*)?$ (?i)\r\nUser-Agent:\s*QQSportsV3\/ url-and-header script-response-body https://cdn.test/a.js
-^https?:\/\/api\.weibo\.cn\/\d\/(cardlist\?v_f=\d|ad\/weibointl\?) WeiboOverseas url-and-header echo-response text/html echo-response https://cdn.test/reject-dict.json
-^https:\/\/a\.com\/j WeiboOverseas url-and-header jsonjq-response-body '.ads = []'
-^https:\/\/a\.com\/h ^POST url-and-header request-header (\r\n)X-Ad:[^\r]*(\r\n) request-header $1$2
+^https:\/\/config\.ab\.qq\.test\/tab\/GetTabRemoteConfig(?:\?.*)?$ (?i)\r\nUser-Agent:\s*QQSportsV3\/ url-and-header script-response-body https://cdn.test/a.js
+^https?:\/\/api\.weibo\.test\/\d\/(cardlist\?v_f=\d|ad\/weibointl\?) WeiboOverseas url-and-header echo-response text/html echo-response https://cdn.test/reject-dict.json
+^https:\/\/a\.test\/j WeiboOverseas url-and-header jsonjq-response-body '.ads = []'
+^https:\/\/a\.test\/h ^POST url-and-header request-header (\r\n)X-Ad:[^\r]*(\r\n) request-header $1$2
 ''';
       final content = parseMitmModule(
         snippet,
@@ -980,21 +987,21 @@ URL-REGEX,^http://a\.com/ad,PROXY
       );
       expect(content.urlRewrite, [
         r'^http:\/\/.+\/amdc\/mobileDispatch %E8%8F%9C%E9%B8%9F%E8%A3%B9%E8%A3%B9* url-and-header reject',
-        r'^https?:\/\/weibointl\.api\.weibo\.cn\/portal\.php\?a=get_searching_info WeiboOverseas url-and-header reject-dict',
+        r'^https?:\/\/weibointl\.api\.weibo\.test\/portal\.php\?a=get_searching_info WeiboOverseas url-and-header reject-dict',
         r'^http://example\.com/resource1/1/ ^POST url-and-header 302 http://example.com/post',
         r'^http://example\.com/resource1/1/ "\r\nUser-Agent: example-agent" url-and-header reject',
       ]);
       expect(content.script, [
-        r'a.js = type=http-response,pattern="^https:\/\/config\.ab\.qq\.com\/tab\/GetTabRemoteConfig(?:\?.*)?$",request-head="(?i)\r\nUser-Agent:\s*QQSportsV3\/",requires-body=true,script-path=a0.js',
+        r'a.js = type=http-response,pattern="^https:\/\/config\.ab\.qq\.test\/tab\/GetTabRemoteConfig(?:\?.*)?$",request-head="(?i)\r\nUser-Agent:\s*QQSportsV3\/",requires-body=true,script-path=a0.js',
       ]);
       expect(content.mapLocal, [
-        r'^https?:\/\/api\.weibo\.cn\/\d\/(cardlist\?v_f=\d|ad\/weibointl\?) request-head WeiboOverseas data-type="file" data="r0.json" header="Content-Type:text/html"',
+        r'^https?:\/\/api\.weibo\.test\/\d\/(cardlist\?v_f=\d|ad\/weibointl\?) request-head WeiboOverseas data-type="file" data="r0.json" header="Content-Type:text/html"',
       ]);
       expect(content.bodyRewrite, [
-        r"http-response-jq ^https:\/\/a\.com\/j request-head WeiboOverseas '.ads = []'",
+        r"http-response-jq ^https:\/\/a\.test\/j request-head WeiboOverseas '.ads = []'",
       ]);
       expect(content.headerRewrite, [
-        r'http-request ^https:\/\/a\.com\/h request-head ^POST header-text-replace (\r\n)X-Ad:[^\r]*(\r\n) $1$2',
+        r'http-request ^https:\/\/a\.test\/h request-head ^POST header-text-replace (\r\n)X-Ad:[^\r]*(\r\n) $1$2',
       ]);
       expect(content.skipped, isEmpty);
     });
@@ -1003,27 +1010,27 @@ URL-REGEX,^http://a\.com/ad,PROXY
   group('jq rewrites', () {
     test('go to the Core as Surge writes them, from every format', () {
       const snippet = r'''
-^https:\/\/bp-api\.bestv\.cn\/cms\/api\/free\/open\/advertisingV2 url jsonjq-response-body '.dt = []'
-^https:\/\/bp-api\.bestv\.cn\/cms\/api\/c\/search\/hot\/v(2|4) url jsonjq-response-body '.dt.hot = [] | .dt.recommand = [] | .dt.bannerList = []'
-^https:\/\/(apissl|az2-api(-js|-idc)?)\.(gifshow|ksapisrv)\.com\/rest\/system\/startup\? url jsonjq-response-body 'del(.reskinConfig.sidebarExSquareStyle.moreList, .reskinConfig.sidebarExSquareStyle.topList)'
-^https?://a\.com/req url jsonjq-request-body '.ad = false'
+^https:\/\/bp-api\.bestv\.test\/cms\/api\/free\/open\/advertisingV2 url jsonjq-response-body '.dt = []'
+^https:\/\/bp-api\.bestv\.test\/cms\/api\/c\/search\/hot\/v(2|4) url jsonjq-response-body '.dt.hot = [] | .dt.recommand = [] | .dt.bannerList = []'
+^https:\/\/(apissl|az2-api(-js|-idc)?)\.(gifshow|ksapisrv)\.test\/rest\/system\/startup\? url jsonjq-response-body 'del(.reskinConfig.sidebarExSquareStyle.moreList, .reskinConfig.sidebarExSquareStyle.topList)'
+^https?://a\.test/req url jsonjq-request-body '.ad = false'
 ''';
       final content = parseMitmModule(snippet);
       expect(content.bodyRewrite, [
-        r"http-response-jq ^https:\/\/bp-api\.bestv\.cn\/cms\/api\/free\/open\/advertisingV2 '.dt = []'",
-        r"http-response-jq ^https:\/\/bp-api\.bestv\.cn\/cms\/api\/c\/search\/hot\/v(2|4) '.dt.hot = [] | .dt.recommand = [] | .dt.bannerList = []'",
-        r"http-response-jq ^https:\/\/(apissl|az2-api(-js|-idc)?)\.(gifshow|ksapisrv)\.com\/rest\/system\/startup\? 'del(.reskinConfig.sidebarExSquareStyle.moreList, .reskinConfig.sidebarExSquareStyle.topList)'",
-        r"http-request-jq ^https?://a\.com/req '.ad = false'",
+        r"http-response-jq ^https:\/\/bp-api\.bestv\.test\/cms\/api\/free\/open\/advertisingV2 '.dt = []'",
+        r"http-response-jq ^https:\/\/bp-api\.bestv\.test\/cms\/api\/c\/search\/hot\/v(2|4) '.dt.hot = [] | .dt.recommand = [] | .dt.bannerList = []'",
+        r"http-response-jq ^https:\/\/(apissl|az2-api(-js|-idc)?)\.(gifshow|ksapisrv)\.test\/rest\/system\/startup\? 'del(.reskinConfig.sidebarExSquareStyle.moreList, .reskinConfig.sidebarExSquareStyle.topList)'",
+        r"http-request-jq ^https?://a\.test/req '.ad = false'",
       ]);
       expect(content.skipped, isEmpty);
       final loon = parseMitmModule(r'''
 [Rewrite]
-^https?:\/\/api\.a\.com\/feed response-body-json-jq 'del(.data.ad)'
-^https?:\/\/api\.a\.com\/post request-body-json-jq '.debug = false'
+^https?:\/\/api\.a\.test\/feed response-body-json-jq 'del(.data.ad)'
+^https?:\/\/api\.a\.test\/post request-body-json-jq '.debug = false'
 ''');
       expect(loon.bodyRewrite, [
-        r"http-response-jq ^https?:\/\/api\.a\.com\/feed 'del(.data.ad)'",
-        r"http-request-jq ^https?:\/\/api\.a\.com\/post '.debug = false'",
+        r"http-response-jq ^https?:\/\/api\.a\.test\/feed 'del(.data.ad)'",
+        r"http-request-jq ^https?:\/\/api\.a\.test\/post '.debug = false'",
       ]);
       expect(loon.skipped, isEmpty);
     });
@@ -1056,7 +1063,7 @@ URL-REGEX,^http://a\.com/ad,PROXY
         'DOMAIN-SUFFIX,ads.example.com,REJECT',
         'DOMAIN,track.example.com,REJECT',
         'IP-CIDR,10.0.0.1/32,REJECT-DROP,no-resolve',
-        'AND,((DOMAIN-SUFFIX,googlevideo.com),(NETWORK,UDP)),REJECT',
+        'AND,((DOMAIN-SUFFIX,video.a.test),(NETWORK,UDP)),REJECT',
         'DOMAIN,proxied.example.com,PROXY',
         'RULE-SET,${content.ruleProviders.keys.single},REJECT',
       ]);
@@ -1357,17 +1364,17 @@ HOST, track.a.test, direct
 ip-cidr, 10.0.0.0/8, reject, no-resolve
 host-keyword, ad, proxy
 user-agent, App*, reject
-^https?://a\.com/ad url reject-dict
-^https?://a\.com/old url 302 https://a.com/new
-^https?://a\.com/api url request-body "ad":true request-body "ad":false
-^https?://a\.com/feed url response-body "ad":\[.+\] response-body "ad":[]
-^https?://a\.com/page url echo-response text/html\r\nX-Mock: 1 echo-response https://cdn.test/page.html
-^https?://a\.com/list url script-response-body https://cdn.test/list.js
-^https?://a\.com/sign url script-request-header https://cdn.test/sign.js
-^https?://a\.com/hdr url request-header (\r\n)X-Ad:.+(\r\n) request-header $1
-^https?://a\.com/cache url response-header (\r\n)Cache-Control:.+(\r\n) response-header $1Cache-Control: no-cache$2
-^https?://a\.com/jq url jsonjq-response-body '.ads=[]'
-^https?://a\.com/ua UA url-and-header reject
+^https?://a\.test/ad url reject-dict
+^https?://a\.test/old url 302 https://a.test/new
+^https?://a\.test/api url request-body "ad":true request-body "ad":false
+^https?://a\.test/feed url response-body "ad":\[.+\] response-body "ad":[]
+^https?://a\.test/page url echo-response text/html\r\nX-Mock: 1 echo-response https://cdn.test/page.html
+^https?://a\.test/list url script-response-body https://cdn.test/list.js
+^https?://a\.test/sign url script-request-header https://cdn.test/sign.js
+^https?://a\.test/hdr url request-header (\r\n)X-Ad:.+(\r\n) request-header $1
+^https?://a\.test/cache url response-header (\r\n)Cache-Control:.+(\r\n) response-header $1Cache-Control: no-cache$2
+^https?://a\.test/jq url jsonjq-response-body '.ads=[]'
+^https?://a\.test/ua UA url-and-header reject
 0 8 * * * https://cdn.test/checkin.js, tag=Check in, img-url=a.png, enabled=true
 30 0 9 * * 1-5 https://cdn.test/weekday.js
 event-network https://cdn.test/net.js, tag=Network
@@ -1397,14 +1404,14 @@ some text that is not a line of a snippet
       ]);
       expect(content.urlRewrite, [
         r'^https?:// "\r\nUser-Agent: App[^\r\n]*\r\n" url-and-header reject',
-        r'^https?://a\.com/ad reject-dict',
-        r'^https?://a\.com/old https://a.com/new 302',
-        r'^https?://a\.com/ua UA url-and-header reject',
+        r'^https?://a\.test/ad reject-dict',
+        r'^https?://a\.test/old https://a.test/new 302',
+        r'^https?://a\.test/ua UA url-and-header reject',
       ]);
       expect(content.bodyRewrite, [
-        r'http-request ^https?://a\.com/api "\"ad\":true" "\"ad\":false"',
-        r'http-response ^https?://a\.com/feed "\"ad\":\[.+\]" "\"ad\":[]"',
-        r"http-response-jq ^https?://a\.com/jq '.ads=[]'",
+        r'http-request ^https?://a\.test/api "\"ad\":true" "\"ad\":false"',
+        r'http-response ^https?://a\.test/feed "\"ad\":\[.+\]" "\"ad\":[]"',
+        r"http-response-jq ^https?://a\.test/jq '.ads=[]'",
       ]);
       expect(content.mapLocal, [
         r'^https?://a\.test/page data-type="file" data="page0.html" header="Content-Type:text/html|X-Mock:1"',
@@ -1412,10 +1419,6 @@ some text that is not a line of a snippet
       expect(content.headerRewrite, [
         r'http-request ^https?://a\.test/hdr header-text-replace (\r\n)X-Ad:.+(\r\n) $1',
         r'http-response ^https?://a\.test/cache header-text-replace (\r\n)Cache-Control:.+(\r\n) "$1Cache-Control: no-cache$2"',
-      ]);
-      expect(content.headerRewrite, [
-        r'http-request ^https?://a\.com/hdr header-text-replace (\r\n)X-Ad:.+(\r\n) $1',
-        r'http-response ^https?://a\.com/cache header-text-replace (\r\n)Cache-Control:.+(\r\n) "$1Cache-Control: no-cache$2"',
       ]);
     });
 
@@ -1453,9 +1456,9 @@ hostname = y.test
 network_check_url = http://check.test
 ''');
 
-      expect(content.rules, ['DOMAIN-SUFFIX,x.com,REJECT']);
-      expect(content.urlRewrite, [r'^https://x\.com/a reject']);
-      expect(content.hostname, ['x.com', 'y.com']);
+      expect(content.rules, ['DOMAIN-SUFFIX,x.test,REJECT']);
+      expect(content.urlRewrite, [r'^https://x\.test/a reject']);
+      expect(content.hostname, ['x.test', 'y.test']);
       expect(content.skipped.single.reason, MitmModuleSkipReason.setting);
     });
   });
@@ -1587,7 +1590,12 @@ dns:
     });
 
     test('spreads its http section over the lists', () {
-      expect(content.hostname, ['a.com:80', 'a.com', '*.b.com', 'c.com:8443']);
+      expect(content.hostname, [
+        'a.test:80',
+        'a.test',
+        '*.b.test',
+        'c.test:8443',
+      ]);
       expect(content.urlRewrite, [
         r'^https?://a\.test/ad reject-img',
         r'^https?://a\.test/old https://a.test/new 307',
@@ -1598,9 +1606,9 @@ dns:
         r'http-response ^https?://a\.test header-add X-Seen 1',
       ]);
       expect(content.bodyRewrite, [
-        r'http-response ^https?://a\.com/api "ad":true "ad":false',
-        r'http-response-jq ^https?://a\.com/api del(.ads)',
-        r'http-response-jq ^https?://a\.com/api if (.ads | . != null and . != false) then del(.ads) else . end',
+        r'http-response ^https?://a\.test/api "ad":true "ad":false',
+        r'http-response-jq ^https?://a\.test/api del(.ads)',
+        r'http-response-jq ^https?://a\.test/api if (.ads | . != null and . != false) then del(.ads) else . end',
       ]);
       expect(content.mapLocal, [
         r'^https?://a\.test/empty data-type="text" data="{}" status-code="200" header="Content-Type:application/json"',
@@ -1643,7 +1651,7 @@ dns:
           ('rules', MitmModuleSkipReason.rule),
         ],
       );
-      expect(content.skipped[4].line, r'DOMAIN,keep.a.com,$${args.policy}');
+      expect(content.skipped[4].line, r'DOMAIN,keep.a.test,$${args.policy}');
     });
 
     test('is not taken for a Surge module or a snippet', () {

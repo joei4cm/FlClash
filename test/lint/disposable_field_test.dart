@@ -26,6 +26,9 @@ const _allowed = {
   // state from the platform channel for the whole run.
   'lib/plugins/app.dart#floatingKeyboard',
   'lib/plugins/app.dart#_networkChanges',
+  // `Window` is a process-wide singleton; the notifier tracks visibility for
+  // the whole run.
+  'lib/common/window.dart#_shown',
 };
 
 final _declaration = RegExp(

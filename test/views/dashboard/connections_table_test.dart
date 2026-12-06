@@ -265,7 +265,10 @@ void main() {
       'the new one', (tester) async {
     final core = _MockCore();
     final answer = Completer<List<TrackerInfo>>();
-    whenConnections<List<TrackerInfo>>(core, () => answer.future);
+    whenConnections<({List<TrackerInfo> next, int tcp})>(
+      core,
+      () => answer.future,
+    );
     final connections = ProviderContainer(
       overrides: [
         profilesProvider.overrideWith(TestProfiles.new),
@@ -294,7 +297,9 @@ void main() {
       ),
     );
     await tester.pump();
-    verify(() => core.getConnectionsWith<List<TrackerInfo>>(any())).called(1);
+    verify(
+      () => core.getConnectionsWith<({List<TrackerInfo> next, int tcp})>(any()),
+    ).called(1);
 
     connections.read(requestsProvider.notifier).value = ConnectionLog(500);
     answer.complete([_connection(0, network: 'tcp')]);

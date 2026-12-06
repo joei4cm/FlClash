@@ -81,6 +81,7 @@ void main() {
       const Size(412, 700),
       SupportPlatform.Android,
     );
+    await tester.pump();
     bool ticking(Finder card) =>
         TickerMode.valuesOf(tester.element(card)).enabled;
     final first = find.byType(DashboardCard).first;

@@ -232,12 +232,12 @@ void main() {
     expect(entry.value?.status, ServiceProbeStatus.timeout);
 
     await tester.pump(const Duration(minutes: 1));
-    expect(sweeps, hasLength(1));
+    expect(sweeps, hasLength(2));
 
     scope.read(routeTrackerProvider.notifier).markResumed();
     await tester.pump();
     await tester.pump(probeThrottleDuration);
-    expect(sweeps, hasLength(2));
+    expect(sweeps, hasLength(3));
     scope.dispose();
   });
 

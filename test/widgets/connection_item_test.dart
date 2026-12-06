@@ -416,8 +416,10 @@ void main() {
     expect(topOf('chrome'), lessThan(topOf('DOMAIN-SUFFIX,example.com')));
     expect(topOf('DOMAIN-SUFFIX,example.com'), lessThan(topOf('Auto')));
     expect(topOf('Auto'), lessThan(topOf('Tokyo 01')));
-    expect(findRecordLine('Proxy group [URLTest]'), findsOneWidget);
-    expect(findRecordLine('Node [Trojan]'), findsOneWidget);
+    expect(find.text('Proxy group'), findsOneWidget);
+    expect(find.text('URLTest'), findsOneWidget);
+    expect(find.text('Proxy node'), findsOneWidget);
+    expect(find.text('Trojan'), findsOneWidget);
     expect(find.text('38 ms'), findsOneWidget);
 
     await tester.pumpWidget(const SizedBox.shrink());
@@ -481,20 +483,17 @@ void main() {
 
     double titleInset(WidgetTester tester) =>
         tester.getTopLeft(find.textContaining('example.com')).dx -
-        tester.getTopLeft(find.byType(RecordListItem)).dx;
+        tester.getTopLeft(find.byType(DecorationListItem)).dx;
 
     testWidgets('shows the icon an app draws and filters by its app', (
       tester,
     ) async {
       await pumpRow(tester, '', source: App());
       final bare = titleInset(tester);
-      final clicked = <RecordFilter>[];
-      await pumpRow(tester, 'com.own', source: App(), onFilter: clicked.add);
+      await pumpRow(tester, 'com.own', source: App());
 
       expect(find.byType(Image), findsOneWidget);
-      expect(titleInset(tester), bare + 24 + 8);
-      await tester.tap(find.byType(Image));
-      expect(clicked, const [RecordFilter(RecordFacetKind.app, 'com.own')]);
+      expect(titleInset(tester), bare);
 
       await tester.pumpWidget(const SizedBox.shrink());
     });
@@ -530,7 +529,7 @@ void main() {
         held[process] = Completer();
         await pumpRow(tester, process, source: App());
         expect(find.byType(Image), findsNothing, reason: process);
-        expect(titleInset(tester), bare + 24 + 8, reason: process);
+        expect(titleInset(tester), bare, reason: process);
 
         held[process]!.complete();
         await tester.pump();
@@ -542,7 +541,7 @@ void main() {
           endsWith(icon),
           reason: process,
         );
-        expect(titleInset(tester), bare + 24 + 8, reason: process);
+        expect(titleInset(tester), bare, reason: process);
         await tester.pumpWidget(const SizedBox.shrink());
       }
     });

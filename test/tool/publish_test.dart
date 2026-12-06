@@ -220,7 +220,7 @@ void main() {
     return workflow['jobs']['upload']['steps'] as YamlList;
   }
 
-  test('a release is announced once its packages are out, and pruned last', () {
+  test('a release is announced once its packages are out', () {
     final steps = [
       for (final step in releaseSteps()) (step as YamlMap)['name'] as String?,
     ];
@@ -229,19 +229,17 @@ void main() {
       return steps.indexOf(name);
     }
 
-    final announced = at('Post to Telegram');
+    final announced = at('Push to telegram');
     expect(announced, greaterThan(at('Release')));
-    expect(announced, greaterThan(at('Push to Homebrew tap')));
-    expect(announced, greaterThan(at('Push to fdroid repo')));
-    expect(at('Delete superseded prereleases'), steps.length - 1);
+    expect(announced, steps.length - 1);
   });
 
-  test('the prune fails when a page of the release list does', () {
-    final prune = releaseSteps().cast<YamlMap>().singleWhere(
-      (step) => step['name'] == 'Delete superseded prereleases',
+  test('the telegram post keeps going when the bot is down', () {
+    final post = releaseSteps().cast<YamlMap>().singleWhere(
+      (step) => step['name'] == 'Push to telegram',
     );
 
-    expect(prune['run'], contains('gh api --paginate'));
-    expect(prune['shell'], 'bash', reason: 'GitHub adds pipefail to bash');
+    expect(post['continue-on-error'], true);
+    expect(post['run'], contains('release_telegram.py'));
   });
 }

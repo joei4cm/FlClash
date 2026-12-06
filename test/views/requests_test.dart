@@ -33,7 +33,7 @@ import '../helpers/test_profiles.dart';
 
 const _tableSize = Size(1400, 1000);
 const _listSize = Size(600, 1000);
-const _sheetSize = Size(800, 1000);
+const _sheetSize = Size(700, 1000);
 
 TrackerInfo _tracker({
   required String id,
@@ -116,7 +116,10 @@ void main() {
     addTearDown(tester.view.resetDevicePixelRatio);
 
     final app = TestApp(
-      child: RequestsView(connectionsReader: connectionsReader),
+      child: RequestsView(
+        connectionsReader: connectionsReader,
+        initialFeed: RequestFeed.recent,
+      ),
     );
     await tester.pumpWidget(
       UncontrolledProviderScope(
@@ -220,7 +223,7 @@ void main() {
               alignment: Alignment.topCenter,
               child: SizedBox(height: value, child: page),
             ),
-            child: const RequestsView(),
+            child: const RequestsView(initialFeed: RequestFeed.recent),
           ),
         ),
       ),
@@ -413,7 +416,7 @@ void main() {
       expect(find.byType(TrackerInfoItem), findsOneWidget, reason: '$size');
       expect(find.byType(RecordMinuteHeader), findsOneWidget, reason: '$size');
       expect(find.text('Target'), findsNothing, reason: '$size');
-      expect(find.text('Requests'), findsWidgets, reason: '$size');
+      expect(find.text('Recent requests'), findsWidgets, reason: '$size');
       await teardownView(tester);
     }
   });
@@ -1195,8 +1198,8 @@ void main() {
     await teardownView(tester);
   });
 
-  testWidgets('grouping opens on the newest group and ungrouping returns to '
-      'the newest request', (tester) async {
+  testWidgets('a grouping is remembered while the list stays by the minute '
+      'each request opened in', (tester) async {
     seedRequests([
       for (var i = 0; i < 60; i++)
         _tracker(id: '$i', host: 'host$i.test', process: 'app$i'),
@@ -1205,32 +1208,37 @@ void main() {
 
     await pumpRequests(tester, size: _listSize);
     await tester.pumpAndSettle();
-    await openSubMenu(tester, 'Group by');
+    await openSubMenu(tester, 'None');
     await tester.tap(inMenu(find.text('App')));
     await tester.pumpAndSettle();
 
-    final grouped = tester.state<ScrollableState>(
-      find.descendant(
-        of: find.byType(CustomScrollView),
-        matching: find.byType(Scrollable),
-      ),
+    expect(
+      container.read(appSettingProvider).recordGroupings['requests'],
+      'app',
     );
-    expect(grouped.position.maxScrollExtent, greaterThan(0));
-    expect(grouped.position.pixels, 0);
-    final top = find.byType(CollapsibleHeader).first;
-    expect(tester.widget<CollapsibleHeader>(top).label, 'app59');
-
-    await openSubMenu(tester, 'Group by');
-    await tester.tap(inMenu(find.text('None')));
-    await tester.pumpAndSettle();
-
-    final feed = tester.state<ScrollableState>(
+    expect(find.byType(RecordMinuteHeader), findsWidgets);
+    expect(find.byType(CollapsibleHeader), findsNothing);
+    ScrollableState feed() => tester.state<ScrollableState>(
       find.descendant(
         of: find.byType(ScrollToEndBox),
         matching: find.byType(Scrollable),
       ),
     );
-    expect(feed.position.pixels, feed.position.maxScrollExtent);
+    expect(feed().position.pixels, feed().position.maxScrollExtent);
+    expect(find.textContaining('host59.test'), findsWidgets);
+
+    await openSubMenu(tester, 'None');
+    await tester.tap(inMenu(find.text('None')).last);
+    await tester.pumpAndSettle();
+
+    expect(
+      container
+          .read(appSettingProvider)
+          .recordGroupings
+          .containsKey('requests'),
+      isFalse,
+    );
+    expect(feed().position.pixels, feed().position.maxScrollExtent);
     expect(find.textContaining('host59.test'), findsWidgets);
 
     await teardownView(tester);
@@ -1789,7 +1797,7 @@ void main() {
         for (final item in tester.widgetList<PopupMenu>(find.byType(PopupMenu)))
           for (final entry in item.items) (entry.label, entry.danger),
       ],
-      [('Close all active connections', true)],
+      [('None', false), ('Close all active connections', true)],
     );
 
     await tester.tap(inMenu(find.text('Close all active connections')));
@@ -1821,7 +1829,7 @@ void main() {
     final close = tester
         .widgetList<PopupMenu>(find.byType(PopupMenu))
         .expand((menu) => menu.items)
-        .single;
+        .singleWhere((item) => item.label == 'Close all active connections');
     expect(close.label, 'Close all active connections');
     expect(close.onPressed, isNull);
     await tester.sendKeyEvent(LogicalKeyboardKey.escape);

@@ -386,9 +386,11 @@ class _MobileDashboard extends ConsumerWidget {
                   spacing: gap,
                   children: [
                     for (final widget in widgets)
-                      RepaintBoundary(
-                        key: cardKeyOf(widget),
-                        child: widget.card,
+                      _OnScreen(
+                        child: RepaintBoundary(
+                          key: cardKeyOf(widget),
+                          child: widget.card,
+                        ),
                       ),
                   ],
                 ),

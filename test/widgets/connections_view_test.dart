@@ -1,4 +1,5 @@
 import 'package:fl_clash/core/controller.dart';
+import 'package:fl_clash/enum/enum.dart';
 import 'package:fl_clash/core/interface.dart';
 import 'package:fl_clash/features/connection/tracker_speed_ranker.dart';
 import 'package:fl_clash/features/features.dart';
@@ -64,7 +65,10 @@ void main() {
         child: _TestApp(
           child: PageActivityScope(
             isActive: isPageActive,
-            child: RequestsView(connectionsReader: connectionsReader),
+            child: RequestsView(
+              connectionsReader: connectionsReader,
+              initialFeed: RequestFeed.recent,
+            ),
           ),
         ),
       ),

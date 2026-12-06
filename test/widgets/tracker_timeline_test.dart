@@ -125,7 +125,7 @@ void main() {
       ),
     );
 
-    expect(kinds(tester), ['Rule', 'Node', 'Connection', 'Status']);
+    expect(kinds(tester), ['Rule', 'Proxy node', 'Connection', 'Status']);
     expect(find.text('DOMAIN-SUFFIX,example.com'), findsOneWidget);
     expect(find.text('Tokyo 01'), findsOneWidget);
     expect(find.text('TCP 5.6.7.8:443'), findsOneWidget);
@@ -159,7 +159,13 @@ void main() {
       ],
     );
 
-    expect(findRecordLine('Node [URLTest] [Delay 38 ms]'), findsOneWidget);
+    final node = rows(
+      tester,
+    ).singleWhere((row) => row.subtitle == 'Proxy node');
+    expect(
+      [for (final label in node.labels) (label as RecordLabel).label],
+      ['URLTest', 'Delay 38 ms'],
+    );
 
     await unmount(tester);
   });
