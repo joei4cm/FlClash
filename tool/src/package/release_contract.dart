@@ -109,9 +109,7 @@ List<ReleaseLookup> releaseLookups(String root, String version) {
 }
 
 /// Intel/arm64 DMGs [attach-macos] may upload after tag [upload] publishes.
-final _lateAttachMacos = RegExp(
-  r'^FlClash-.+-macos-(?:amd64|arm64)\.dmg$',
-);
+final _lateAttachMacos = RegExp(r'^FlClash-.+-macos-(?:amd64|arm64)\.dmg$');
 
 bool isLateAttachMacosAsset(String name) => _lateAttachMacos.hasMatch(name);
 
@@ -168,8 +166,7 @@ List<String> lateAttachMacosWarnings(String root, String directory) {
   };
   return [
     for (final lookup in releaseLookups(root, versions.single))
-      if (isLateAttachMacosAsset(lookup.name) &&
-          !present.contains(lookup.name))
+      if (isLateAttachMacosAsset(lookup.name) && !present.contains(lookup.name))
         '${lookup.reader} looks for ${lookup.name}, which is missing (attach-macos may upload it later)',
   ];
 }
