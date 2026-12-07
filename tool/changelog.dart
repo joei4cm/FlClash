@@ -204,7 +204,7 @@ Commands:
   release --version X   Rewrite CHANGELOG.md and changelog.json.
   build [--unreleased]  Rewrite changelog.json only.
   markdown              Rewrite CHANGELOG.md from changelog.json.
-  render <release|telegram> [--tag vX] [--out file]
+  render <release> [--tag vX] [--out file]
   verify                Check the committed changelog against git.
 
 ${parser.usage}''';

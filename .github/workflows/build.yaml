@@ -1045,8 +1045,9 @@ jobs:
           else
             dart run tool/changelog.dart build --unreleased
           fi
+          # Upstream dropped `render telegram`; release notes only. Telegram
+          # announce (release_telegram.py) stays gated on TELEGRAM_BOT_TOKEN.
           dart run tool/changelog.dart render release "${target[@]}" --out release.md
-          dart run tool/changelog.dart render telegram "${target[@]}" --out telegram.md
 
       - name: Patch release.md
         shell: bash
