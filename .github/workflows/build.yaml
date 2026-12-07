@@ -948,10 +948,23 @@ jobs:
   upload:
     permissions:
       contents: write
-    # Do not wait on macOS amd64/arm64 retries — those jobs attach later if they
-    # win a runner. Blocking on them left releases stuck behind capacity cancels
-    # (and a cancelled macos-15-intel matrix cell used to skip this job entirely).
-    needs: [version, build, dart, plugins, go, android, rust, windows-helper-test]
+    # Wait on the first macOS amd64/arm64 attempts so a successful DMG is in
+    # dist/ when the runner was available. Do not wait on retries — those attach
+    # later. Do not require macos success: capacity cancel must not skip upload
+    # (check uses --allow-late-macos; attach-macos fills gaps).
+    needs:
+      [
+        version,
+        build,
+        dart,
+        plugins,
+        go,
+        android,
+        rust,
+        windows-helper-test,
+        build-macos-amd64,
+        build-macos-arm64,
+      ]
     if: |
       always() &&
       github.repository == 'joei4cm/FlClash' &&
@@ -1015,8 +1028,9 @@ jobs:
 
       # stage_artifacts.py already merged and deduped multi-runner macOS
       # manifests into dist/; dart merge would fail on the duplicate names.
+      # Late-attach macOS DMGs may still be missing; attach-macos uploads them.
       - name: Verify the staged release contract
-        run: dart run tool/package.dart check dist
+        run: dart run tool/package.dart check dist --allow-late-macos
 
       - name: Generate release notes
         shell: bash
