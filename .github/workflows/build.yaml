@@ -1013,8 +1013,10 @@ jobs:
         run: |
           yq -i '.hooks.user_defines.setup.build_assets = false | .hooks.user_defines.rust_api.build_assets = false' pubspec.yaml
 
-      - name: Merge the build manifests
-        run: dart run tool/package.dart merge artifacts/* --out dist
+      # stage_artifacts.py already merged and deduped multi-runner macOS
+      # manifests into dist/; dart merge would fail on the duplicate names.
+      - name: Verify the staged release contract
+        run: dart run tool/package.dart check dist
 
       - name: Generate release notes
         shell: bash
