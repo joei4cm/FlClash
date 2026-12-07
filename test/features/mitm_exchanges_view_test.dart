@@ -69,7 +69,7 @@ Future<ProviderContainer> _pumpExchanges(
 void main() {
   final l10n = lookupAppLocalizations(const Locale('en'));
 
-  Future<void> _finish(WidgetTester tester) async {
+  Future<void> finish(WidgetTester tester) async {
     await tester.pumpWidget(const SizedBox.shrink());
     await tester.pump(const Duration(seconds: 1));
   }
@@ -81,7 +81,7 @@ void main() {
 
     expect(find.text(l10n.noHttpRequests), findsOneWidget);
     expect(find.text(l10n.noHttpRequestsHint), findsOneWidget);
-    await _finish(tester);
+    await finish(tester);
   });
 
   testWidgets('capture off says so instead of waiting for requests', (
@@ -93,7 +93,7 @@ void main() {
     );
 
     expect(find.text(l10n.httpCaptureOff), findsOneWidget);
-    await _finish(tester);
+    await finish(tester);
   });
 
   testWidgets('a list that starts after the connection says requests are '
@@ -107,7 +107,7 @@ void main() {
     );
 
     expect(find.text(l10n.httpRequestsMissing), findsOneWidget);
-    await _finish(tester);
+    await finish(tester);
   });
 
   testWidgets('a failed read shows the error and a copy action', (
@@ -122,7 +122,7 @@ void main() {
     expect(find.text(l10n.httpRequestsReadFailed), findsOneWidget);
     expect(find.textContaining('core gone'), findsOneWidget);
     expect(find.text(l10n.copy), findsOneWidget);
-    await _finish(tester);
+    await finish(tester);
   });
 
   testWidgets('a list of requests shows each path and opens none yet', (
@@ -152,7 +152,7 @@ void main() {
     expect(find.text('/upload'), findsOneWidget);
     expect(find.text('GET'), findsOneWidget);
     expect(find.text('POST'), findsOneWidget);
-    await _finish(tester);
+    await finish(tester);
   });
 
   testWidgets('a timing card splits waiting from receiving', (tester) async {
@@ -167,6 +167,6 @@ void main() {
     expect(find.textContaining(l10n.httpWaiting), findsOneWidget);
     expect(find.textContaining(l10n.httpReceiving), findsOneWidget);
     expect(find.textContaining('50'), findsWidgets);
-    await _finish(tester);
+    await finish(tester);
   });
 }
