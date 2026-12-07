@@ -3033,6 +3033,282 @@ as DateTime,
 
 }
 
+/// @nodoc
+mixin _$DnsQueriesState {
+
+ List<DnsQuery> get dnsQueries; String get query; bool get autoScrollToEnd;
+/// Create a copy of DnsQueriesState
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$DnsQueriesStateCopyWith<DnsQueriesState> get copyWith => _$DnsQueriesStateCopyWithImpl<DnsQueriesState>(this as DnsQueriesState, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+  final _this = this as DnsQueriesState;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is DnsQueriesState&&const DeepCollectionEquality().equals(other.dnsQueries, _this.dnsQueries)&&(identical(other.query, _this.query) || other.query == _this.query)&&(identical(other.autoScrollToEnd, _this.autoScrollToEnd) || other.autoScrollToEnd == _this.autoScrollToEnd));
+}
+
+
+@override
+int get hashCode {
+  final _this = this as DnsQueriesState;
+  return Object.hash(runtimeType,const DeepCollectionEquality().hash(_this.dnsQueries),_this.query,_this.autoScrollToEnd);
+}
+
+@override
+String toString() {
+  final _this = this as DnsQueriesState;
+  return 'DnsQueriesState(dnsQueries: ${_this.dnsQueries}, query: ${_this.query}, autoScrollToEnd: ${_this.autoScrollToEnd})';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class $DnsQueriesStateCopyWith<$Res>  {
+  factory $DnsQueriesStateCopyWith(DnsQueriesState value, $Res Function(DnsQueriesState) _then) = _$DnsQueriesStateCopyWithImpl;
+@useResult
+$Res call({
+ List<DnsQuery> dnsQueries, String query, bool autoScrollToEnd
+});
+
+
+
+
+}
+/// @nodoc
+class _$DnsQueriesStateCopyWithImpl<$Res>
+    implements $DnsQueriesStateCopyWith<$Res> {
+  _$DnsQueriesStateCopyWithImpl(this._self, this._then);
+
+  final DnsQueriesState _self;
+  final $Res Function(DnsQueriesState) _then;
+
+/// Create a copy of DnsQueriesState
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') @override $Res call({Object? dnsQueries = null,Object? query = null,Object? autoScrollToEnd = null,}) {
+  return _then(DnsQueriesState(
+dnsQueries: null == dnsQueries ? _self.dnsQueries : dnsQueries // ignore: cast_nullable_to_non_nullable
+as List<DnsQuery>,query: null == query ? _self.query : query // ignore: cast_nullable_to_non_nullable
+as String,autoScrollToEnd: null == autoScrollToEnd ? _self.autoScrollToEnd : autoScrollToEnd // ignore: cast_nullable_to_non_nullable
+as bool,
+  ));
+}
+
+}
+
+
+/// Adds pattern-matching-related methods to [DnsQueriesState].
+extension DnsQueriesStatePatterns on DnsQueriesState {
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _DnsQueriesState value)?  $default,{required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case _DnsQueriesState() when $default != null:
+return $default(_that);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _DnsQueriesState value)  $default,){
+final _that = this;
+switch (_that) {
+case _DnsQueriesState():
+return $default(_that);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _DnsQueriesState value)?  $default,){
+final _that = this;
+switch (_that) {
+case _DnsQueriesState() when $default != null:
+return $default(_that);case _:
+  return null;
+
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( List<DnsQuery> dnsQueries,  String query,  bool autoScrollToEnd)?  $default,{required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case _DnsQueriesState() when $default != null:
+return $default(_that.dnsQueries,_that.query,_that.autoScrollToEnd);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( List<DnsQuery> dnsQueries,  String query,  bool autoScrollToEnd)  $default,) {final _that = this;
+switch (_that) {
+case _DnsQueriesState():
+return $default(_that.dnsQueries,_that.query,_that.autoScrollToEnd);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( List<DnsQuery> dnsQueries,  String query,  bool autoScrollToEnd)?  $default,) {final _that = this;
+switch (_that) {
+case _DnsQueriesState() when $default != null:
+return $default(_that.dnsQueries,_that.query,_that.autoScrollToEnd);case _:
+  return null;
+
+}
+}
+
+}
+
+/// @nodoc
+
+
+class _DnsQueriesState implements DnsQueriesState {
+  const _DnsQueriesState({ List<DnsQuery> dnsQueries = const [], this.query = '', this.autoScrollToEnd = true}): _dnsQueries = dnsQueries;
+  
+
+ final  List<DnsQuery> _dnsQueries;
+@override@JsonKey() List<DnsQuery> get dnsQueries {
+  if (_dnsQueries is EqualUnmodifiableListView) return _dnsQueries;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableListView(_dnsQueries);
+}
+
+@override@JsonKey() final  String query;
+@override@JsonKey() final  bool autoScrollToEnd;
+
+/// Create a copy of DnsQueriesState
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$DnsQueriesStateCopyWith<_DnsQueriesState> get copyWith => __$DnsQueriesStateCopyWithImpl<_DnsQueriesState>(this, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _DnsQueriesState&&const DeepCollectionEquality().equals(other.dnsQueries, _dnsQueries)&&(identical(other.query, query) || other.query == query)&&(identical(other.autoScrollToEnd, autoScrollToEnd) || other.autoScrollToEnd == autoScrollToEnd));
+}
+
+
+@override
+int get hashCode {
+    return Object.hash(runtimeType,const DeepCollectionEquality().hash(_dnsQueries),query,autoScrollToEnd);
+}
+
+@override
+String toString() {
+    return 'DnsQueriesState(dnsQueries: $dnsQueries, query: $query, autoScrollToEnd: $autoScrollToEnd)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class _$DnsQueriesStateCopyWith<$Res> implements $DnsQueriesStateCopyWith<$Res> {
+  factory _$DnsQueriesStateCopyWith(_DnsQueriesState value, $Res Function(_DnsQueriesState) _then) = __$DnsQueriesStateCopyWithImpl;
+@override @useResult
+$Res call({
+ List<DnsQuery> dnsQueries, String query, bool autoScrollToEnd
+});
+
+
+
+
+}
+/// @nodoc
+class __$DnsQueriesStateCopyWithImpl<$Res>
+    implements _$DnsQueriesStateCopyWith<$Res> {
+  __$DnsQueriesStateCopyWithImpl(this._self, this._then);
+
+  final _DnsQueriesState _self;
+  final $Res Function(_DnsQueriesState) _then;
+
+/// Create a copy of DnsQueriesState
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? dnsQueries = null,Object? query = null,Object? autoScrollToEnd = null,}) {
+  return _then(_DnsQueriesState(
+dnsQueries: null == dnsQueries ? _self._dnsQueries : dnsQueries // ignore: cast_nullable_to_non_nullable
+as List<DnsQuery>,query: null == query ? _self.query : query // ignore: cast_nullable_to_non_nullable
+as String,autoScrollToEnd: null == autoScrollToEnd ? _self.autoScrollToEnd : autoScrollToEnd // ignore: cast_nullable_to_non_nullable
+as bool,
+  ));
+}
+
+
+}
+
 
 /// @nodoc
 mixin _$DAVProps {

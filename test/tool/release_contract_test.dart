@@ -130,6 +130,8 @@ void main() {
         'FlClash-0.9.5-android-amd64.apk',
         'FlClash-0.9.5-windows-amd64-setup.exe',
         'FlClash-0.9.5-windows-arm64-setup.exe',
+        'FlClash-0.9.5-macos-arm64.dmg',
+        'FlClash-0.9.5-macos-amd64.dmg',
       ]),
     );
   });
@@ -198,6 +200,28 @@ void main() {
         failure,
       ]);
     });
+
+    test('can soft-fail missing macOS DMGs for late attach', () async {
+      await _writeRelease(temp.path);
+      File(p.join(temp.path, 'FlClash-0.9.5-macos-amd64.dmg')).deleteSync();
+
+      expect(
+        releaseContractFailures(Directory.current.path, temp.path),
+        isNotEmpty,
+      );
+      expect(
+        releaseContractFailures(
+          Directory.current.path,
+          temp.path,
+          allowLateAttachMacos: true,
+        ),
+        isEmpty,
+      );
+      expect(
+        lateAttachMacosWarnings(Directory.current.path, temp.path),
+        everyElement(contains('macos-amd64.dmg')),
+      );
+    });
   });
 
   group('release workflow artifacts', () {
@@ -250,6 +274,20 @@ void main() {
       expect(attachText, contains('dart tool/package.dart macos'));
       expect(attachText, isNot(contains('dart setup.dart')));
       expect(attachText, contains("FLUTTER_MACOS_ARM64_ONLY: 'true'"));
+    });
+
+    test('tag upload waits on first macOS builds and allows late attach', () {
+      final build = loadYaml(_read('.github/workflows/build.yaml')) as YamlMap;
+      final upload = (build['jobs'] as YamlMap)['upload'] as YamlMap;
+      final needs = (upload['needs'] as YamlList).map((e) => '$e').toSet();
+      expect(needs, containsAll(['build-macos-amd64', 'build-macos-arm64']));
+      expect(
+        _read('.github/workflows/build.yaml'),
+        contains('check dist --allow-late-macos'),
+      );
+      final ifExpr = '${upload['if']}';
+      expect(ifExpr, isNot(contains('needs.build-macos-amd64.result')));
+      expect(ifExpr, isNot(contains('needs.build-macos-arm64.result')));
     });
 
     test('stage_artifacts.py unit tests pass', () {

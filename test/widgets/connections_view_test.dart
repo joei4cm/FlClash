@@ -1,5 +1,7 @@
 import 'package:fl_clash/core/controller.dart';
+import 'package:fl_clash/enum/enum.dart';
 import 'package:fl_clash/core/interface.dart';
+import 'package:fl_clash/features/connection/tracker_speed_ranker.dart';
 import 'package:fl_clash/features/features.dart';
 import 'package:fl_clash/models/models.dart';
 import 'package:fl_clash/providers/app.dart';
@@ -12,9 +14,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 
-import '../helpers/test_app.dart';
-import 'package:prism_ui/prism_ui.dart';
 import '../helpers/core_connections.dart';
+import '../helpers/test_app.dart';
 
 void main() {
   late ProviderContainer container;
@@ -64,7 +65,10 @@ void main() {
         child: _TestApp(
           child: PageActivityScope(
             isActive: isPageActive,
-            child: RequestsView(connectionsReader: connectionsReader),
+            child: RequestsView(
+              connectionsReader: connectionsReader,
+              initialFeed: RequestFeed.recent,
+            ),
           ),
         ),
       ),

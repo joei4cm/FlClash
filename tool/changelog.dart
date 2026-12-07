@@ -8,8 +8,6 @@ import 'src/changelog/models.dart';
 import 'src/changelog/render.dart';
 import 'src/changelog/verify.dart';
 
-const _repository = 'joei4cm/FlClash';
-
 Future<void> main(List<String> arguments) async {
   final parser = ArgParser()
     ..addOption('root', help: 'Repository root, defaults to the cwd.');
@@ -206,7 +204,7 @@ Commands:
   release --version X   Rewrite CHANGELOG.md and changelog.json.
   build [--unreleased]  Rewrite changelog.json only.
   markdown              Rewrite CHANGELOG.md from changelog.json.
-  render <release|telegram> [--tag vX] [--out file]
+  render <release> [--tag vX] [--out file]
   verify                Check the committed changelog against git.
 
 ${parser.usage}''';

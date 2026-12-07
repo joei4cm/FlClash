@@ -2,6 +2,81 @@
   "schemaVersion": 2,
   "versions": [
     {
+      "version": "0.9.28",
+      "tag": "v0.9.28",
+      "date": "2026-12-07",
+      "prerelease": false,
+      "groups": [
+        {
+          "type": "feat",
+          "entries": [
+            {
+              "id": "d9ee842",
+              "scope": "upstream",
+              "text": "Bring production onto upstream FlClash v0.9.5 (requests, proxies, dashboard, Core lifecycle)"
+            },
+            {
+              "id": "818ec48",
+              "scope": "core",
+              "text": "Upgrade Clash.Meta to MetaCubeX Alpha and tighten live UI memory caps"
+            }
+          ]
+        }
+      ],
+      "omit": [
+        "0541913",
+        "076feeb",
+        "07c0e77",
+        "0f92432",
+        "1688685",
+        "18c18c7",
+        "28ed728",
+        "2a5a42c",
+        "2d5e008",
+        "3172d8b",
+        "364ae42",
+        "3e41a9e",
+        "43a657b",
+        "46cf7ff",
+        "52b975f",
+        "53c5664",
+        "567fb62",
+        "592302d",
+        "5981a0b",
+        "5e565b1",
+        "63aaf6d",
+        "75369ce",
+        "7d5db7e",
+        "7efb285",
+        "8d271bd",
+        "989e6f9",
+        "9a9fe5c",
+        "9c90404",
+        "a66e77c",
+        "b04979c",
+        "b2e3550",
+        "b866879",
+        "b8b050a",
+        "b8f84b3",
+        "bb47f2c",
+        "bdb848d",
+        "c53ad89",
+        "c6c2988",
+        "cee2ca0",
+        "d537806",
+        "d78c066",
+        "dc144ab",
+        "df34734",
+        "e45db7c",
+        "e67197b",
+        "e893d08",
+        "ec3c89e",
+        "f3c213b",
+        "f94c2fb",
+        "fbceba6"
+      ]
+    },
+    {
       "version": "0.9.27",
       "tag": "v0.9.27",
       "date": "2026-11-30",

@@ -124,6 +124,7 @@ class ConfigToggleItem extends _ConfigItem<bool> {
     required super.onChanged,
     super.subtitle,
     super.leading,
+    super.minHeight,
     this.enabled = true,
   });
 

@@ -1,12 +1,15 @@
+import 'package:fl_clash/enum/enum.dart';
 import 'package:fl_clash/models/models.dart';
 import 'package:fl_clash/common/common.dart';
 import 'package:fl_clash/providers/app.dart';
 import 'package:fl_clash/ui/icons/icons.dart';
 import 'package:fl_clash/widgets/widgets.dart';
 import 'package:flutter/widgets.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'connection_rows.dart';
 import 'tracker_info_item.dart';
+import 'tracker_info_table.dart';
 
 class TrackerInfoListController extends ValueNotifier<TrackerInfosState> {
   TrackerInfoListController() : super(const TrackerInfosState());
@@ -98,7 +101,6 @@ class TrackerInfoList extends StatelessWidget {
             : [trackerInfo, table, striped],
         builder: (_) => _buildTrackerInfoItem(
           trackerInfo,
-          isLive: false,
           detailTitle: detailTitle,
           table: table,
           striped: striped,
@@ -177,7 +179,6 @@ class TrackerInfoAnimatedList extends StatelessWidget {
             ],
             builder: (_) => _buildTrackerInfoItem(
               trackerInfo,
-              isLive: true,
               detailTitle: detailTitle,
               table: table,
               striped: striped,
@@ -230,8 +231,8 @@ class _TrackerInfoGroupedListState
     }
   }
 
-  Widget? _leadingOf(String packageName) {
-    if (packageName.isEmpty) {
+  Widget? _leadingOf(Object packageName) {
+    if (packageName is! String || packageName.isEmpty) {
       return null;
     }
     return _leadings[packageName] ??= OwnPackageIcon(
@@ -284,7 +285,6 @@ class _TrackerInfoGroupedListState
           builder: (_) {
             final row = _buildTrackerInfoItem(
               trackerInfo,
-              isLive: isLive,
               detailTitle: detailTitle,
               table: table,
               striped: striped,
@@ -330,8 +330,9 @@ class _TrackerInfoGroupedListState
 
 Widget _buildTrackerInfoItem(
   TrackerInfo trackerInfo, {
-  required bool isLive,
   required String detailTitle,
+  required RecordTable<TrackerInfo>? table,
+  required bool striped,
   ValueChanged<TrackerInfo>? onClose,
   ValueGetter<TrackerInfo>? latest,
 }) {
@@ -341,6 +342,29 @@ Widget _buildTrackerInfoItem(
       trackerInfo: trackerInfo,
       table: table,
       striped: striped,
+      detailTitle: detailTitle,
+      onClose: onClose,
+    );
+  }
+  return TrackerInfoItem(
+    key: ValueKey(trackerInfo.id),
+    trackerInfo: trackerInfo,
+    onClose: onClose,
+    detailTitle: detailTitle,
+    latest: latest,
+  );
+}
+
+/// A connection's row in [rows], built again only when its details change.
+Widget Function(String id) trackerInfoRows(
+  ConnectionRows rows, {
+  required String detailTitle,
+  ValueChanged<TrackerInfo>? onClose,
+}) =>
+    (id) => _TrackerInfoRow(
+      rows: rows,
+      id: id,
+      details: rows.detailsOf(id),
       detailTitle: detailTitle,
       onClose: onClose,
     );
@@ -383,12 +407,26 @@ class _TrackerInfoRowState extends State<_TrackerInfoRow> {
       widget.rows.later(_takeLater);
     }
   }
-  return TrackerInfoItem(
-    key: ValueKey(trackerInfo.id),
-    trackerInfo: trackerInfo,
-    isLive: isLive,
-    onClose: onClose,
-    detailTitle: detailTitle,
-    latest: latest,
+
+  void _take() {
+    _details = widget.details;
+    _built = null;
+  }
+
+  void _takeLater() {
+    _due = false;
+    if (mounted && !identical(widget.details, _details)) {
+      setState(_take);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) => _built ??= TrackerInfoItem(
+    key: ValueKey(widget.id),
+    trackerInfo: _details,
+    onClose: widget.onClose,
+    detailTitle: widget.detailTitle,
+    latest: () => widget.rows.heldInfoOf(widget.id) ?? _details,
+    traffic: widget.rows.traffic,
   );
 }

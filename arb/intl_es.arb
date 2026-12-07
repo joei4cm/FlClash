@@ -1026,6 +1026,7 @@
   "mitm": "MITM",
   "httpsDecryption": "Descifrado HTTPS",
   "httpCapture": "Captura HTTP",
+  "httpCaptureDesc": "Registra las solicitudes a los hosts indicados en Nombre de host, para verlas en los detalles de la conexión. Los registros solo se guardan en memoria.",
   "httpCaptureNoHosts": "No se registra nada hasta que añadas hosts en Nombre de host.",
   "httpCaptureLimit": "Máximo de registros",
   "httpCaptureMemoryOnly": "Solo se guarda en memoria",
@@ -1706,5 +1707,42 @@
   "forceRestartCore": "Forzar reinicio",
   "vpnPermissionNotGranted": "No se concedió el permiso de VPN, así que la VPN no se inició. Una VPN siempre activa configurada en otra app también lo impide.",
   "vpnServiceStartFailed": "No se pudo iniciar el servicio VPN.",
-  "findProcessMode": "Buscar proceso"
+  "findProcessMode": "Buscar proceso",
+  "contentKind": "Tipo",
+  "httpAnswerRedirect": "Redirigida",
+  "httpAnswerReject": "Rechazada",
+  "httpAnswerScript": "Respuesta del script",
+  "httpBodyImage": "Imagen",
+  "httpBodyText": "Texto",
+  "httpCaptureLimitDesc": "Los registros más antiguos se van al llegar a este número o a {memory} de memoria. Cada cuerpo conserva solo su inicio {body}.",
+  "@httpCaptureLimitDesc": {
+    "placeholders": {
+      "memory": {},
+      "body": {}
+    }
+  },
+  "httpConditionShows": "Solicitudes mostradas: {count}",
+  "@httpConditionShows": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "httpConditionTip": "Las condiciones de un mismo campo bastan con una; las de campos distintos se exigen todas.",
+  "httpConditionValuesIn": "{field} de la lista",
+  "@httpConditionValuesIn": {
+    "placeholders": {
+      "field": {
+        "type": "String"
+      }
+    }
+  },
+  "httpRewritten": "Reescrita",
+  "owningConnection": "Conexión",
+  "regexReplace": "Reemplazo por expresión",
+  "requestPath": "Ruta",
+  "selectHttpRequest": "Seleccionar una solicitud",
+  "selectHttpRequestHint": "Aquí aparecen su solicitud, su respuesta y su duración",
+  "statusCode": "Código de estado"
 }

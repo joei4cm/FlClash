@@ -73,6 +73,16 @@ class Database extends _$Database {
   @override
   int get schemaVersion => 26;
 
+  static QueryExecutor _openFile(File file) {
+    return NativeDatabase.createInBackground(
+      file,
+      setup: (raw) {
+        raw.execute('PRAGMA journal_mode = WAL');
+        raw.execute('PRAGMA busy_timeout = 5000');
+      },
+    );
+  }
+
   static LazyDatabase _openConnection() {
     return LazyDatabase(() async {
       final databaseFile = File(await appPath.databasePath);

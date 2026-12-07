@@ -1026,6 +1026,7 @@
   "mitm": "MITM",
   "httpsDecryption": "Déchiffrement HTTPS",
   "httpCapture": "Capture HTTP",
+  "httpCaptureDesc": "Enregistre les requêtes vers les hôtes listés dans Nom d’hôte, à consulter dans les détails de la connexion. Les enregistrements restent uniquement en mémoire.",
   "httpCaptureNoHosts": "Rien n’est enregistré tant qu’aucun hôte n’est ajouté dans Nom d’hôte.",
   "httpCaptureLimit": "Nombre maximal d’enregistrements",
   "httpCaptureMemoryOnly": "Gardé en mémoire uniquement",
@@ -1706,5 +1707,42 @@
   "forceRestartCore": "Forcer le redémarrage",
   "vpnPermissionNotGranted": "L'autorisation VPN n'a pas été accordée, le VPN n'a donc pas démarré. Un VPN permanent défini pour une autre application l'empêche aussi.",
   "vpnServiceStartFailed": "Le service VPN n'a pas pu démarrer.",
-  "findProcessMode": "Recherche de processus"
+  "findProcessMode": "Recherche de processus",
+  "contentKind": "Type",
+  "httpAnswerRedirect": "Redirigé",
+  "httpAnswerReject": "Rejeté",
+  "httpAnswerScript": "Réponse du script",
+  "httpBodyImage": "Image",
+  "httpBodyText": "Texte",
+  "httpCaptureLimitDesc": "Les plus anciens disparaissent une fois ce nombre atteint ou {memory} de mémoire utilisés. Chaque corps ne garde que son début {body}.",
+  "@httpCaptureLimitDesc": {
+    "placeholders": {
+      "memory": {},
+      "body": {}
+    }
+  },
+  "httpConditionShows": "Requêtes affichées : {count}",
+  "@httpConditionShows": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "httpConditionTip": "Les conditions d’un même champ en valent une seule ; celles de champs différents valent toutes.",
+  "httpConditionValuesIn": "{field} de la liste",
+  "@httpConditionValuesIn": {
+    "placeholders": {
+      "field": {
+        "type": "String"
+      }
+    }
+  },
+  "httpRewritten": "Réécrit",
+  "owningConnection": "Connexion",
+  "regexReplace": "Remplacement par expression",
+  "requestPath": "Chemin",
+  "selectHttpRequest": "Choisir une requête",
+  "selectHttpRequestHint": "Sa requête, sa réponse et sa durée apparaissent ici",
+  "statusCode": "Code d’état"
 }

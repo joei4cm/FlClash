@@ -155,6 +155,11 @@ void main() {
     await tester.pumpAndSettle();
   }
 
+  Future<void> openCapture(WidgetTester tester) async {
+    await tester.tap(find.text(currentAppLocalizations.httpCapture));
+    await tester.pumpAndSettle();
+  }
+
   Future<void> toggleEnable(WidgetTester tester) async {
     await tester.tap(
       find.descendant(
@@ -706,7 +711,7 @@ void main() {
     ) async {
       await pumpView(
         tester,
-        mitm: const Mitm(hostname: ['a.com', 'bad host']),
+        mitm: const Mitm(hostname: ['a.test', 'bad host']),
         view: const AdvancedConfigView(),
       );
 
@@ -738,7 +743,7 @@ void main() {
         ),
       );
       await tester.pumpAndSettle();
-      await tester.enterText(find.byType(TextFormField), 'a.com, b.com');
+      await tester.enterText(find.byType(TextFormField), 'a.test, b.test');
       await tester.tap(button(currentAppLocalizations.confirm));
       await tester.pumpAndSettle();
 

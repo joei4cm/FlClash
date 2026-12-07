@@ -467,7 +467,7 @@ class DnsQueryDetailView extends StatelessWidget {
             title: appLocalizations.answers,
             items: [
               for (final answer in dnsQuery.answers)
-                DetailRow(title: answer, copyText: answer),
+                DetailRow.text(title: answer, value: answer, copyable: true),
             ],
           ),
       ],

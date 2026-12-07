@@ -155,11 +155,18 @@ class SystemAction extends _$SystemAction {
   /// Logs a tray the platform refuses rather than throwing, as the first
   /// show at startup has no caller to report to.
   Future<void> updateTray() async {
-    await trayPort?.update(
-      trayState: ref.read(trayStateProvider),
-      traffic: ref.read(currentTrafficProvider),
-      read: globalState.container.read,
-    );
+    try {
+      await trayPort?.update(
+        trayState: ref.read(trayStateProvider),
+        traffic: ref.read(currentTrafficProvider),
+        read: globalState.container.read,
+      );
+    } catch (error) {
+      commonPrint.log(
+        'Tray update failed: ${compactError(error)}',
+        logLevel: LogLevel.warning,
+      );
+    }
   }
 
   Future<void> updateLocalIp() async {

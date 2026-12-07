@@ -73,8 +73,7 @@ List<String> homebrewAssetNames(String cask, String version) {
 
 List<String> updaterAssetNames(String version) {
   final assets = {
-    for (final abi in Abi.values)
-      ?selfUpdateAssetFor(abi, windowsInstalled: true),
+    for (final abi in Abi.values) ?selfUpdateAssetFor(abi, replaceable: true),
   };
   return [
     for (final asset in assets)
@@ -109,9 +108,20 @@ List<ReleaseLookup> releaseLookups(String root, String version) {
   ];
 }
 
+/// Intel/arm64 DMGs [attach-macos] may upload after tag [upload] publishes.
+final _lateAttachMacos = RegExp(r'^FlClash-.+-macos-(?:amd64|arm64)\.dmg$');
+
+bool isLateAttachMacosAsset(String name) => _lateAttachMacos.hasMatch(name);
+
 /// Every lookup the release gathered in [directory] would fail, as one line
 /// each; empty when the release serves them all.
-List<String> releaseContractFailures(String root, String directory) {
+///
+/// [allowLateAttachMacos] omits missing Intel/arm64 DMGs (attach fills them).
+List<String> releaseContractFailures(
+  String root,
+  String directory, {
+  bool allowLateAttachMacos = false,
+}) {
   final entries = readManifest(directory);
   final versions = {for (final entry in entries) entry.version};
   if (versions.length != 1) {
@@ -124,7 +134,8 @@ List<String> releaseContractFailures(String root, String directory) {
   };
   final failures = [
     for (final lookup in releaseLookups(root, version))
-      if (!present.contains(lookup.name))
+      if (!present.contains(lookup.name) &&
+          !(allowLateAttachMacos && isLateAttachMacosAsset(lookup.name)))
         '${lookup.reader} looks for ${lookup.name}, which is missing',
   ];
   final checksums = releaseChecksumsName(version);
@@ -140,6 +151,24 @@ List<String> releaseContractFailures(String root, String directory) {
     }
   }
   return failures;
+}
+
+/// Soft-check warnings for macOS DMGs that [attach-macos] may still upload.
+List<String> lateAttachMacosWarnings(String root, String directory) {
+  final entries = readManifest(directory);
+  final versions = {for (final entry in entries) entry.version};
+  if (versions.length != 1) {
+    throw PackageError('$directory holds versions $versions, not one');
+  }
+  final present = {
+    for (final file in Directory(directory).listSync().whereType<File>())
+      p.basename(file.path),
+  };
+  return [
+    for (final lookup in releaseLookups(root, versions.single))
+      if (isLateAttachMacosAsset(lookup.name) && !present.contains(lookup.name))
+        '${lookup.reader} looks for ${lookup.name}, which is missing (attach-macos may upload it later)',
+  ];
 }
 
 Iterable<String> _expandArch(String id, String placeholder) {

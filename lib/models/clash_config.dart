@@ -1274,6 +1274,9 @@ abstract class Dns with _$Dns {
     @Default(FakeIpFilterMode.blacklist)
     @JsonKey(name: 'fake-ip-filter-mode')
     FakeIpFilterMode fakeIpFilterMode,
+    @Default(false)
+    @JsonKey(name: 'fake-ip-disable-mapping')
+    bool fakeIpDisableMapping,
     @Default(1) @JsonKey(name: 'fake-ip-ttl') int fakeIpTtl,
     @Default({})
     @JsonKey(name: 'nameserver-policy')
@@ -2280,6 +2283,12 @@ List<int> mitmCaptureOptions({required bool isAndroid}) =>
 
 Map<String, Object> _mitmLimits({required bool isAndroid}) =>
     isAndroid ? _androidMitmLimits : _desktopMitmLimits;
+
+int mitmCaptureBytes({required bool isAndroid}) =>
+    _mitmLimits(isAndroid: isAndroid)['capture-bytes']! as int;
+
+int mitmMaxBodySize({required bool isAndroid}) =>
+    _mitmLimits(isAndroid: isAndroid)['max-body-size']! as int;
 
 extension MitmExt on Mitm {
   bool get capturesHttp => enable && capture;

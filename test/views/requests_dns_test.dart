@@ -892,6 +892,9 @@ void main() {
       await tester.pumpAndSettle();
     }
 
+    container
+        .read(appSettingProvider.notifier)
+        .update((state) => state.copyWith(requestFeed: RequestFeed.recent));
     await pumpDnsQueries(tester);
     await switchTo(tester, 'Connections');
     await tester.tap(find.text('conn.test').first);

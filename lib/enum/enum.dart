@@ -145,6 +145,8 @@ enum RecordFacetKind {
   rcode,
 }
 
+enum RecordGrouping { app, host, rule, exit }
+
 extension RecordToneExt on RecordTone {
   Color? accentColor(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
@@ -265,6 +267,7 @@ enum DnsOverrideKey with OverrideKey {
   fakeIpRange6('fake-ip-range6'),
   fakeIpFilter('fake-ip-filter'),
   fakeIpFilterMode('fake-ip-filter-mode'),
+  fakeIpDisableMapping('fake-ip-disable-mapping'),
   fakeIpTtl('fake-ip-ttl'),
   defaultNameserver('default-nameserver'),
   nameserverPolicy('nameserver-policy'),
@@ -847,6 +850,8 @@ enum RestoreStrategy { compatible, override }
 
 enum TabAnimation { slide, fade }
 
+enum UpdateChannel { stable, pre }
+
 /// Android phone launcher looks (activity-aliases). Desktop keeps the packaged icon.
 enum LauncherIcon {
   classic,
@@ -935,6 +940,8 @@ enum MitmInstallOutcome { installed, untilReboot, prompted, saved }
 enum MitmRemoveOutcome { removed, userStore, needsRoot, failed }
 
 enum CoreStatus { connecting, connected, disconnected }
+
+enum RequestFeed { recent, live }
 
 enum UpdatingScope { core, local }
 

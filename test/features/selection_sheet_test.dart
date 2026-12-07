@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:fl_clash/common/app_localizations.dart';
 import 'package:fl_clash/features/form/form.dart';
 import 'package:fl_clash/providers/app.dart';

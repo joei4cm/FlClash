@@ -1026,6 +1026,7 @@
   "mitm": "MITM",
   "httpsDecryption": "Расшифровка HTTPS",
   "httpCapture": "Захват HTTP",
+  "httpCaptureDesc": "Записывает запросы к хостам из списка имён хостов; их можно посмотреть в сведениях о соединении. Записи хранятся только в памяти.",
   "httpCaptureNoHosts": "Ничего не записывается, пока в «Имя хоста» не добавлены хосты.",
   "httpCaptureLimit": "Максимум записей",
   "httpCaptureMemoryOnly": "Хранится только в памяти",
@@ -1706,5 +1707,42 @@
   "forceRestartCore": "Принудительный перезапуск",
   "vpnPermissionNotGranted": "Разрешение на VPN не выдано, поэтому VPN не запущен. Постоянная VPN, заданная для другого приложения, тоже мешает запуску.",
   "vpnServiceStartFailed": "Не удалось запустить службу VPN.",
-  "findProcessMode": "Поиск процесса"
+  "findProcessMode": "Поиск процесса",
+  "contentKind": "Тип",
+  "httpAnswerRedirect": "Перенаправлено",
+  "httpAnswerReject": "Отклонено",
+  "httpAnswerScript": "Ответ скрипта",
+  "httpBodyImage": "Изображение",
+  "httpBodyText": "Текст",
+  "httpCaptureLimitDesc": "Когда записей становится столько или они занимают {memory} памяти, самые старые удаляются первыми. У каждого тела остаётся начало {body}.",
+  "@httpCaptureLimitDesc": {
+    "placeholders": {
+      "memory": {},
+      "body": {}
+    }
+  },
+  "httpConditionShows": "Показано запросов: {count}",
+  "@httpConditionShows": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "httpConditionTip": "Условия одного поля выполняются по любому из них, условия разных полей — все.",
+  "httpConditionValuesIn": "{field} в списке",
+  "@httpConditionValuesIn": {
+    "placeholders": {
+      "field": {
+        "type": "String"
+      }
+    }
+  },
+  "httpRewritten": "Переписано",
+  "owningConnection": "Соединение",
+  "regexReplace": "Замена по регулярному выражению",
+  "requestPath": "Путь",
+  "selectHttpRequest": "Выберите запрос",
+  "selectHttpRequestHint": "Здесь появятся запрос, ответ и время",
+  "statusCode": "Код состояния"
 }

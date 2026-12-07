@@ -24,7 +24,7 @@ concurrency:
 env:
   IS_STABLE: ${{ !contains(inputs.tag, '-') }}
   BRANCH_CACHE: false
-  FLUTTER_VERSION: '3.50.0'
+  FLUTTER_VERSION: '3.50.1'
   GO_VERSION: '1.27.1'
 
 jobs:

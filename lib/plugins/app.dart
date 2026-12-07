@@ -126,74 +126,9 @@ class App extends AppIconSource {
     return Isolate.run(() => _parsePackageNames(packageNamesString));
   }
 
-  final Map<String, ImageProvider?> _ownPackageIcons = {};
-  final Map<String, Future<ImageProvider?>> _ownPackageIconTasks = {};
-
-  ({ImageProvider? icon})? getCachedOwnPackageIcon(String packageName) {
-    if (!_ownPackageIcons.containsKey(packageName)) {
-      return null;
-    }
-    return (icon: _ownPackageIcons[packageName]);
-  }
-
-  Future<ImageProvider?> getOwnPackageIcon(String packageName) {
-    if (_ownPackageIcons.containsKey(packageName)) {
-      return Future.value(_ownPackageIcons[packageName]);
-    }
-    return _ownPackageIconTasks[packageName] ??= _loadOwnPackageIcon(
-      packageName,
-    );
-  }
-
-  // getPackageIconPath answers a package without an icon as it answers ''.
-  Future<ImageProvider?> _loadOwnPackageIcon(String packageName) async {
-    ImageProvider? own;
-    if (packageName.isNotEmpty) {
-      final (icon, fallback) = await (
-        getPackageIcon(packageName),
-        getPackageIcon(''),
-      ).wait;
-      own = icon == fallback ? null : icon;
-    }
-    _ownPackageIcons[packageName] = own;
-    unawaited(_ownPackageIconTasks.remove(packageName));
-    return own;
-  }
-
-  Future<ImageProvider?> _loadPackageIcon(String packageName) async {
-    var icon = await _requestPackageIcon(packageName);
-    if (icon == null && packageName.isNotEmpty) {
-      icon = await getPackageIcon('');
-    }
-    _packageIcons[packageName] = icon;
-    unawaited(_packageIconTasks.remove(packageName));
-    return icon;
-  }
-
-  Future<ImageProvider?> _requestPackageIcon(String packageName) async {
-    try {
-      final path = await _packageIconPool.run(
-        () => methodChannel.invokeMethod<String>('getPackageIcon', {
-          'packageName': packageName,
-        }),
-      );
-      if (path == null || path.isEmpty) {
-        return null;
-      }
-      return FileImage(File(path));
-    } catch (error) {
-      commonPrint.log('getPackageIcon error: $error');
-      return null;
-    }
-  }
-
-  @visibleForTesting
-  void clearPackageIconCache() {
-    _packageIcons.clear();
-    _packageIconTasks.clear();
-    _ownPackageIcons.clear();
-    _ownPackageIconTasks.clear();
-  }
+  @override
+  Future<String?> loadIconFile(String id) =>
+      methodChannel.invokeMethod<String>('getPackageIcon', {'packageName': id});
 
   Future<bool?> tip(String? message) async {
     return methodChannel.invokeMethod<bool>('tip', {'message': '$message'});

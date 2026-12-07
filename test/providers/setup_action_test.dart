@@ -84,6 +84,7 @@ class TestSetupAction extends SetupAction {
   Completer<void>? profileGate;
   bool blockCoreCalls = false;
   Error? coreRunningError;
+  Exception? coreRunningException;
   Error? applyError;
   final Set<bool> unansweredCoreCalls = {};
   int authorizeCalls = 0;
@@ -139,6 +140,7 @@ class TestSetupAction extends SetupAction {
     if (applyError case final error?) {
       throw error;
     }
+    await profileGate?.future;
     await preloadInvoke?.call();
     return true;
   }

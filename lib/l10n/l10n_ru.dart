@@ -191,6 +191,15 @@ class AppLocalizationsRu extends AppLocalizations {
   String get autoCheckUpdate => 'Автопроверка обновлений';
 
   @override
+  String get updateChannel => 'Канал обновлений';
+
+  @override
+  String get updateChannelStable => 'Стабильный';
+
+  @override
+  String get updateChannelPre => 'Предварительный';
+
+  @override
   String get checkCertificate => 'Проверять TLS-сертификаты';
 
   @override
@@ -503,8 +512,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get externalController => 'Внешний контроллер';
 
   @override
-  String get externalControllerDesc =>
-      'Внешний контроллер позволяет управлять ядром через порт 9090.';
+  String get externalControllerDesc => 'Внешний контроллер слушает порт 9090.';
 
   @override
   String get externalControllerSecret => 'Секрет внешнего контроллера';
@@ -520,9 +528,6 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get startupAndBackground => 'Запуск и фоновая работа';
-
-  @override
-  String get requestsAndUpdates => 'Запросы и обновления';
 
   @override
   String get logsAndDiagnostics => 'Логи и диагностика';
@@ -559,6 +564,247 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get liveConnections => 'Активные соединения';
+
+  @override
+  String get speed => 'Скорость';
+
+  @override
+  String get closeActiveConnections => 'Закрыть все активные соединения';
+
+  @override
+  String closeActiveConnectionsTip(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Закрыть $count активного соединения?',
+      many: 'Закрыть $count активных соединений?',
+      few: 'Закрыть $count активных соединения?',
+      one: 'Закрыть $count активное соединение?',
+    );
+    return '$_temp0 Приложения переподключатся сами, но текущие загрузки и звонки могут прерваться.';
+  }
+
+  @override
+  String get connectionsAll => 'Все';
+
+  @override
+  String get connectionsActive => 'Активные';
+
+  @override
+  String get connectionsFailed => 'Сбои';
+
+  @override
+  String get connectionsDecrypted => 'Расшифрованные';
+
+  @override
+  String get connectionRuleGlobal => 'Глобальный режим';
+
+  @override
+  String get connectionRuleNone => 'Без правила';
+
+  @override
+  String get failureRefused => 'Отклонено';
+
+  @override
+  String get failureUnreachable => 'Недоступно';
+
+  @override
+  String get failureDns => 'Ошибка DNS';
+
+  @override
+  String get dnsNoSuchDomain => 'Домен не существует';
+
+  @override
+  String get dnsServerFailure => 'Сбой вышестоящего сервера';
+
+  @override
+  String get dnsRefused => 'Вышестоящий сервер отклонил запрос';
+
+  @override
+  String get dnsTimedOut => 'Время запроса истекло';
+
+  @override
+  String get dnsBlockedByRule => 'Заблокировано правилом';
+
+  @override
+  String get failureHandshake => 'Ошибка рукопожатия';
+
+  @override
+  String get failureOther => 'Другая ошибка';
+
+  @override
+  String get connectionClosed => 'Закрыто';
+
+  @override
+  String get timeline => 'Хронология';
+
+  @override
+  String get connectionInfo => 'Сведения';
+
+  @override
+  String get decryption => 'Расшифровка';
+
+  @override
+  String connectionRuleIndex(Object number) {
+    return '№ $number';
+  }
+
+  @override
+  String get handshake => 'Рукопожатие';
+
+  @override
+  String get now => 'Сейчас';
+
+  @override
+  String get mitmCertificateRefused => 'Клиент отклонил сертификат';
+
+  @override
+  String get connectionEndLocal => 'Закрыто локально';
+
+  @override
+  String get connectionEndRemote => 'Закрыто удалённой стороной';
+
+  @override
+  String get connectionEndFinished => 'Завершено';
+
+  @override
+  String get connectionEndReset => 'Сброшено';
+
+  @override
+  String get connectionEndCore => 'Закрыто ядром';
+
+  @override
+  String get fakeIpMapping => 'Сопоставление fake-ip';
+
+  @override
+  String get dnsFromHosts => 'Из hosts';
+
+  @override
+  String get condition => 'Условие';
+
+  @override
+  String get addCondition => 'Добавить условие';
+
+  @override
+  String get conditionField => 'Поле';
+
+  @override
+  String get conditionContains => 'Содержит';
+
+  @override
+  String get conditionEquals => 'Равно';
+
+  @override
+  String get conditionTip =>
+      'Условия по одному полю объединяются через «или», по разным полям — через «и». Поиск понимает ту же запись, например host:github.com -app:chrome.';
+
+  @override
+  String get conditionNotContains => 'Не содержит';
+
+  @override
+  String get conditionNotEquals => 'Не равно';
+
+  @override
+  String get editCondition => 'Изменить условие';
+
+  @override
+  String conditionValuesIn(String field) {
+    return '$field в списке';
+  }
+
+  @override
+  String conditionShows(String count) {
+    return 'Останется соединений: $count';
+  }
+
+  @override
+  String get conditionRows => 'В строке — любое, строки — все';
+
+  @override
+  String get clearAll => 'Очистить всё';
+
+  @override
+  String get conditionOr => 'или';
+
+  @override
+  String get selectConnection => 'Выберите соединение';
+
+  @override
+  String get selectConnectionHint =>
+      'Здесь появятся его хронология, HTTP-запросы и сведения о соединении';
+
+  @override
+  String get selectDnsQuery => 'Выберите DNS-запрос';
+
+  @override
+  String get selectDnsQueryHint =>
+      'Здесь появятся ответы, вышестоящий сервер и связанные соединения';
+
+  @override
+  String get relatedConnections => 'Связанные соединения';
+
+  @override
+  String get upstream => 'Вышестоящий сервер';
+
+  @override
+  String get dnsQueryFields => 'Запрос';
+
+  @override
+  String dnsQueryAskedBy(String initiator) {
+    return 'Запросил: $initiator';
+  }
+
+  @override
+  String get dnsConditionTip =>
+      'Условия по одному полю объединяются через «или», по разным полям — через «и».';
+
+  @override
+  String dnsConditionValuesIn(String field) {
+    return '$field в списке';
+  }
+
+  @override
+  String dnsConditionShows(String count) {
+    return 'Останется запросов: $count';
+  }
+
+  @override
+  String get connectionPath => 'Маршрут';
+
+  @override
+  String get processPath => 'Путь процесса';
+
+  @override
+  String get proxyNode => 'Прокси-узел';
+
+  @override
+  String get closingTime => 'Время закрытия';
+
+  @override
+  String processUid(int uid) {
+    return 'UID $uid';
+  }
+
+  @override
+  String get onlyThisApp => 'Только это приложение';
+
+  @override
+  String get onlyThisDomain => 'Только этот домен';
+
+  @override
+  String get hideThisHost => 'Скрыть этот хост';
+
+  @override
+  String get copySummary => 'Копировать сводку';
+
+  @override
+  String get copyDomain => 'Копировать домен';
+
+  @override
+  String get copyAnswers => 'Копировать ответы';
+
+  @override
+  String get viewHttp => 'Показать HTTP';
 
   @override
   String get inbound => 'Входящие';
@@ -796,7 +1042,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get writeToSystemDesc =>
-      '«Записывать в систему» также устанавливает системные часы; Android это игнорирует.';
+      '«Записывать в систему» не действует на Android.';
 
   @override
   String get sniffer => 'Сниффер';
@@ -806,10 +1052,6 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get forceDnsMapping => 'Принудительно для DNS-сопоставлений';
-
-  @override
-  String get forceDnsMappingDesc =>
-      '«Принудительно для DNS-сопоставлений» анализирует и соединения, домен которых получен из DNS-сопоставления.';
 
   @override
   String get parsePureIp => 'Разбирать чистые IP';
@@ -844,7 +1086,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get dnsOverrideDesc =>
-      'Добавленные здесь параметры заменяют DNS всех профилей из URL и файлов; остальные остаются такими, как в профиле. DNS пользовательского профиля задаётся в его содержимом.';
+      'Добавленные параметры заменяют DNS профилей из URL и файлов.';
 
   @override
   String get settingEntries => 'параметры';
@@ -876,7 +1118,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get respectRulesDesc =>
-      '«Соблюдать правила» направляет DNS-соединения по правилам; нужен Proxy Server Nameserver.';
+      'Для «Соблюдать правила» нужен Proxy Server Nameserver.';
 
   @override
   String get dnsMode => 'Режим DNS';
@@ -1118,9 +1360,6 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get filter => 'Фильтр';
-
-  @override
-  String get groupBy => 'Группировка';
 
   @override
   String get hideTimeoutProxies => 'Скрывать прокси с таймаутом';
@@ -2404,9 +2643,6 @@ class AppLocalizationsRu extends AppLocalizations {
   String get pickFromAlbum => 'Выбрать из галереи';
 
   @override
-  String get closeConnections => 'Закрыть соединения';
-
-  @override
   String get scrollToSelected => 'Прокрутить к выбранному';
 
   @override
@@ -2426,6 +2662,24 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get noSearchResults => 'Ничего не найдено';
+
+  @override
+  String get noActiveConnections => 'Нет активных соединений';
+
+  @override
+  String get noFailedConnections => 'Нет соединений со сбоем';
+
+  @override
+  String get noFailedDnsQueries => 'Нет DNS-запросов со сбоем';
+
+  @override
+  String get noCachedDnsQueries => 'Нет DNS-запросов, отвеченных из кэша';
+
+  @override
+  String get noFailedHttpRequests => 'Нет HTTP-запросов со сбоем';
+
+  @override
+  String get noRewrittenHttpRequests => 'Нет изменённых HTTP-запросов';
 
   @override
   String get showPassword => 'Показать пароль';
@@ -2793,7 +3047,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get strictRouteDesc =>
-      'Строгая маршрутизация не даёт трафику вроде DNS обходить TUN, а при выключенном IPv6 блокирует IPv6-соединения этого устройства.';
+      'При выключенном IPv6 строгая маршрутизация блокирует IPv6-соединения этого устройства.';
 
   @override
   String get initFailed => 'Не удалось запустить';
@@ -2825,7 +3079,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get disableIcmpForwardingDesc =>
-      'При отключённой пересылке ICMP TUN сам отвечает на ping, поэтому ping больше не показывает реальную задержку.';
+      'При отключённой пересылке ICMP ping больше не показывает реальную задержку.';
 
   @override
   String get excludeInterface => 'Исключённые интерфейсы';
@@ -2835,7 +3089,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get includeInterfaceDesc =>
-      'Через TUN идёт только трафик с включённых интерфейсов, а исключённые интерфейсы больше не действуют.';
+      'После этого исключённые интерфейсы больше не действуют.';
 
   @override
   String get includeUid => 'Включённые ID пользователей';
@@ -2862,15 +3116,15 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get tunOverrideDesc =>
-      'Добавленные здесь параметры заменяют настройки TUN всех профилей; остальные остаются такими, как в профиле. Параметры, добавленные в самом пользовательском профиле, имеют приоритет.';
+      'Добавленные параметры переопределяют все профили; собственные параметры пользовательского профиля важнее.';
 
   @override
   String get generalOverrideDesc =>
-      'Добавленные здесь параметры заменяют соответствующие настройки всех профилей; остальные остаются такими, как в профиле, а если профиль их не задаёт, действуют значения ядра по умолчанию.';
+      'Добавленные параметры заменяют настройки всех профилей.';
 
   @override
   String get profileTunSettingsDesc =>
-      'Действует только для этого профиля и имеет приоритет над переопределяемыми параметрами TUN в настройках сети.';
+      'Только для этого профиля; важнее переопределений TUN в настройках сети.';
 
   @override
   String settingsCount(num count) {
@@ -3268,22 +3522,47 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get httpCaptureNoHosts =>
-      'Хосты не указаны, поэтому ничего не записывается. Добавьте их в поле «Имя хоста» на странице MITM или из сведений о соединении.';
+      'Ничего не записывается, пока в «Имя хоста» не добавлены хосты.';
 
   @override
   String get httpCaptureLimit => 'Максимум записей';
 
   @override
   String httpCaptureLimitDesc(Object memory, Object body) {
-    return 'Когда записей станет столько или они займут $memory памяти, самые старые удаляются первыми. От каждого тела сохраняются первые $body.';
+    return 'The oldest records go first once this many are kept or they fill $memory of memory. Each body keeps its first $body.';
   }
 
   @override
   String get httpRequests => 'HTTP-запросы';
 
   @override
+  String httpRequestCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count HTTP-запроса',
+      many: '$count HTTP-запросов',
+      few: '$count HTTP-запроса',
+      one: '$count HTTP-запрос',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String latestHttpRequest(String request) {
+    return 'Последний: $request';
+  }
+
+  @override
   String get httpRequestsMissing =>
       'Запросы, отправленные до включения захвата или уже удалённые, не показаны.';
+
+  @override
+  String get noHttpRequests => 'Запросов пока нет';
+
+  @override
+  String get noHttpRequestsHint =>
+      'Это соединение расшифровано, и его HTTP-запросы появятся здесь';
 
   @override
   String get httpRequestCleared => 'Запись этого запроса удалена';
@@ -3301,7 +3580,13 @@ class AppLocalizationsRu extends AppLocalizations {
   String get originalUrl => 'Исходный URL';
 
   @override
-  String get timeToFirstByte => 'Время до первого байта';
+  String get httpTiming => 'Время';
+
+  @override
+  String get httpWaiting => 'Ожидание ответа';
+
+  @override
+  String get httpReceiving => 'Получение';
 
   @override
   String get requestBody => 'Тело запроса';
@@ -4404,9 +4689,6 @@ class AppLocalizationsRu extends AppLocalizations {
   String get addWidget => 'Добавить виджет';
 
   @override
-  String get proxyNode => 'Прокси-узел';
-
-  @override
   String get proxyDefinition => 'Полная конфигурация';
 
   @override
@@ -5309,4 +5591,61 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get findProcessMode => 'Поиск процесса';
+
+  @override
+  String get contentKind => 'Type';
+
+  @override
+  String get httpAnswerRedirect => 'Redirected';
+
+  @override
+  String get httpAnswerReject => 'Rejected';
+
+  @override
+  String get httpAnswerScript => 'Script response';
+
+  @override
+  String get httpBodyImage => 'Image';
+
+  @override
+  String get httpBodyText => 'Text';
+
+  @override
+  String get httpCaptureMemoryOnly => 'Хранится только в памяти';
+
+  @override
+  String httpConditionShows(String count) {
+    return 'Requests shown: $count';
+  }
+
+  @override
+  String get httpConditionTip =>
+      'Conditions on one field match any of them, on different fields all.';
+
+  @override
+  String httpConditionValuesIn(String field) {
+    return '$field in the list';
+  }
+
+  @override
+  String get httpRewritten => 'Rewritten';
+
+  @override
+  String get owningConnection => 'Connection';
+
+  @override
+  String get regexReplace => 'Regex replace';
+
+  @override
+  String get requestPath => 'Path';
+
+  @override
+  String get selectHttpRequest => 'Select a request';
+
+  @override
+  String get selectHttpRequestHint =>
+      'Its request, response and timing appear here';
+
+  @override
+  String get statusCode => 'Status code';
 }
