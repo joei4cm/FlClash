@@ -4852,4 +4852,164 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get features => '機能';
+
+  @override
+  String get outboundLocation => '出口の位置';
+
+  @override
+  String get outboundLocationCountry => '国/地域';
+
+  @override
+  String get outboundLocationLocality => '市区町村';
+
+  @override
+  String get outboundLocationCoordinates => '座標';
+
+  @override
+  String get outboundLocationApproximate =>
+      'ピンは国コードからのおおよその位置です。出口プローブが座標を返すと都市名が表示されます。';
+
+  @override
+  String get outboundLocationUnknown => 'この出口の地図位置はまだありません';
+
+  @override
+  String get geoIdentity => '地理アイデンティティ';
+
+  @override
+  String get geoIdentityDesc => 'スイッチ一つで米国出口を潜伏';
+
+  @override
+  String get geoIdentityPurposeBody =>
+      'オンにすると FlClash が通信を取り込み、AI 向けに US 出口かどうかを確認します。ブラウザ指紋は GeoMirror が別途必要な場合があります。';
+
+  @override
+  String get geoIdentityProtectToggleDesc =>
+      '通信を取り込み、可能ならデスクトップのタイムゾーンを合わせ、出口を確認します';
+
+  @override
+  String get geoIdentityNetworkGood => 'ネットワークは利用可能な状態です';
+
+  @override
+  String get geoIdentityNetworkBad => '出口が US ではありません。US ノードを選んでから再確認してください';
+
+  @override
+  String get geoIdentityOffStatus => '地理アイデンティティ保護はオフです';
+
+  @override
+  String get geoIdentityTurningOff => 'オフにしています…';
+
+  @override
+  String get geoIdentityRecheck => '再チェック';
+
+  @override
+  String get geoIdentityPendingCheck => '保護はオンです。ネットワーク確認待ちです';
+
+  @override
+  String get geoIdentityCheckCancelled => 'ネットワークチェックがキャンセルされました';
+
+  @override
+  String get geoIdentityHonestyLine =>
+      '出口 IP とプローブ言語を対象にします。ブラウザのフォント/位置情報は GeoMirror が必要で、Claude Code は一致する OS タイムゾーン（および TUN またはプロキシ設定）が必要です。';
+
+  @override
+  String geoIdentityTimezoneAlignFailed(Object detail) {
+    return 'OS タイムゾーンを合わせられませんでした（$detail）';
+  }
+
+  @override
+  String get geoIdentityProtectEnable => '地理アイデンティティ保護を有効化';
+
+  @override
+  String get geoIdentityCaptureMode => 'トラフィック取り込み方式';
+
+  @override
+  String get geoIdentityCaptureModeAuto => '自動 — 現在の設定を維持；未取り込みなら TUN のみ有効化';
+
+  @override
+  String get geoIdentityCaptureModeTun => 'TUN / 仮想 NIC のみ';
+
+  @override
+  String get geoIdentityCaptureModeSystemProxy => 'システムプロキシのみ';
+
+  @override
+  String get geoIdentityCaptureModeBoth => 'システムプロキシ + TUN';
+
+  @override
+  String get geoIdentityUsAcceptLanguage => '米国 Accept-Language で探査';
+
+  @override
+  String get geoIdentityNeedStart => 'ネットワーク環境を検証する前に FlClash を開始してください。';
+
+  @override
+  String get geoIdentityCheckFailed => 'ネットワークチェックに失敗';
+
+  @override
+  String get geoIdentityNetworkExposed => 'ネットワークはまだ露出している可能性';
+
+  @override
+  String get geoIdentityTimezone => 'システムタイムゾーン';
+
+  @override
+  String get geoIdentityOpenGeoMirror => 'GeoMirror（GitHub）';
+
+  @override
+  String get geoIdentityRestoreOsTimezone => '以前の OS タイムゾーンを復元';
+
+  @override
+  String geoIdentityRestoreOsTimezoneDesc(Object timezone) {
+    return '$timezone に戻す';
+  }
+
+  @override
+  String geoIdentityTimezoneRestored(Object timezone) {
+    return 'OS タイムゾーンを $timezone に復元しました';
+  }
+
+  @override
+  String get geoIdentityTimezoneMissing =>
+      '出口タイムゾーンがまだありません。先にネットワーク環境を検証してください。';
+
+  @override
+  String get geoIdentityTimezoneNothingToRestore => '復元できる以前の OS タイムゾーンがありません。';
+
+  @override
+  String get geoIdentityTimezoneAndroidTip =>
+      'Android は root なしではシステムタイムゾーンを変更できません。設定 → システム → 日付と時刻で、出口に合う米国ゾーンを選んでください。';
+
+  @override
+  String get geoIdentityCopyTerminalProxy => 'ターミナル用プロキシ環境変数をコピー';
+
+  @override
+  String get geoIdentitySetupRunning => '初心者セットアップを適用中…';
+
+  @override
+  String get geoIdentitySetupStarting => 'FlClash を開始中…';
+
+  @override
+  String get geoIdentitySetupVerifying => 'ネットワーク環境を検証中…';
+
+  @override
+  String get geoIdentitySetupTimezone => 'OS タイムゾーンを合わせています…';
+
+  @override
+  String get geoIdentitySetupDoneProtected => 'セットアップ完了 — ネットワークは米国保護に見えます。';
+
+  @override
+  String get geoIdentitySetupDoneNeedUsNode =>
+      '設定は適用されましたが、出口はまだ US 保護ではありません。US ノードを選んで再確認してください。';
+
+  @override
+  String get geoIdentityCopyTerminalProxyShort => 'ターミナル用 HTTP(S)_PROXY をコピー';
+
+  @override
+  String get geoIdentityOpenGeoMirrorShort => 'ブラウザ指紋の整合';
+
+  @override
+  String get geoIdentityShowAdvanced => '詳細を表示';
+
+  @override
+  String get geoIdentityHideAdvanced => '詳細を隠す';
+
+  @override
+  String get tapToRetry => 'タップして再試行';
 }

@@ -204,6 +204,7 @@ const _$DashboardWidgetEnumMap = {
   DashboardWidget.intranetIp: 'intranetIp',
   DashboardWidget.memoryInfo: 'memoryInfo',
   DashboardWidget.usageToday: 'usageToday',
+  DashboardWidget.outboundLocation: 'outboundLocation',
 };
 
 _RequestsViewProps _$RequestsViewPropsFromJson(Map<String, dynamic> json) =>
@@ -637,6 +638,11 @@ _Config _$ConfigFromJson(Map<String, dynamic> json) => _Config(
   tailscale: json['tailscale'] == null
       ? defaultTailscale
       : Tailscale.fromJson(json['tailscale'] as Map<String, dynamic>),
+  geoIdentityProps: json['geoIdentityProps'] == null
+      ? defaultGeoIdentityProps
+      : GeoIdentityProps.safeFromJson(
+          json['geoIdentityProps'] as Map<String, Object?>?,
+        ),
 );
 
 Map<String, dynamic> _$ConfigToJson(_Config instance) => <String, dynamic>{
@@ -652,4 +658,5 @@ Map<String, dynamic> _$ConfigToJson(_Config instance) => <String, dynamic>{
   'patchClashConfig': instance.patchClashConfig,
   'excludeSSIDs': instance.excludeSSIDs,
   'tailscale': instance.tailscale,
+  'geoIdentityProps': instance.geoIdentityProps,
 };

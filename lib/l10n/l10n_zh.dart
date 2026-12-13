@@ -4802,4 +4802,162 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get features => '功能';
+
+  @override
+  String get outboundLocation => '出口位置';
+
+  @override
+  String get outboundLocationCountry => '国家/地区';
+
+  @override
+  String get outboundLocationLocality => '城市/地区';
+
+  @override
+  String get outboundLocationCoordinates => '坐标';
+
+  @override
+  String get outboundLocationApproximate =>
+      '图上标记按国家/地区大致定位。出口探测返回坐标后会显示更精确的城市。';
+
+  @override
+  String get outboundLocationUnknown => '暂时无法在地图上标出该出口';
+
+  @override
+  String get geoIdentity => '地理身份';
+
+  @override
+  String get geoIdentityDesc => '一个开关完成美区出口掩护';
+
+  @override
+  String get geoIdentityPurposeBody =>
+      '开启后，FlClash 会接管流量并检查出口是否适合美区 AI 工具。浏览器页面指纹仍可能需要 GeoMirror。';
+
+  @override
+  String get geoIdentityProtectToggleDesc => '接管流量、尽量对齐桌面时区，并验证出口';
+
+  @override
+  String get geoIdentityNetworkGood => '网络看起来已就绪';
+
+  @override
+  String get geoIdentityNetworkBad => '出口还不是美国 — 先选美区节点，再点重新检查';
+
+  @override
+  String get geoIdentityOffStatus => '地理身份保护已关闭';
+
+  @override
+  String get geoIdentityTurningOff => '正在关闭…';
+
+  @override
+  String get geoIdentityRecheck => '重新检测';
+
+  @override
+  String get geoIdentityPendingCheck => '保护已开启 — 等待网络检查';
+
+  @override
+  String get geoIdentityCheckCancelled => '网络检测已取消';
+
+  @override
+  String get geoIdentityHonestyLine =>
+      '这里覆盖出口 IP 与探测语言。浏览器字体/定位仍需 GeoMirror；Claude Code 仍需匹配的系统时区（以及 TUN 或代理环境变量）。';
+
+  @override
+  String geoIdentityTimezoneAlignFailed(Object detail) {
+    return '无法对齐系统时区（$detail）';
+  }
+
+  @override
+  String get geoIdentityProtectEnable => '启用地理身份保护';
+
+  @override
+  String get geoIdentityCaptureMode => '流量接管方式';
+
+  @override
+  String get geoIdentityCaptureModeAuto => '自动 — 不改当前配置；若未接管则默认开 TUN';
+
+  @override
+  String get geoIdentityCaptureModeTun => '仅虚拟网卡（TUN）';
+
+  @override
+  String get geoIdentityCaptureModeSystemProxy => '仅系统代理';
+
+  @override
+  String get geoIdentityCaptureModeBoth => '系统代理 + 虚拟网卡';
+
+  @override
+  String get geoIdentityUsAcceptLanguage => '用美区 Accept-Language 探测';
+
+  @override
+  String get geoIdentityNeedStart => '请先启动 FlClash，再验证网络环境。';
+
+  @override
+  String get geoIdentityCheckFailed => '网络检测失败';
+
+  @override
+  String get geoIdentityNetworkExposed => '网络仍可能暴露';
+
+  @override
+  String get geoIdentityTimezone => '系统时区';
+
+  @override
+  String get geoIdentityOpenGeoMirror => 'GeoMirror（GitHub）';
+
+  @override
+  String get geoIdentityRestoreOsTimezone => '恢复之前的系统时区';
+
+  @override
+  String geoIdentityRestoreOsTimezoneDesc(Object timezone) {
+    return '恢复为 $timezone';
+  }
+
+  @override
+  String geoIdentityTimezoneRestored(Object timezone) {
+    return '系统时区已恢复为 $timezone';
+  }
+
+  @override
+  String get geoIdentityTimezoneMissing => '还没有出口时区。请先验证网络环境。';
+
+  @override
+  String get geoIdentityTimezoneNothingToRestore => '没有可恢复的先前系统时区。';
+
+  @override
+  String get geoIdentityTimezoneAndroidTip =>
+      'Android 无 root 时无法由应用改系统时区。请打开 设置 → 系统 → 日期和时间，选择与出口一致的美区时区。';
+
+  @override
+  String get geoIdentityCopyTerminalProxy => '复制终端代理环境变量';
+
+  @override
+  String get geoIdentitySetupRunning => '正在应用新手设置…';
+
+  @override
+  String get geoIdentitySetupStarting => '正在启动 FlClash…';
+
+  @override
+  String get geoIdentitySetupVerifying => '正在验证网络环境…';
+
+  @override
+  String get geoIdentitySetupTimezone => '正在对齐系统时区…';
+
+  @override
+  String get geoIdentitySetupDoneProtected => '设置完成 — 网络看起来已受美区保护。';
+
+  @override
+  String get geoIdentitySetupDoneNeedUsNode =>
+      '设置已应用，但出口尚未受保护。请选择美区节点，然后点重新检查。';
+
+  @override
+  String get geoIdentityCopyTerminalProxyShort => '复制终端用的 HTTP(S)_PROXY';
+
+  @override
+  String get geoIdentityOpenGeoMirrorShort => '浏览器指纹对齐';
+
+  @override
+  String get geoIdentityShowAdvanced => '显示高级选项';
+
+  @override
+  String get geoIdentityHideAdvanced => '隐藏高级选项';
+
+  @override
+  String get tapToRetry => '点按重试';
 }

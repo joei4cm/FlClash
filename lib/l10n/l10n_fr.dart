@@ -5141,4 +5141,172 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get features => 'Features';
+
+  @override
+  String get outboundLocation => 'Emplacement de sortie';
+
+  @override
+  String get outboundLocationCountry => 'Pays';
+
+  @override
+  String get outboundLocationLocality => 'Localité';
+
+  @override
+  String get outboundLocationCoordinates => 'Coordonnées';
+
+  @override
+  String get outboundLocationApproximate =>
+      'L’épingle est approximative d’après le code pays. Une ville précise apparaît quand la sonde renvoie des coordonnées.';
+
+  @override
+  String get outboundLocationUnknown =>
+      'Pas encore de position sur la carte pour cette sortie';
+
+  @override
+  String get geoIdentity => 'Geo identity';
+
+  @override
+  String get geoIdentityDesc => 'One switch for US exit undercover';
+
+  @override
+  String get geoIdentityPurposeBody =>
+      'Turn this on so FlClash captures traffic and checks that your exit looks US-ready for AI tools. Browsers may still need GeoMirror for page fingerprints.';
+
+  @override
+  String get geoIdentityProtectToggleDesc =>
+      'Capture traffic, align desktop timezone when possible, then verify the exit';
+
+  @override
+  String get geoIdentityNetworkGood => 'Network looks good to go';
+
+  @override
+  String get geoIdentityNetworkBad =>
+      'Exit is not US yet — pick a US node, then tap Recheck';
+
+  @override
+  String get geoIdentityOffStatus => 'Geo identity protect is off';
+
+  @override
+  String get geoIdentityTurningOff => 'Turning off…';
+
+  @override
+  String get geoIdentityRecheck => 'Recheck';
+
+  @override
+  String get geoIdentityPendingCheck =>
+      'Protect is on — waiting for a network check';
+
+  @override
+  String get geoIdentityCheckCancelled => 'Network check was cancelled';
+
+  @override
+  String get geoIdentityHonestyLine =>
+      'This covers exit IP + probe language. Browser fonts/geolocation still need GeoMirror; Claude Code still needs a matching OS timezone (and TUN or proxy exports).';
+
+  @override
+  String geoIdentityTimezoneAlignFailed(Object detail) {
+    return 'Could not align OS timezone ($detail)';
+  }
+
+  @override
+  String get geoIdentityProtectEnable => 'Enable geo identity protect';
+
+  @override
+  String get geoIdentityCaptureMode => 'Traffic capture mode';
+
+  @override
+  String get geoIdentityCaptureModeAuto =>
+      'Auto — keep current settings; enable TUN only if needed';
+
+  @override
+  String get geoIdentityCaptureModeTun => 'TUN / virtual NIC only';
+
+  @override
+  String get geoIdentityCaptureModeSystemProxy => 'System proxy only';
+
+  @override
+  String get geoIdentityCaptureModeBoth => 'System proxy + TUN';
+
+  @override
+  String get geoIdentityUsAcceptLanguage => 'Probe with US Accept-Language';
+
+  @override
+  String get geoIdentityNeedStart =>
+      'Start FlClash before verifying the network environment.';
+
+  @override
+  String get geoIdentityCheckFailed => 'Network check failed';
+
+  @override
+  String get geoIdentityNetworkExposed => 'Network still looks exposed';
+
+  @override
+  String get geoIdentityTimezone => 'System timezone';
+
+  @override
+  String get geoIdentityOpenGeoMirror => 'GeoMirror on GitHub';
+
+  @override
+  String get geoIdentityRestoreOsTimezone => 'Restore previous OS timezone';
+
+  @override
+  String geoIdentityRestoreOsTimezoneDesc(Object timezone) {
+    return 'Restore $timezone';
+  }
+
+  @override
+  String geoIdentityTimezoneRestored(Object timezone) {
+    return 'OS timezone restored to $timezone';
+  }
+
+  @override
+  String get geoIdentityTimezoneMissing =>
+      'No exit timezone yet. Verify the network environment first.';
+
+  @override
+  String get geoIdentityTimezoneNothingToRestore =>
+      'No previous OS timezone saved.';
+
+  @override
+  String get geoIdentityTimezoneAndroidTip =>
+      'Android cannot change the system timezone without root. Open Settings → System → Date & time and pick a US zone that matches your exit.';
+
+  @override
+  String get geoIdentityCopyTerminalProxy => 'Copy terminal proxy exports';
+
+  @override
+  String get geoIdentitySetupRunning => 'Applying newbie setup…';
+
+  @override
+  String get geoIdentitySetupStarting => 'Starting FlClash…';
+
+  @override
+  String get geoIdentitySetupVerifying => 'Verifying network environment…';
+
+  @override
+  String get geoIdentitySetupTimezone => 'Aligning OS timezone…';
+
+  @override
+  String get geoIdentitySetupDoneProtected =>
+      'Setup complete — network looks US-protected.';
+
+  @override
+  String get geoIdentitySetupDoneNeedUsNode =>
+      'Setup applied, but the exit is not US-protected yet. Select a US node, then tap Recheck.';
+
+  @override
+  String get geoIdentityCopyTerminalProxyShort =>
+      'Copy HTTP(S)_PROXY for terminals';
+
+  @override
+  String get geoIdentityOpenGeoMirrorShort => 'Browser fingerprint alignment';
+
+  @override
+  String get geoIdentityShowAdvanced => 'Show advanced';
+
+  @override
+  String get geoIdentityHideAdvanced => 'Hide advanced';
+
+  @override
+  String get tapToRetry => 'Appuyer pour réessayer';
 }

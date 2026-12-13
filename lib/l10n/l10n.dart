@@ -8879,6 +8879,300 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Features'**
   String get features;
+
+  /// No description provided for @outboundLocation.
+  ///
+  /// In en, this message translates to:
+  /// **'Exit location'**
+  String get outboundLocation;
+
+  /// No description provided for @outboundLocationCountry.
+  ///
+  /// In en, this message translates to:
+  /// **'Country'**
+  String get outboundLocationCountry;
+
+  /// No description provided for @outboundLocationLocality.
+  ///
+  /// In en, this message translates to:
+  /// **'Locality'**
+  String get outboundLocationLocality;
+
+  /// No description provided for @outboundLocationCoordinates.
+  ///
+  /// In en, this message translates to:
+  /// **'Coordinates'**
+  String get outboundLocationCoordinates;
+
+  /// No description provided for @outboundLocationApproximate.
+  ///
+  /// In en, this message translates to:
+  /// **'The pin is approximate from the country code. A precise city appears when the exit probe returns coordinates.'**
+  String get outboundLocationApproximate;
+
+  /// No description provided for @outboundLocationUnknown.
+  ///
+  /// In en, this message translates to:
+  /// **'No map position for this exit yet'**
+  String get outboundLocationUnknown;
+
+  /// No description provided for @geoIdentity.
+  ///
+  /// In en, this message translates to:
+  /// **'Geo identity'**
+  String get geoIdentity;
+
+  /// No description provided for @geoIdentityDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'One switch for US exit undercover'**
+  String get geoIdentityDesc;
+
+  /// No description provided for @geoIdentityPurposeBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn this on so FlClash captures traffic and checks that your exit looks US-ready for AI tools. Browsers may still need GeoMirror for page fingerprints.'**
+  String get geoIdentityPurposeBody;
+
+  /// No description provided for @geoIdentityProtectToggleDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Capture traffic, align desktop timezone when possible, then verify the exit'**
+  String get geoIdentityProtectToggleDesc;
+
+  /// No description provided for @geoIdentityNetworkGood.
+  ///
+  /// In en, this message translates to:
+  /// **'Network looks good to go'**
+  String get geoIdentityNetworkGood;
+
+  /// No description provided for @geoIdentityNetworkBad.
+  ///
+  /// In en, this message translates to:
+  /// **'Exit is not US yet — pick a US node, then tap Recheck'**
+  String get geoIdentityNetworkBad;
+
+  /// No description provided for @geoIdentityOffStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Geo identity protect is off'**
+  String get geoIdentityOffStatus;
+
+  /// No description provided for @geoIdentityTurningOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Turning off…'**
+  String get geoIdentityTurningOff;
+
+  /// No description provided for @geoIdentityRecheck.
+  ///
+  /// In en, this message translates to:
+  /// **'Recheck'**
+  String get geoIdentityRecheck;
+
+  /// No description provided for @geoIdentityPendingCheck.
+  ///
+  /// In en, this message translates to:
+  /// **'Protect is on — waiting for a network check'**
+  String get geoIdentityPendingCheck;
+
+  /// No description provided for @geoIdentityCheckCancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'Network check was cancelled'**
+  String get geoIdentityCheckCancelled;
+
+  /// No description provided for @geoIdentityHonestyLine.
+  ///
+  /// In en, this message translates to:
+  /// **'This covers exit IP + probe language. Browser fonts/geolocation still need GeoMirror; Claude Code still needs a matching OS timezone (and TUN or proxy exports).'**
+  String get geoIdentityHonestyLine;
+
+  /// No description provided for @geoIdentityTimezoneAlignFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not align OS timezone ({detail})'**
+  String geoIdentityTimezoneAlignFailed(Object detail);
+
+  /// No description provided for @geoIdentityProtectEnable.
+  ///
+  /// In en, this message translates to:
+  /// **'Enable geo identity protect'**
+  String get geoIdentityProtectEnable;
+
+  /// No description provided for @geoIdentityCaptureMode.
+  ///
+  /// In en, this message translates to:
+  /// **'Traffic capture mode'**
+  String get geoIdentityCaptureMode;
+
+  /// No description provided for @geoIdentityCaptureModeAuto.
+  ///
+  /// In en, this message translates to:
+  /// **'Auto — keep current settings; enable TUN only if needed'**
+  String get geoIdentityCaptureModeAuto;
+
+  /// No description provided for @geoIdentityCaptureModeTun.
+  ///
+  /// In en, this message translates to:
+  /// **'TUN / virtual NIC only'**
+  String get geoIdentityCaptureModeTun;
+
+  /// No description provided for @geoIdentityCaptureModeSystemProxy.
+  ///
+  /// In en, this message translates to:
+  /// **'System proxy only'**
+  String get geoIdentityCaptureModeSystemProxy;
+
+  /// No description provided for @geoIdentityCaptureModeBoth.
+  ///
+  /// In en, this message translates to:
+  /// **'System proxy + TUN'**
+  String get geoIdentityCaptureModeBoth;
+
+  /// No description provided for @geoIdentityUsAcceptLanguage.
+  ///
+  /// In en, this message translates to:
+  /// **'Probe with US Accept-Language'**
+  String get geoIdentityUsAcceptLanguage;
+
+  /// No description provided for @geoIdentityNeedStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Start FlClash before verifying the network environment.'**
+  String get geoIdentityNeedStart;
+
+  /// No description provided for @geoIdentityCheckFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Network check failed'**
+  String get geoIdentityCheckFailed;
+
+  /// No description provided for @geoIdentityNetworkExposed.
+  ///
+  /// In en, this message translates to:
+  /// **'Network still looks exposed'**
+  String get geoIdentityNetworkExposed;
+
+  /// No description provided for @geoIdentityTimezone.
+  ///
+  /// In en, this message translates to:
+  /// **'System timezone'**
+  String get geoIdentityTimezone;
+
+  /// No description provided for @geoIdentityOpenGeoMirror.
+  ///
+  /// In en, this message translates to:
+  /// **'GeoMirror on GitHub'**
+  String get geoIdentityOpenGeoMirror;
+
+  /// No description provided for @geoIdentityRestoreOsTimezone.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore previous OS timezone'**
+  String get geoIdentityRestoreOsTimezone;
+
+  /// No description provided for @geoIdentityRestoreOsTimezoneDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore {timezone}'**
+  String geoIdentityRestoreOsTimezoneDesc(Object timezone);
+
+  /// No description provided for @geoIdentityTimezoneRestored.
+  ///
+  /// In en, this message translates to:
+  /// **'OS timezone restored to {timezone}'**
+  String geoIdentityTimezoneRestored(Object timezone);
+
+  /// No description provided for @geoIdentityTimezoneMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'No exit timezone yet. Verify the network environment first.'**
+  String get geoIdentityTimezoneMissing;
+
+  /// No description provided for @geoIdentityTimezoneNothingToRestore.
+  ///
+  /// In en, this message translates to:
+  /// **'No previous OS timezone saved.'**
+  String get geoIdentityTimezoneNothingToRestore;
+
+  /// No description provided for @geoIdentityTimezoneAndroidTip.
+  ///
+  /// In en, this message translates to:
+  /// **'Android cannot change the system timezone without root. Open Settings → System → Date & time and pick a US zone that matches your exit.'**
+  String get geoIdentityTimezoneAndroidTip;
+
+  /// No description provided for @geoIdentityCopyTerminalProxy.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy terminal proxy exports'**
+  String get geoIdentityCopyTerminalProxy;
+
+  /// No description provided for @geoIdentitySetupRunning.
+  ///
+  /// In en, this message translates to:
+  /// **'Applying newbie setup…'**
+  String get geoIdentitySetupRunning;
+
+  /// No description provided for @geoIdentitySetupStarting.
+  ///
+  /// In en, this message translates to:
+  /// **'Starting FlClash…'**
+  String get geoIdentitySetupStarting;
+
+  /// No description provided for @geoIdentitySetupVerifying.
+  ///
+  /// In en, this message translates to:
+  /// **'Verifying network environment…'**
+  String get geoIdentitySetupVerifying;
+
+  /// No description provided for @geoIdentitySetupTimezone.
+  ///
+  /// In en, this message translates to:
+  /// **'Aligning OS timezone…'**
+  String get geoIdentitySetupTimezone;
+
+  /// No description provided for @geoIdentitySetupDoneProtected.
+  ///
+  /// In en, this message translates to:
+  /// **'Setup complete — network looks US-protected.'**
+  String get geoIdentitySetupDoneProtected;
+
+  /// No description provided for @geoIdentitySetupDoneNeedUsNode.
+  ///
+  /// In en, this message translates to:
+  /// **'Setup applied, but the exit is not US-protected yet. Select a US node, then tap Recheck.'**
+  String get geoIdentitySetupDoneNeedUsNode;
+
+  /// No description provided for @geoIdentityCopyTerminalProxyShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy HTTP(S)_PROXY for terminals'**
+  String get geoIdentityCopyTerminalProxyShort;
+
+  /// No description provided for @geoIdentityOpenGeoMirrorShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Browser fingerprint alignment'**
+  String get geoIdentityOpenGeoMirrorShort;
+
+  /// No description provided for @geoIdentityShowAdvanced.
+  ///
+  /// In en, this message translates to:
+  /// **'Show advanced'**
+  String get geoIdentityShowAdvanced;
+
+  /// No description provided for @geoIdentityHideAdvanced.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide advanced'**
+  String get geoIdentityHideAdvanced;
+
+  /// No description provided for @tapToRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap to retry'**
+  String get tapToRetry;
 }
 
 class _AppLocalizationsDelegate

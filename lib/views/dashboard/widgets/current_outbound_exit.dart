@@ -99,7 +99,11 @@ class OutboundExitRow extends StatelessWidget {
               shape: AppShape.xs,
               standsOff: true,
               child: PressRegion(
-                onTap: () => showIpQualitySheet(context, ip: info.ip),
+                onTap: () => showOutboundLocationSheet(
+                  context,
+                  info: info,
+                  onRefresh: onRefresh,
+                ),
                 shape: AppShape.xs,
                 overlay: PressRegion.focusOverlay,
                 child: _IpText(ip: info.ip, style: style),

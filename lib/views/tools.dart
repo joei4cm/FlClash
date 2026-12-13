@@ -16,6 +16,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'config/advanced.dart';
 import 'developer.dart';
 import 'disclaimer.dart';
+import 'geo_identity.dart';
 import 'strategy_lanes.dart';
 import 'theme.dart';
 
@@ -64,7 +65,7 @@ class _ToolViewState extends ConsumerState<ToolsView> {
   Widget _getFeatureList() {
     return generateSection(
       title: context.appLocalizations.features,
-      items: [const _StrategyLanesItem()],
+      items: [const _GeoIdentityItem(), const _StrategyLanesItem()],
     );
   }
 
@@ -282,6 +283,20 @@ class _StrategyLanesItem extends StatelessWidget {
       title: Text(context.appLocalizations.strategyLanes),
       subtitle: Text(context.appLocalizations.strategyLanesDesc),
       widget: const StrategyLanesView(),
+    );
+  }
+}
+
+class _GeoIdentityItem extends StatelessWidget {
+  const _GeoIdentityItem();
+
+  @override
+  Widget build(BuildContext context) {
+    return ListItem.open(
+      leading: const GlyphIcon(AppGlyphs.locate),
+      title: Text(context.appLocalizations.geoIdentity),
+      subtitle: Text(context.appLocalizations.geoIdentityDesc),
+      widget: const GeoIdentityView(),
     );
   }
 }

@@ -47,6 +47,46 @@ class TailscaleSetting extends _$TailscaleSetting
 }
 
 @riverpod
+class GeoIdentitySetting extends _$GeoIdentitySetting
+    with AutoDisposeNotifierMixin {
+  @override
+  GeoIdentityProps build() {
+    return const GeoIdentityProps();
+  }
+
+  void setEnable(bool enable) {
+    update((state) => state.copyWith(enable: enable));
+  }
+
+  void setUseUsAcceptLanguage(bool useUsAcceptLanguage) {
+    update((state) => state.copyWith(useUsAcceptLanguage: useUsAcceptLanguage));
+  }
+
+  void setCaptureMode(GeoIdentityCaptureMode captureMode) {
+    update((state) => state.copyWith(captureMode: captureMode));
+  }
+
+  void setTimezoneHistory({
+    String? previousOsTimezone,
+    String? appliedOsTimezone,
+  }) {
+    update(
+      (state) => state.copyWith(
+        previousOsTimezone: previousOsTimezone,
+        appliedOsTimezone: appliedOsTimezone,
+      ),
+    );
+  }
+
+  void clearTimezoneHistory() {
+    update(
+      (state) =>
+          state.copyWith(previousOsTimezone: null, appliedOsTimezone: null),
+    );
+  }
+}
+
+@riverpod
 class ThemeSetting extends _$ThemeSetting with AutoDisposeNotifierMixin {
   @override
   ThemeProps build() {
@@ -132,6 +172,7 @@ Config _config(Ref ref) {
   final patchClashConfig = ref.watch(patchClashConfigProvider);
   final excludeSSIDs = ref.watch(excludeSSIDsProvider);
   final tailscale = ref.watch(tailscaleSettingProvider);
+  final geoIdentityProps = ref.watch(geoIdentitySettingProvider);
   return Config(
     appSettingProps: appSettingProps,
     windowProps: windowProps,
@@ -145,6 +186,7 @@ Config _config(Ref ref) {
     patchClashConfig: patchClashConfig,
     excludeSSIDs: excludeSSIDs,
     tailscale: tailscale,
+    geoIdentityProps: geoIdentityProps,
   );
 }
 
@@ -163,6 +205,7 @@ void writeConfig(Ref ref, Config config) {
       .ensureControllerSecret();
   ref.read(excludeSSIDsProvider.notifier).value = config.excludeSSIDs;
   ref.read(tailscaleSettingProvider.notifier).value = config.tailscale;
+  ref.read(geoIdentitySettingProvider.notifier).value = config.geoIdentityProps;
 }
 
 List<Override> buildConfigOverrides(Config config) {
@@ -185,5 +228,8 @@ List<Override> buildConfigOverrides(Config config) {
     ),
     excludeSSIDsProvider.overrideWithBuild((_, _) => config.excludeSSIDs),
     tailscaleSettingProvider.overrideWithBuild((_, _) => config.tailscale),
+    geoIdentitySettingProvider.overrideWithBuild(
+      (_, _) => config.geoIdentityProps,
+    ),
   ];
 }

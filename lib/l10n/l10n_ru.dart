@@ -5093,4 +5093,174 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get features => 'Функции';
+
+  @override
+  String get outboundLocation => 'Расположение выхода';
+
+  @override
+  String get outboundLocationCountry => 'Страна';
+
+  @override
+  String get outboundLocationLocality => 'Населённый пункт';
+
+  @override
+  String get outboundLocationCoordinates => 'Координаты';
+
+  @override
+  String get outboundLocationApproximate =>
+      'Метка приблизительная по коду страны. Точный город появится, когда зонд вернёт координаты.';
+
+  @override
+  String get outboundLocationUnknown =>
+      'Пока нет точки на карте для этого выхода';
+
+  @override
+  String get geoIdentity => 'Геоидентичность';
+
+  @override
+  String get geoIdentityDesc => 'Один переключатель для US exit';
+
+  @override
+  String get geoIdentityPurposeBody =>
+      'Включите, чтобы FlClash захватил трафик и проверил US-выход для AI. Для отпечатков браузера по-прежнему может понадобиться GeoMirror.';
+
+  @override
+  String get geoIdentityProtectToggleDesc =>
+      'Захват трафика, выравнивание часового пояса на ПК и проверка выхода';
+
+  @override
+  String get geoIdentityNetworkGood => 'Сеть готова к работе';
+
+  @override
+  String get geoIdentityNetworkBad =>
+      'Выход ещё не US — выберите US-узел и нажмите «Проверить снова»';
+
+  @override
+  String get geoIdentityOffStatus => 'Защита геоидентичности выключена';
+
+  @override
+  String get geoIdentityTurningOff => 'Выключение…';
+
+  @override
+  String get geoIdentityRecheck => 'Проверить снова';
+
+  @override
+  String get geoIdentityPendingCheck =>
+      'Защита включена — ожидается проверка сети';
+
+  @override
+  String get geoIdentityCheckCancelled => 'Проверка сети отменена';
+
+  @override
+  String get geoIdentityHonestyLine =>
+      'Это покрывает IP выхода и язык зонда. Шрифты/геолокация браузера всё ещё нуждаются в GeoMirror; Claude Code — в совпадающей системной таймзоне (и TUN или proxy-переменных).';
+
+  @override
+  String geoIdentityTimezoneAlignFailed(Object detail) {
+    return 'Не удалось выровнять системную таймзону ($detail)';
+  }
+
+  @override
+  String get geoIdentityProtectEnable => 'Включить защиту геоидентичности';
+
+  @override
+  String get geoIdentityCaptureMode => 'Режим перехвата трафика';
+
+  @override
+  String get geoIdentityCaptureModeAuto =>
+      'Авто — не менять текущие настройки; если нет перехвата, включить только TUN';
+
+  @override
+  String get geoIdentityCaptureModeTun => 'Только TUN / виртуальный NIC';
+
+  @override
+  String get geoIdentityCaptureModeSystemProxy => 'Только системный прокси';
+
+  @override
+  String get geoIdentityCaptureModeBoth => 'Системный прокси + TUN';
+
+  @override
+  String get geoIdentityUsAcceptLanguage => 'Проверять с US Accept-Language';
+
+  @override
+  String get geoIdentityNeedStart =>
+      'Запустите FlClash перед проверкой сетевой среды.';
+
+  @override
+  String get geoIdentityCheckFailed => 'Сетевая проверка не удалась';
+
+  @override
+  String get geoIdentityNetworkExposed => 'Сеть всё ещё выглядит раскрытой';
+
+  @override
+  String get geoIdentityTimezone => 'Системный часовой пояс';
+
+  @override
+  String get geoIdentityOpenGeoMirror => 'GeoMirror на GitHub';
+
+  @override
+  String get geoIdentityRestoreOsTimezone =>
+      'Восстановить прежний часовой пояс ОС';
+
+  @override
+  String geoIdentityRestoreOsTimezoneDesc(Object timezone) {
+    return 'Восстановить $timezone';
+  }
+
+  @override
+  String geoIdentityTimezoneRestored(Object timezone) {
+    return 'Часовой пояс ОС восстановлен в $timezone';
+  }
+
+  @override
+  String get geoIdentityTimezoneMissing =>
+      'Ещё нет timezone выхода. Сначала проверьте сетевую среду.';
+
+  @override
+  String get geoIdentityTimezoneNothingToRestore =>
+      'Нет сохранённого предыдущего часового пояса ОС.';
+
+  @override
+  String get geoIdentityTimezoneAndroidTip =>
+      'Android без root не даёт приложению менять системный часовой пояс. Откройте Настройки → Система → Дата и время и выберите US-зону под ваш exit.';
+
+  @override
+  String get geoIdentityCopyTerminalProxy =>
+      'Скопировать proxy export\'ы для терминала';
+
+  @override
+  String get geoIdentitySetupRunning => 'Применяется быстрая настройка…';
+
+  @override
+  String get geoIdentitySetupStarting => 'Запуск FlClash…';
+
+  @override
+  String get geoIdentitySetupVerifying => 'Проверка сетевой среды…';
+
+  @override
+  String get geoIdentitySetupTimezone => 'Выравнивание часового пояса ОС…';
+
+  @override
+  String get geoIdentitySetupDoneProtected =>
+      'Готово — сеть выглядит US-защищённой.';
+
+  @override
+  String get geoIdentitySetupDoneNeedUsNode =>
+      'Настройка применена, но выход ещё не US. Выберите US-узел и нажмите «Проверить снова».';
+
+  @override
+  String get geoIdentityCopyTerminalProxyShort =>
+      'Скопировать HTTP(S)_PROXY для терминала';
+
+  @override
+  String get geoIdentityOpenGeoMirrorShort => 'Выравнивание отпечатка браузера';
+
+  @override
+  String get geoIdentityShowAdvanced => 'Показать дополнительно';
+
+  @override
+  String get geoIdentityHideAdvanced => 'Скрыть дополнительно';
+
+  @override
+  String get tapToRetry => 'Нажмите, чтобы повторить';
 }

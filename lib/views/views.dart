@@ -8,6 +8,7 @@ export 'disclaimer.dart';
 export 'logs.dart';
 export 'profiles/profiles.dart';
 export 'proxies/proxies.dart';
+export 'geo_identity.dart';
 export 'resources.dart';
 export 'strategy_lanes.dart';
 export 'tools.dart';
