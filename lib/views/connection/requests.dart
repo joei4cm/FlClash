@@ -226,7 +226,7 @@ class _RequestsViewState extends ConsumerState<RequestsView>
   }
 
   @override
-  Duration get pollInterval => const Duration(seconds: 1);
+  Duration get pollInterval => const Duration(seconds: 2);
 
   @override
   Future<void> poll(PollGuard isCurrent) async {
