@@ -196,6 +196,7 @@
   "externalControllerSecret": "Секрет внешнего контроллера",
   "externalControllerCors": "Разрешить кросс-доменный доступ",
   "externalControllerCorsDesc": "Веб-панели смогут подключаться с других сайтов.",
+  "tuiControllerTip": "Настольный TUI: включив контроллер, выполните flclash-tui в другом терминале. Разовая команда: flclash-tui status. На macOS: /Applications/FlClash.app/Contents/MacOS/flclash-tui. Подключается без блокировки GUI.",
   "ipv6Desc": "Трафик IPv6 принимается, только когда IPv6 включён.",
   "app": "Приложение",
   "general": "Общие",

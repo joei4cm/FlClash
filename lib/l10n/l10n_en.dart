@@ -637,6 +637,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'Web dashboards can connect from other sites.';
 
   @override
+  String get tuiControllerTip =>
+      'Desktop TUI: with the controller enabled, run flclash-tui in another terminal for an interactive menu (groups, mode, live traffic). One-shot: flclash-tui status. On macOS use /Applications/FlClash.app/Contents/MacOS/flclash-tui (or symlink it into PATH). It attaches without locking out the GUI.';
+
+  @override
   String get ipv6Desc => 'IPv6 traffic is received only while IPv6 is on.';
 
   @override

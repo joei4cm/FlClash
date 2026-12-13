@@ -196,6 +196,7 @@
   "externalControllerSecret": "Clave del controlador externo",
   "externalControllerCors": "Permitir acceso de origen cruzado",
   "externalControllerCorsDesc": "Los paneles web pueden conectarse desde otros sitios.",
+  "tuiControllerTip": "TUI de escritorio: con el controlador activado, ejecuta flclash-tui en otra terminal. Puntual: flclash-tui status. En macOS: /Applications/FlClash.app/Contents/MacOS/flclash-tui. Se conecta sin bloquear la GUI.",
   "ipv6Desc": "El tráfico IPv6 solo se recibe mientras IPv6 esté activado.",
   "app": "App",
   "general": "General",

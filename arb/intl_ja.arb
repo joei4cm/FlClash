@@ -196,6 +196,7 @@
   "externalControllerSecret": "外部コントローラーのシークレット",
   "externalControllerCors": "クロスオリジンアクセスを許可",
   "externalControllerCorsDesc": "Web パネルが他のサイトから接続できるようにします。",
+  "tuiControllerTip": "デスクトップ TUI: 外部コントローラーを有効にしたうえで、別ターミナルで flclash-tui を実行します。ワンショット: flclash-tui status。macOS は /Applications/FlClash.app/Contents/MacOS/flclash-tui（または PATH へリンク）。GUI の単一インスタンスロックは取りません。",
   "ipv6Desc": "IPv6 トラフィックは IPv6 が有効なときだけ受信します。",
   "app": "アプリ",
   "general": "一般",

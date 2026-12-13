@@ -1290,6 +1290,12 @@ abstract class AppLocalizations {
   /// **'Web dashboards can connect from other sites.'**
   String get externalControllerCorsDesc;
 
+  /// No description provided for @tuiControllerTip.
+  ///
+  /// In en, this message translates to:
+  /// **'Desktop TUI: with the controller enabled, run flclash-tui in another terminal for an interactive menu (groups, mode, live traffic). One-shot: flclash-tui status. On macOS use /Applications/FlClash.app/Contents/MacOS/flclash-tui (or symlink it into PATH). It attaches without locking out the GUI.'**
+  String get tuiControllerTip;
+
   /// No description provided for @ipv6Desc.
   ///
   /// In en, this message translates to:
