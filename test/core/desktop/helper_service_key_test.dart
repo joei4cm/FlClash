@@ -117,7 +117,11 @@ void main() {
           output[1]!,
       ];
 
-      expect(copied, [coreFileName, tsnetLibraries[ReleaseOs.macos]]);
+      expect(copied, [
+        coreFileName,
+        tsnetLibraries[ReleaseOs.macos],
+        'flclash-tui',
+      ]);
       expect(staged, copied);
       expect(
         stage,

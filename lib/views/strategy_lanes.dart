@@ -232,26 +232,6 @@ class _StrategyLanesViewState extends ConsumerState<StrategyLanesView> {
   Widget build(BuildContext context) {
     final l10n = context.appLocalizations;
     final profileId = ref.watch(currentProfileIdProvider);
-    final policies = ref.watch(
-      appSettingProvider.select((state) => state.strategyLanePolicies),
-    );
-    final runtimeGroups = ref.watch(currentGroupsStateProvider).value;
-    final selectedMap = ref.watch(
-      currentProfileProvider.select((state) => state?.selectedMap ?? {}),
-    );
-    final customProfile = ref.watch(
-      currentProfileProvider.select(
-        (state) => state?.type == ProfileType.custom,
-      ),
-    );
-    final customGroups = profileId == null
-        ? const <ProxyGroup>[]
-        : (ref.watch(proxyGroupsProvider(profileId)).value ??
-              const <ProxyGroup>[]);
-    final customRules = profileId == null
-        ? const <Rule>[]
-        : (ref.watch(profileRulesProvider(profileId)).value ?? const <Rule>[]);
-
     final clashAsync = profileId == null
         ? null
         : ref.watch(clashConfigProvider(profileId));
@@ -278,127 +258,157 @@ class _StrategyLanesViewState extends ConsumerState<StrategyLanesView> {
                   ),
                 ],
               ),
-              data: (clashConfig) {
-                final inputs = resolveStrategyLaneConfigInputs(
-                  customProfile: customProfile,
-                  subscriptionGroups: clashConfig.proxyGroups,
-                  subscriptionRules: clashConfig.rules,
-                  subscriptionProxies: clashConfig.proxies,
-                  customGroups: customGroups,
-                  customRules: customRules,
-                );
-                final rows = buildStrategyLaneRows(
-                  profileId: profileId!,
-                  policies: policies,
-                  proxyGroups: inputs.groups,
-                  rules: inputs.rules,
-                );
-                final claimed = claimedStrategyGroupNames(rows);
-                final extras = buildStrategyExtraGroups(
-                  groups: runtimeGroups.isNotEmpty
-                      ? runtimeGroups
-                      : [
-                          for (final group in inputs.groups)
-                            Group(
-                              name: group.name,
-                              type: group.type,
-                              all: [
-                                for (final name
-                                    in group.proxies ?? const <String>[])
-                                  Proxy(name: name, type: 'ss'),
-                              ],
-                            ),
-                        ],
-                  selectedMap: selectedMap,
-                  claimedGroupNames: claimed,
-                );
-                final leafProxies = clashConfig.proxies
-                    .where((item) => item.name.isNotEmpty)
-                    .toList();
-
-                final items = <Widget>[
-                  Padding(
-                    padding: const EdgeInsets.fromLTRB(16, 12, 16, 4),
-                    child: Text(
-                      l10n.strategyLanesTip,
-                      style: AppTextStyle.callout
-                          .of(context)
-                          .copyWith(
-                            color: context.colorScheme.onSurfaceVariant,
-                          ),
-                    ),
-                  ),
-                  if (_busy)
-                    const Padding(
-                      padding: EdgeInsets.symmetric(
-                        horizontal: 16,
-                        vertical: 8,
-                      ),
-                      child: LinearProgressIndicator(),
-                    ),
-                  generateSection(
-                    title: l10n.strategyLanesBusinessTitle,
-                    items: [
-                      for (final row in rows)
-                        ListItem(
-                          leading: GlyphIcon(
-                            row.policy.isFollow
-                                ? AppGlyphs.layers
-                                : AppGlyphs.sliders,
-                          ),
-                          title: Text(_laneLabel(l10n, row.id)),
-                          subtitle: Text(
-                            [
-                              _policyLabel(l10n, row.policy, row.discovery),
-                              if (row.effectiveTarget != null)
-                                l10n.strategyLaneEffective(
-                                  row.effectiveTarget!,
-                                ),
-                              if (row.policy.isFollow &&
-                                  !row.discovery.hasGroup)
-                                l10n.strategyLaneUncovered,
-                            ].join('\n'),
-                          ),
-                          trailing: const GlyphIcon(AppGlyphs.chevronForward),
-                          onTap: _busy
-                              ? null
-                              : () => _pickPolicy(
-                                  row: row,
-                                  groups: inputs.groups,
-                                  proxies: leafProxies,
-                                ),
-                        ),
-                    ],
-                  ),
-                  if (extras.isNotEmpty)
-                    generateSection(
-                      title: l10n.strategyLanesExtraTitle,
-                      items: [
-                        for (final group in extras)
-                          _ExtraGroupItem(
-                            group: group,
-                            followLabel: l10n.strategyLaneFollowSubscription,
-                            currentLabel: l10n.strategyLaneCurrent(
-                              group.currentOutlet,
-                            ),
-                            overrideLabel: group.hasOverride
-                                ? l10n.strategyLaneOverridden
-                                : l10n.strategyLaneFollowing,
-                            onFollow: () => _followExtra(group),
-                            onSelect: (outlet) =>
-                                _selectExtraOutlet(group, outlet),
-                          ),
-                      ],
-                    ),
-                ];
-
-                return PrismListView(
-                  itemCount: items.length,
-                  itemBuilder: (_, index) => items[index],
-                  padding: const EdgeInsets.only(bottom: 20),
-                );
-              },
+              data: (clashConfig) => _lanesBody(
+                context: context,
+                l10n: l10n,
+                profileId: profileId!,
+                clashConfig: clashConfig,
+              ),
             ),
+    );
+  }
+
+  Widget _lanesBody({
+    required BuildContext context,
+    required AppLocalizations l10n,
+    required int profileId,
+    required ClashConfig clashConfig,
+  }) {
+    final policies = ref.watch(
+      appSettingProvider.select((state) => state.strategyLanePolicies),
+    );
+    final runtimeGroups = ref.watch(currentGroupsStateProvider).value;
+    final selectedMap = ref.watch(
+      currentProfileProvider.select((state) => state?.selectedMap ?? {}),
+    );
+    final customProfile = ref.watch(
+      currentProfileProvider.select(
+        (state) => state?.type == ProfileType.custom,
+      ),
+    );
+    final customGroups =
+        ref.watch(proxyGroupsProvider(profileId)).value ?? const <ProxyGroup>[];
+    final customRules =
+        ref.watch(profileRulesProvider(profileId)).value ?? const <Rule>[];
+    final inputs = resolveStrategyLaneConfigInputs(
+      customProfile: customProfile,
+      subscriptionGroups: clashConfig.proxyGroups,
+      subscriptionRules: clashConfig.rules,
+      subscriptionProxies: clashConfig.proxies,
+      customGroups: customGroups,
+      customRules: customRules,
+    );
+    final rows = buildStrategyLaneRows(
+      profileId: profileId,
+      policies: policies,
+      proxyGroups: inputs.groups,
+      rules: inputs.rules,
+    );
+    final claimed = claimedStrategyGroupNames(rows);
+    final extras = buildStrategyExtraGroups(
+      groups: runtimeGroups.isNotEmpty
+          ? runtimeGroups
+          : [
+              for (final group in inputs.groups)
+                Group(
+                  name: group.name,
+                  type: group.type,
+                  all: [
+                    for (final name in group.proxies ?? const <String>[])
+                      Proxy(name: name, type: 'ss'),
+                  ],
+                ),
+            ],
+      selectedMap: selectedMap,
+      claimedGroupNames: claimed,
+    );
+    final leafProxies = clashConfig.proxies
+        .where((item) => item.name.isNotEmpty)
+        .toList();
+    return _lanesList(
+      context: context,
+      l10n: l10n,
+      rows: rows,
+      extras: extras,
+      groups: inputs.groups,
+      leafProxies: leafProxies,
+    );
+  }
+
+  Widget _lanesList({
+    required BuildContext context,
+    required AppLocalizations l10n,
+    required List<StrategyLaneRow> rows,
+    required List<StrategyExtraGroup> extras,
+    required List<ProxyGroup> groups,
+    required List<Proxy> leafProxies,
+  }) {
+    final items = <Widget>[
+      Padding(
+        padding: const EdgeInsets.fromLTRB(16, 12, 16, 4),
+        child: Text(
+          l10n.strategyLanesTip,
+          style: AppTextStyle.callout
+              .of(context)
+              .copyWith(color: context.colorScheme.onSurfaceVariant),
+        ),
+      ),
+      if (_busy)
+        const Padding(
+          padding: EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+          child: LinearProgressIndicator(),
+        ),
+      generateSection(
+        title: l10n.strategyLanesBusinessTitle,
+        items: [
+          for (final row in rows)
+            ListItem(
+              leading: GlyphIcon(
+                row.policy.isFollow ? AppGlyphs.layers : AppGlyphs.sliders,
+              ),
+              title: Text(_laneLabel(l10n, row.id)),
+              subtitle: Text(
+                [
+                  _policyLabel(l10n, row.policy, row.discovery),
+                  if (row.effectiveTarget != null)
+                    l10n.strategyLaneEffective(row.effectiveTarget!),
+                  if (row.policy.isFollow && !row.discovery.hasGroup)
+                    l10n.strategyLaneUncovered,
+                ].join('\n'),
+              ),
+              trailing: const GlyphIcon(AppGlyphs.chevronForward),
+              onTap: _busy
+                  ? null
+                  : () => _pickPolicy(
+                      row: row,
+                      groups: groups,
+                      proxies: leafProxies,
+                    ),
+            ),
+        ],
+      ),
+      if (extras.isNotEmpty)
+        generateSection(
+          title: l10n.strategyLanesExtraTitle,
+          items: [
+            for (final group in extras)
+              _ExtraGroupItem(
+                group: group,
+                followLabel: l10n.strategyLaneFollowSubscription,
+                currentLabel: l10n.strategyLaneCurrent(group.currentOutlet),
+                overrideLabel: group.hasOverride
+                    ? l10n.strategyLaneOverridden
+                    : l10n.strategyLaneFollowing,
+                onFollow: () => _followExtra(group),
+                onSelect: (outlet) => _selectExtraOutlet(group, outlet),
+              ),
+          ],
+        ),
+    ];
+    return PrismListView(
+      itemCount: items.length,
+      itemBuilder: (_, index) => items[index],
+      padding: const EdgeInsets.only(bottom: 20),
     );
   }
 }
