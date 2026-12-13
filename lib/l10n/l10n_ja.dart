@@ -4737,4 +4737,119 @@ class AppLocalizationsJa extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get strategyLanes => '戦略レーン';
+
+  @override
+  String get strategyLanesDesc => 'よく使う通信を購読の戦略に割り当て、または上書きします';
+
+  @override
+  String get strategyLanesTip =>
+      '各行はよくある通信種別です。購読に戦略があればそれに従い、なければ自動選択・グループ・ノードで上書きできます。';
+
+  @override
+  String get strategyLanesNeedStart => '戦略グループを読み込むには、先に FlClash を起動してください。';
+
+  @override
+  String get strategyLanesNeedProfile => '先にプロファイルを選択してください。';
+
+  @override
+  String get strategyLanesLoadFailed => 'プロファイルの戦略を読み込めませんでした';
+
+  @override
+  String get strategyLanesEmpty => '戦略グループがありません';
+
+  @override
+  String get strategyLanesEmptyDesc =>
+      '選択可能なプロキシグループがありません。ルール付き購読を使うか、下の業務行で自動選択を選んでください。';
+
+  @override
+  String get strategyLanesBusinessTitle => 'よく使うサービス';
+
+  @override
+  String get strategyLanesExtraTitle => 'その他の購読グループ';
+
+  @override
+  String get strategyLanesApplied => '戦略レーンを適用しました';
+
+  @override
+  String get strategyLanesPartialApplied =>
+      '適用しましたが、一部の上書きはスキップされました（グループまたはノードがありません）';
+
+  @override
+  String get strategyLaneFollowSubscription => '購読に従う';
+
+  @override
+  String strategyLaneFollowWithGroup(String group) {
+    return '購読に従う（$group）';
+  }
+
+  @override
+  String get strategyLaneFollowing => '購読に従う';
+
+  @override
+  String get strategyLaneOverridden => '上書き中';
+
+  @override
+  String get strategyLaneUncovered => '購読に専用戦略がありません — デフォルト / MATCH を使用';
+
+  @override
+  String strategyLaneCurrent(String node) {
+    return '現在：$node';
+  }
+
+  @override
+  String strategyLaneEffective(String target) {
+    return '実効ターゲット：$target';
+  }
+
+  @override
+  String get strategyLanePolicyAuto => 'FlClash 自動選択';
+
+  @override
+  String strategyLanePolicyGroup(String group) {
+    return 'グループ：$group';
+  }
+
+  @override
+  String strategyLanePolicyProxy(String node) {
+    return 'ノード：$node';
+  }
+
+  @override
+  String get strategyLaneKindStreaming => 'ストリーミング';
+
+  @override
+  String get strategyLaneKindAi => 'AI';
+
+  @override
+  String get strategyLaneKindSocial => 'ソーシャル';
+
+  @override
+  String get strategyLaneKindSearch => '検索';
+
+  @override
+  String get strategyLaneKindMessaging => 'メッセージ';
+
+  @override
+  String get strategyLaneKindGaming => 'ゲーム';
+
+  @override
+  String get strategyLaneKindProxy => 'プロキシ / 選択';
+
+  @override
+  String get strategyLaneKindOther => 'その他の戦略';
+
+  @override
+  String get strategyLaneTypeSelector => '手動選択';
+
+  @override
+  String get strategyLaneTypeLoadBalance => '負荷分散';
+
+  @override
+  String get strategyLaneTypeRelay => 'リレー';
+
+  @override
+  String get features => '機能';
 }

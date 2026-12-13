@@ -83,7 +83,8 @@ abstract class AppLocalizations {
   /// delegates.
   ///
   /// Returns a list of localizations delegates containing this delegate along with
-  /// GlobalMaterialLocalizations.delegates.
+  /// GlobalMaterialLocalizations.delegate, GlobalCupertinoLocalizations.delegate,
+  /// and GlobalWidgetsLocalizations.delegate.
   ///
   /// Additional delegates can be added by appending to this list in
   /// MaterialApp. This list does not have to be used at all if a custom list
@@ -91,7 +92,9 @@ abstract class AppLocalizations {
   static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
       <LocalizationsDelegate<dynamic>>[
         delegate,
-        ...GlobalMaterialLocalizations.delegates,
+        GlobalMaterialLocalizations.delegate,
+        GlobalCupertinoLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
       ];
 
   /// A list of this localizations delegate's supported locales.
@@ -8672,6 +8675,210 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{count, plural, =1{1 inbound of this subscription was ignored. You can trust the subscription in its settings.} other{{count} inbounds of this subscription were ignored. You can trust the subscription in its settings.}}'**
   String ignoredInbounds(num count);
+
+  /// No description provided for @strategyLanes.
+  ///
+  /// In en, this message translates to:
+  /// **'Strategy lanes'**
+  String get strategyLanes;
+
+  /// No description provided for @strategyLanesDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Map common services to subscription strategies or override them'**
+  String get strategyLanesDesc;
+
+  /// No description provided for @strategyLanesTip.
+  ///
+  /// In en, this message translates to:
+  /// **'Each row is a common traffic type. Follow the subscription when it already has a strategy, or override with auto-select / a group / a node.'**
+  String get strategyLanesTip;
+
+  /// No description provided for @strategyLanesNeedStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Start FlClash to load strategy groups from the current profile.'**
+  String get strategyLanesNeedStart;
+
+  /// No description provided for @strategyLanesNeedProfile.
+  ///
+  /// In en, this message translates to:
+  /// **'Select a profile first.'**
+  String get strategyLanesNeedProfile;
+
+  /// No description provided for @strategyLanesLoadFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load profile strategies'**
+  String get strategyLanesLoadFailed;
+
+  /// No description provided for @strategyLanesEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No strategy groups found'**
+  String get strategyLanesEmpty;
+
+  /// No description provided for @strategyLanesEmptyDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'This profile has no selectable proxy groups yet. Use a subscription with rules, or pick Auto for a business lane below.'**
+  String get strategyLanesEmptyDesc;
+
+  /// No description provided for @strategyLanesBusinessTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Common services'**
+  String get strategyLanesBusinessTitle;
+
+  /// No description provided for @strategyLanesExtraTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Other subscription groups'**
+  String get strategyLanesExtraTitle;
+
+  /// No description provided for @strategyLanesApplied.
+  ///
+  /// In en, this message translates to:
+  /// **'Strategy lanes applied'**
+  String get strategyLanesApplied;
+
+  /// No description provided for @strategyLanesPartialApplied.
+  ///
+  /// In en, this message translates to:
+  /// **'Applied, but some overrides were skipped (missing group or node)'**
+  String get strategyLanesPartialApplied;
+
+  /// No description provided for @strategyLaneFollowSubscription.
+  ///
+  /// In en, this message translates to:
+  /// **'Follow subscription'**
+  String get strategyLaneFollowSubscription;
+
+  /// No description provided for @strategyLaneFollowWithGroup.
+  ///
+  /// In en, this message translates to:
+  /// **'Follow subscription ({group})'**
+  String strategyLaneFollowWithGroup(String group);
+
+  /// No description provided for @strategyLaneFollowing.
+  ///
+  /// In en, this message translates to:
+  /// **'Following subscription'**
+  String get strategyLaneFollowing;
+
+  /// No description provided for @strategyLaneOverridden.
+  ///
+  /// In en, this message translates to:
+  /// **'Overridden'**
+  String get strategyLaneOverridden;
+
+  /// No description provided for @strategyLaneUncovered.
+  ///
+  /// In en, this message translates to:
+  /// **'Subscription has no dedicated strategy — traffic uses the default / MATCH path'**
+  String get strategyLaneUncovered;
+
+  /// No description provided for @strategyLaneCurrent.
+  ///
+  /// In en, this message translates to:
+  /// **'Current: {node}'**
+  String strategyLaneCurrent(String node);
+
+  /// No description provided for @strategyLaneEffective.
+  ///
+  /// In en, this message translates to:
+  /// **'Effective target: {target}'**
+  String strategyLaneEffective(String target);
+
+  /// No description provided for @strategyLanePolicyAuto.
+  ///
+  /// In en, this message translates to:
+  /// **'FlClash auto-select'**
+  String get strategyLanePolicyAuto;
+
+  /// No description provided for @strategyLanePolicyGroup.
+  ///
+  /// In en, this message translates to:
+  /// **'Group: {group}'**
+  String strategyLanePolicyGroup(String group);
+
+  /// No description provided for @strategyLanePolicyProxy.
+  ///
+  /// In en, this message translates to:
+  /// **'Node: {node}'**
+  String strategyLanePolicyProxy(String node);
+
+  /// No description provided for @strategyLaneKindStreaming.
+  ///
+  /// In en, this message translates to:
+  /// **'Streaming'**
+  String get strategyLaneKindStreaming;
+
+  /// No description provided for @strategyLaneKindAi.
+  ///
+  /// In en, this message translates to:
+  /// **'AI'**
+  String get strategyLaneKindAi;
+
+  /// No description provided for @strategyLaneKindSocial.
+  ///
+  /// In en, this message translates to:
+  /// **'Social'**
+  String get strategyLaneKindSocial;
+
+  /// No description provided for @strategyLaneKindSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Search'**
+  String get strategyLaneKindSearch;
+
+  /// No description provided for @strategyLaneKindMessaging.
+  ///
+  /// In en, this message translates to:
+  /// **'Messaging'**
+  String get strategyLaneKindMessaging;
+
+  /// No description provided for @strategyLaneKindGaming.
+  ///
+  /// In en, this message translates to:
+  /// **'Gaming'**
+  String get strategyLaneKindGaming;
+
+  /// No description provided for @strategyLaneKindProxy.
+  ///
+  /// In en, this message translates to:
+  /// **'Proxy / select'**
+  String get strategyLaneKindProxy;
+
+  /// No description provided for @strategyLaneKindOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Other strategies'**
+  String get strategyLaneKindOther;
+
+  /// No description provided for @strategyLaneTypeSelector.
+  ///
+  /// In en, this message translates to:
+  /// **'Manual select'**
+  String get strategyLaneTypeSelector;
+
+  /// No description provided for @strategyLaneTypeLoadBalance.
+  ///
+  /// In en, this message translates to:
+  /// **'Load balance'**
+  String get strategyLaneTypeLoadBalance;
+
+  /// No description provided for @strategyLaneTypeRelay.
+  ///
+  /// In en, this message translates to:
+  /// **'Relay'**
+  String get strategyLaneTypeRelay;
+
+  /// No description provided for @features.
+  ///
+  /// In en, this message translates to:
+  /// **'Features'**
+  String get features;
 }
 
 class _AppLocalizationsDelegate

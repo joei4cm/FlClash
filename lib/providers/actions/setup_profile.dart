@@ -61,6 +61,12 @@ class _SetupProfileBuilder {
       proxyGroups: proxyGroups,
       rules: rules,
     );
+    final strategyInjection = await _strategyLaneInjection(
+      profileId: profileId,
+      isCustom: isCustom,
+      setupState: setupState,
+      policies: inputs.strategyLanePolicies,
+    );
     final res = await makeRealProfileTask(
       MakeRealProfileState(
         rules: rules,
@@ -95,6 +101,8 @@ class _SetupProfileBuilder {
           () => _ref.read(tailnetDefaultHostnameProvider.future),
         ),
         keepOverlay: profileBase != null,
+        strategyLaneGroups: strategyInjection.groups,
+        strategyLaneRules: strategyInjection.rules,
       ),
     );
     if (profileBase == null) {
@@ -118,6 +126,85 @@ class _SetupProfileBuilder {
       base: SetupBase(path: path, overlay: res.overlay ?? const {}),
       ignoredInbounds: ignoredInbounds,
     );
+  }
+
+  Future<StrategyLaneInjection> _strategyLaneInjection({
+    required int? profileId,
+    required bool isCustom,
+    required SetupState setupState,
+    required Map<String, String> policies,
+  }) async {
+    if (profileId == null ||
+        !profileHasStrategyLaneOverrides(policies, profileId)) {
+      return const StrategyLaneInjection();
+    }
+    final List<ProxyGroup> strategyGroups;
+    final Set<String> strategyProxies;
+    if (isCustom) {
+      strategyGroups = setupState.proxyGroups;
+      strategyProxies = setupState.appProxies.map((item) => item.name).toSet();
+    } else {
+      final summary = await _profileOutboundsSummary(profileId);
+      strategyGroups = summary.groups;
+      strategyProxies = summary.proxyNames;
+    }
+    return buildStrategyLaneInjection(
+      profileId: profileId,
+      policies: policies,
+      proxyGroups: strategyGroups,
+      rules: const [],
+      testUrl: _ref.read(realTestUrlProvider()),
+      availableProxyNames: {
+        ...strategyProxies,
+        for (final group in strategyGroups) ...?group.proxies,
+      },
+    );
+  }
+
+  Future<({List<ProxyGroup> groups, Set<String> proxyNames})>
+  _profileOutboundsSummary(int profileId) async {
+    final raw = await _core().getProfileOutbounds(profileId);
+    final groupsRaw = raw['proxy-groups'];
+    final parsed = <ProxyGroup>[];
+    if (groupsRaw is List) {
+      for (final item in groupsRaw) {
+        if (item is! Map) {
+          continue;
+        }
+        final name = item['name']?.toString() ?? '';
+        if (name.isEmpty) {
+          continue;
+        }
+        final GroupType groupType;
+        try {
+          groupType = GroupType.parse(item['type']?.toString() ?? '');
+        } catch (_) {
+          continue;
+        }
+        final members = item['proxies'];
+        parsed.add(
+          ProxyGroup(
+            id: 0,
+            name: name,
+            type: groupType,
+            proxies: members is List
+                ? [
+                    for (final member in members)
+                      if (member != null) member.toString(),
+                  ]
+                : null,
+          ),
+        );
+      }
+    }
+    final proxies = raw['proxies'];
+    final proxyNames = proxies is! List
+        ? const <String>{}
+        : {
+            for (final item in proxies)
+              if (item is Map && item['name'] != null) item['name'].toString(),
+          };
+    return (groups: parsed, proxyNames: proxyNames);
   }
 
   Future<Set<String>> _outboundNamesOf(

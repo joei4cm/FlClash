@@ -16,6 +16,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'config/advanced.dart';
 import 'developer.dart';
 import 'disclaimer.dart';
+import 'strategy_lanes.dart';
 import 'theme.dart';
 
 class ToolsView extends ConsumerStatefulWidget {
@@ -60,6 +61,13 @@ class _ToolViewState extends ConsumerState<ToolsView> {
     );
   }
 
+  Widget _getFeatureList() {
+    return generateSection(
+      title: context.appLocalizations.features,
+      items: [const _StrategyLanesItem()],
+    );
+  }
+
   Widget _getSettingList() {
     return generateSection(
       title: context.appLocalizations.settings,
@@ -92,6 +100,7 @@ class _ToolViewState extends ConsumerState<ToolsView> {
           );
         },
       ),
+      _getFeatureList(),
       _getSettingList(),
       _getOtherList(developerMode),
     ];
@@ -259,6 +268,20 @@ class _DeveloperItem extends StatelessWidget {
       leading: const GlyphIcon(AppGlyphs.cpu),
       title: Text(context.appLocalizations.developerMode),
       widget: const DeveloperView(),
+    );
+  }
+}
+
+class _StrategyLanesItem extends StatelessWidget {
+  const _StrategyLanesItem();
+
+  @override
+  Widget build(BuildContext context) {
+    return ListItem.open(
+      leading: const GlyphIcon(AppGlyphs.layers),
+      title: Text(context.appLocalizations.strategyLanes),
+      subtitle: Text(context.appLocalizations.strategyLanesDesc),
+      widget: const StrategyLanesView(),
     );
   }
 }

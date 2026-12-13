@@ -490,6 +490,9 @@ void _applyRulesAndGroups(
         .map((item) => item.definition)
         .toList();
   }
+  if (data.strategyLaneRules.isNotEmpty) {
+    rules = [...data.strategyLaneRules, ...rules];
+  }
   final policies = <String>{
     for (final module in data.mitmModules) ...module.policies,
   };
@@ -504,6 +507,15 @@ void _applyRulesAndGroups(
     };
   }
   rawConfig['rules'] = rules;
+  if (data.strategyLaneGroups.isNotEmpty) {
+    final merged = mergeStrategyLaneGroupsInto(
+      {
+        for (final entry in rawConfig.entries) entry.key.toString(): entry.value,
+      },
+      data.strategyLaneGroups,
+    );
+    rawConfig['proxy-groups'] = merged['proxy-groups'];
+  }
 }
 
 void _applyMesh(Map<dynamic, dynamic> rawConfig, MakeRealProfileState data) {

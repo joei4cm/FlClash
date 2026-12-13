@@ -71,6 +71,9 @@ ConfigInputs configInputs(Ref ref) {
     bypassPrivateRoute: network.bypassPrivateRoute,
     authentication: network.authentication,
     tailscale: ref.watch(tailscaleSettingProvider),
+    strategyLanePolicies: ref.watch(
+      appSettingProvider.select((state) => state.strategyLanePolicies),
+    ),
   );
 }
 

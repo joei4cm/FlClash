@@ -4690,4 +4690,116 @@ class AppLocalizationsZh extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get strategyLanes => '策略分流';
+
+  @override
+  String get strategyLanesDesc => '把常用业务映射到订阅策略，或用 UI 覆写出口';
+
+  @override
+  String get strategyLanesTip => '每一行是一类常见流量。订阅已有策略时可跟随；也可以改成自动测速、指定策略组或节点。';
+
+  @override
+  String get strategyLanesNeedStart => '请先启动 FlClash，以加载当前配置中的策略组。';
+
+  @override
+  String get strategyLanesNeedProfile => '请先选择一个配置。';
+
+  @override
+  String get strategyLanesLoadFailed => '无法加载配置中的策略';
+
+  @override
+  String get strategyLanesEmpty => '未找到策略组';
+
+  @override
+  String get strategyLanesEmptyDesc => '当前配置尚无可选策略组。可使用带规则的订阅，或在下方业务行选择自动测速。';
+
+  @override
+  String get strategyLanesBusinessTitle => '常用业务';
+
+  @override
+  String get strategyLanesExtraTitle => '订阅中的其他策略组';
+
+  @override
+  String get strategyLanesApplied => '策略分流已应用';
+
+  @override
+  String get strategyLanesPartialApplied => '已应用，但部分覆写被跳过（策略组或节点不存在）';
+
+  @override
+  String get strategyLaneFollowSubscription => '跟随订阅';
+
+  @override
+  String strategyLaneFollowWithGroup(String group) {
+    return '跟随订阅（$group）';
+  }
+
+  @override
+  String get strategyLaneFollowing => '跟随订阅';
+
+  @override
+  String get strategyLaneOverridden => '已覆写';
+
+  @override
+  String get strategyLaneUncovered => '订阅未覆盖该业务 — 流量走默认 / MATCH';
+
+  @override
+  String strategyLaneCurrent(String node) {
+    return '当前：$node';
+  }
+
+  @override
+  String strategyLaneEffective(String target) {
+    return '实际目标：$target';
+  }
+
+  @override
+  String get strategyLanePolicyAuto => 'FlClash 自动测速';
+
+  @override
+  String strategyLanePolicyGroup(String group) {
+    return '策略组：$group';
+  }
+
+  @override
+  String strategyLanePolicyProxy(String node) {
+    return '节点：$node';
+  }
+
+  @override
+  String get strategyLaneKindStreaming => '流媒体';
+
+  @override
+  String get strategyLaneKindAi => 'AI';
+
+  @override
+  String get strategyLaneKindSocial => '社交';
+
+  @override
+  String get strategyLaneKindSearch => '搜索';
+
+  @override
+  String get strategyLaneKindMessaging => '即时通讯';
+
+  @override
+  String get strategyLaneKindGaming => '游戏';
+
+  @override
+  String get strategyLaneKindProxy => '代理 / 选择';
+
+  @override
+  String get strategyLaneKindOther => '其他策略';
+
+  @override
+  String get strategyLaneTypeSelector => '手动选择';
+
+  @override
+  String get strategyLaneTypeLoadBalance => '负载均衡';
+
+  @override
+  String get strategyLaneTypeRelay => '中继';
+
+  @override
+  String get features => '功能';
 }

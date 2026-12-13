@@ -1426,5 +1426,74 @@
   "exitNodeNamed": "출구 노드: {name}",
   "trustSubscription": "이 구독 신뢰",
   "trustSubscriptionDesc": "신뢰한 구독의 인바운드는 유지되며, 인증 없이 로컬 네트워크에 열릴 수 있습니다. 직접 만든 구성이나 믿을 수 있는 구독만 신뢰하세요.",
-  "ignoredInbounds": "{count, plural, other{이 구독의 인바운드 {count}개를 무시했습니다. 구독 설정에서 신뢰할 수 있습니다}}"
+  "ignoredInbounds": "{count, plural, other{이 구독의 인바운드 {count}개를 무시했습니다. 구독 설정에서 신뢰할 수 있습니다}}",
+  "strategyLanes": "Strategy lanes",
+  "strategyLanesDesc": "Map common services to subscription strategies or override them",
+  "strategyLanesTip": "Each row is a common traffic type. Follow the subscription when it already has a strategy, or override with auto-select / a group / a node.",
+  "strategyLanesNeedStart": "Start FlClash to load strategy groups from the current profile.",
+  "strategyLanesNeedProfile": "Select a profile first.",
+  "strategyLanesLoadFailed": "Could not load profile strategies",
+  "strategyLanesEmpty": "No strategy groups found",
+  "strategyLanesEmptyDesc": "This profile has no selectable proxy groups yet. Use a subscription with rules, or pick Auto for a business lane below.",
+  "strategyLanesBusinessTitle": "Common services",
+  "strategyLanesExtraTitle": "Other subscription groups",
+  "strategyLanesApplied": "Strategy lanes applied",
+  "strategyLanesPartialApplied": "Applied, but some overrides were skipped (missing group or node)",
+  "strategyLaneFollowSubscription": "Follow subscription",
+  "strategyLaneFollowWithGroup": "Follow subscription ({group})",
+  "@strategyLaneFollowWithGroup": {
+    "placeholders": {
+      "group": {
+        "type": "String"
+      }
+    }
+  },
+  "strategyLaneFollowing": "Following subscription",
+  "strategyLaneOverridden": "Overridden",
+  "strategyLaneUncovered": "Subscription has no dedicated strategy — traffic uses the default / MATCH path",
+  "strategyLaneCurrent": "Current: {node}",
+  "@strategyLaneCurrent": {
+    "placeholders": {
+      "node": {
+        "type": "String"
+      }
+    }
+  },
+  "strategyLaneEffective": "Effective target: {target}",
+  "@strategyLaneEffective": {
+    "placeholders": {
+      "target": {
+        "type": "String"
+      }
+    }
+  },
+  "strategyLanePolicyAuto": "FlClash auto-select",
+  "strategyLanePolicyGroup": "Group: {group}",
+  "@strategyLanePolicyGroup": {
+    "placeholders": {
+      "group": {
+        "type": "String"
+      }
+    }
+  },
+  "strategyLanePolicyProxy": "Node: {node}",
+  "@strategyLanePolicyProxy": {
+    "placeholders": {
+      "node": {
+        "type": "String"
+      }
+    }
+  },
+  "strategyLaneKindStreaming": "Streaming",
+  "strategyLaneKindAi": "AI",
+  "strategyLaneKindSocial": "Social",
+  "strategyLaneKindSearch": "Search",
+  "strategyLaneKindMessaging": "Messaging",
+  "strategyLaneKindGaming": "Gaming",
+  "strategyLaneKindProxy": "Proxy / select",
+  "strategyLaneKindOther": "Other strategies",
+  "strategyLaneTypeSelector": "Manual select",
+  "strategyLaneTypeLoadBalance": "Load balance",
+  "strategyLaneTypeRelay": "Relay",
+  "features": "Features"
 }

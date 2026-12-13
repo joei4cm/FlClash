@@ -4974,4 +4974,123 @@ class AppLocalizationsRu extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get strategyLanes => 'Стратегии';
+
+  @override
+  String get strategyLanesDesc =>
+      'Назначить сервисы стратегиям подписки или переопределить их';
+
+  @override
+  String get strategyLanesTip =>
+      'Каждая строка — типичный тип трафика. Следуйте подписке, если у неё уже есть стратегия, или переопределите автовыбором / группой / узлом.';
+
+  @override
+  String get strategyLanesNeedStart =>
+      'Запустите FlClash, чтобы загрузить стратегические группы текущего профиля.';
+
+  @override
+  String get strategyLanesNeedProfile => 'Сначала выберите профиль.';
+
+  @override
+  String get strategyLanesLoadFailed =>
+      'Не удалось загрузить стратегии профиля';
+
+  @override
+  String get strategyLanesEmpty => 'Стратегические группы не найдены';
+
+  @override
+  String get strategyLanesEmptyDesc =>
+      'В профиле пока нет выбираемых групп. Используйте подписку с правилами или выберите автовыбор для сервиса ниже.';
+
+  @override
+  String get strategyLanesBusinessTitle => 'Частые сервисы';
+
+  @override
+  String get strategyLanesExtraTitle => 'Другие группы подписки';
+
+  @override
+  String get strategyLanesApplied => 'Стратегии применены';
+
+  @override
+  String get strategyLanesPartialApplied =>
+      'Применено, но часть переопределений пропущена (нет группы или узла)';
+
+  @override
+  String get strategyLaneFollowSubscription => 'Следовать подписке';
+
+  @override
+  String strategyLaneFollowWithGroup(String group) {
+    return 'Следовать подписке ($group)';
+  }
+
+  @override
+  String get strategyLaneFollowing => 'Следует подписке';
+
+  @override
+  String get strategyLaneOverridden => 'Переопределено';
+
+  @override
+  String get strategyLaneUncovered =>
+      'В подписке нет отдельной стратегии — трафик идёт по умолчанию / MATCH';
+
+  @override
+  String strategyLaneCurrent(String node) {
+    return 'Сейчас: $node';
+  }
+
+  @override
+  String strategyLaneEffective(String target) {
+    return 'Фактическая цель: $target';
+  }
+
+  @override
+  String get strategyLanePolicyAuto => 'Автовыбор FlClash';
+
+  @override
+  String strategyLanePolicyGroup(String group) {
+    return 'Группа: $group';
+  }
+
+  @override
+  String strategyLanePolicyProxy(String node) {
+    return 'Узел: $node';
+  }
+
+  @override
+  String get strategyLaneKindStreaming => 'Стриминг';
+
+  @override
+  String get strategyLaneKindAi => 'ИИ';
+
+  @override
+  String get strategyLaneKindSocial => 'Соцсети';
+
+  @override
+  String get strategyLaneKindSearch => 'Поиск';
+
+  @override
+  String get strategyLaneKindMessaging => 'Мессенджеры';
+
+  @override
+  String get strategyLaneKindGaming => 'Игры';
+
+  @override
+  String get strategyLaneKindProxy => 'Прокси / выбор';
+
+  @override
+  String get strategyLaneKindOther => 'Другие стратегии';
+
+  @override
+  String get strategyLaneTypeSelector => 'Ручной выбор';
+
+  @override
+  String get strategyLaneTypeLoadBalance => 'Балансировка';
+
+  @override
+  String get strategyLaneTypeRelay => 'Реле';
+
+  @override
+  String get features => 'Функции';
 }

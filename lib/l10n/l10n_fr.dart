@@ -5023,4 +5023,122 @@ class AppLocalizationsFr extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get strategyLanes => 'Strategy lanes';
+
+  @override
+  String get strategyLanesDesc =>
+      'Map common services to subscription strategies or override them';
+
+  @override
+  String get strategyLanesTip =>
+      'Each row is a common traffic type. Follow the subscription when it already has a strategy, or override with auto-select / a group / a node.';
+
+  @override
+  String get strategyLanesNeedStart =>
+      'Start FlClash to load strategy groups from the current profile.';
+
+  @override
+  String get strategyLanesNeedProfile => 'Select a profile first.';
+
+  @override
+  String get strategyLanesLoadFailed => 'Could not load profile strategies';
+
+  @override
+  String get strategyLanesEmpty => 'No strategy groups found';
+
+  @override
+  String get strategyLanesEmptyDesc =>
+      'This profile has no selectable proxy groups yet. Use a subscription with rules, or pick Auto for a business lane below.';
+
+  @override
+  String get strategyLanesBusinessTitle => 'Common services';
+
+  @override
+  String get strategyLanesExtraTitle => 'Other subscription groups';
+
+  @override
+  String get strategyLanesApplied => 'Strategy lanes applied';
+
+  @override
+  String get strategyLanesPartialApplied =>
+      'Applied, but some overrides were skipped (missing group or node)';
+
+  @override
+  String get strategyLaneFollowSubscription => 'Follow subscription';
+
+  @override
+  String strategyLaneFollowWithGroup(String group) {
+    return 'Follow subscription ($group)';
+  }
+
+  @override
+  String get strategyLaneFollowing => 'Following subscription';
+
+  @override
+  String get strategyLaneOverridden => 'Overridden';
+
+  @override
+  String get strategyLaneUncovered =>
+      'Subscription has no dedicated strategy — traffic uses the default / MATCH path';
+
+  @override
+  String strategyLaneCurrent(String node) {
+    return 'Current: $node';
+  }
+
+  @override
+  String strategyLaneEffective(String target) {
+    return 'Effective target: $target';
+  }
+
+  @override
+  String get strategyLanePolicyAuto => 'FlClash auto-select';
+
+  @override
+  String strategyLanePolicyGroup(String group) {
+    return 'Group: $group';
+  }
+
+  @override
+  String strategyLanePolicyProxy(String node) {
+    return 'Node: $node';
+  }
+
+  @override
+  String get strategyLaneKindStreaming => 'Streaming';
+
+  @override
+  String get strategyLaneKindAi => 'AI';
+
+  @override
+  String get strategyLaneKindSocial => 'Social';
+
+  @override
+  String get strategyLaneKindSearch => 'Search';
+
+  @override
+  String get strategyLaneKindMessaging => 'Messaging';
+
+  @override
+  String get strategyLaneKindGaming => 'Gaming';
+
+  @override
+  String get strategyLaneKindProxy => 'Proxy / select';
+
+  @override
+  String get strategyLaneKindOther => 'Other strategies';
+
+  @override
+  String get strategyLaneTypeSelector => 'Manual select';
+
+  @override
+  String get strategyLaneTypeLoadBalance => 'Load balance';
+
+  @override
+  String get strategyLaneTypeRelay => 'Relay';
+
+  @override
+  String get features => 'Features';
 }

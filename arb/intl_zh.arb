@@ -1426,5 +1426,74 @@
   "exitNodeNamed": "出口节点：{name}",
   "trustSubscription": "信任此订阅",
   "trustSubscriptionDesc": "信任后保留订阅里的入站，它们可能对局域网开放且没有认证。仅建议信任自己的配置或可信的订阅。",
-  "ignoredInbounds": "{count, plural, other{已忽略此订阅的 {count} 个入站，可在订阅设置中信任}}"
+  "ignoredInbounds": "{count, plural, other{已忽略此订阅的 {count} 个入站，可在订阅设置中信任}}",
+  "strategyLanes": "策略分流",
+  "strategyLanesDesc": "把常用业务映射到订阅策略，或用 UI 覆写出口",
+  "strategyLanesTip": "每一行是一类常见流量。订阅已有策略时可跟随；也可以改成自动测速、指定策略组或节点。",
+  "strategyLanesNeedStart": "请先启动 FlClash，以加载当前配置中的策略组。",
+  "strategyLanesNeedProfile": "请先选择一个配置。",
+  "strategyLanesLoadFailed": "无法加载配置中的策略",
+  "strategyLanesEmpty": "未找到策略组",
+  "strategyLanesEmptyDesc": "当前配置尚无可选策略组。可使用带规则的订阅，或在下方业务行选择自动测速。",
+  "strategyLanesBusinessTitle": "常用业务",
+  "strategyLanesExtraTitle": "订阅中的其他策略组",
+  "strategyLanesApplied": "策略分流已应用",
+  "strategyLanesPartialApplied": "已应用，但部分覆写被跳过（策略组或节点不存在）",
+  "strategyLaneFollowSubscription": "跟随订阅",
+  "strategyLaneFollowWithGroup": "跟随订阅（{group}）",
+  "@strategyLaneFollowWithGroup": {
+    "placeholders": {
+      "group": {
+        "type": "String"
+      }
+    }
+  },
+  "strategyLaneFollowing": "跟随订阅",
+  "strategyLaneOverridden": "已覆写",
+  "strategyLaneUncovered": "订阅未覆盖该业务 — 流量走默认 / MATCH",
+  "strategyLaneCurrent": "当前：{node}",
+  "@strategyLaneCurrent": {
+    "placeholders": {
+      "node": {
+        "type": "String"
+      }
+    }
+  },
+  "strategyLaneEffective": "实际目标：{target}",
+  "@strategyLaneEffective": {
+    "placeholders": {
+      "target": {
+        "type": "String"
+      }
+    }
+  },
+  "strategyLanePolicyAuto": "FlClash 自动测速",
+  "strategyLanePolicyGroup": "策略组：{group}",
+  "@strategyLanePolicyGroup": {
+    "placeholders": {
+      "group": {
+        "type": "String"
+      }
+    }
+  },
+  "strategyLanePolicyProxy": "节点：{node}",
+  "@strategyLanePolicyProxy": {
+    "placeholders": {
+      "node": {
+        "type": "String"
+      }
+    }
+  },
+  "strategyLaneKindStreaming": "流媒体",
+  "strategyLaneKindAi": "AI",
+  "strategyLaneKindSocial": "社交",
+  "strategyLaneKindSearch": "搜索",
+  "strategyLaneKindMessaging": "即时通讯",
+  "strategyLaneKindGaming": "游戏",
+  "strategyLaneKindProxy": "代理 / 选择",
+  "strategyLaneKindOther": "其他策略",
+  "strategyLaneTypeSelector": "手动选择",
+  "strategyLaneTypeLoadBalance": "负载均衡",
+  "strategyLaneTypeRelay": "中继",
+  "features": "功能"
 }

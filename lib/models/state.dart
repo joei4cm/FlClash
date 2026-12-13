@@ -191,6 +191,7 @@ abstract class ConfigInputs with _$ConfigInputs {
     required bool bypassPrivateRoute,
     required AuthenticationProps authentication,
     required Tailscale tailscale,
+    @Default({}) Map<String, String> strategyLanePolicies,
   }) = _ConfigInputs;
 }
 
@@ -226,6 +227,8 @@ abstract class MakeRealProfileState with _$MakeRealProfileState {
     @Default(false) bool safeMode,
     @Default([]) List<MitmModuleSource> mitmModules,
     @Default(defaultTailscale) Tailscale tailscale,
+    @Default([]) List<Map<String, dynamic>> strategyLaneGroups,
+    @Default([]) List<String> strategyLaneRules,
   }) = _MakeRealProfileState;
 }
 

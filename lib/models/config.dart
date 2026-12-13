@@ -343,6 +343,9 @@ abstract class AppSettingProps with _$AppSettingProps {
     @Default({}) Map<String, Map<String, double>> tableColumnWidths,
     @Default(UsagePeriod.day) UsagePeriod usagePeriod,
     @Default(RequestsViewProps()) RequestsViewProps requestsView,
+
+    /// Per-profile strategy-lane policies. Keys: `$profileId::$laneId`.
+    @Default({}) Map<String, String> strategyLanePolicies,
   }) = _AppSettingProps;
 
   factory AppSettingProps.fromJson(Map<String, Object?> json) =>
