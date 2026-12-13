@@ -14,8 +14,20 @@ import 'package:path/path.dart';
 class TuiControllerEndpoint {
   static const fileName = 'tui-controller.json';
 
-  static Future<String> pathFor({AppPath? paths, String? homeDir}) async =>
-      join(homeDir ?? await (paths ?? appPath).homeDirPath, fileName);
+  static Future<String> pathFor({AppPath? paths, String? homeDir}) async {
+    if (homeDir != null) {
+      return join(homeDir, fileName);
+    }
+    try {
+      if (paths != null) {
+        return join(await paths.homeDirPath, fileName);
+      }
+      // Avoid AppPath() — its _bind leaves an uncaught cacheDirectory future.
+      return join((await AppPath.supportDirectory()).path, fileName);
+    } catch (_) {
+      return join(Directory.systemTemp.path, fileName);
+    }
+  }
 
   /// Publishes or clears the endpoint based on [patch] after a successful Core
   /// push. No-op on mobile: TUI is desktop-only.

@@ -65,4 +65,10 @@ void main() {
     );
     expect(await TuiControllerEndpoint.read(homeDir: tempDir.path), isNull);
   });
+
+  test('clear without homeDir does not leak path_provider errors', () async {
+    await TuiControllerEndpoint.clear();
+    // Give any scheduled AppPath._bind futures a chance to surface.
+    await Future<void>.delayed(Duration.zero);
+  });
 }
