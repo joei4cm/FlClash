@@ -317,7 +317,9 @@ class SetupAction extends _$SetupAction
     }
     _resetTraffic();
     if (system.isDesktop) {
-      await TuiControllerEndpoint.clear();
+      // Must not await: setup tests drive stop under fake-async, and
+      // path_provider never completes there.
+      TuiControllerEndpoint.clear().ignore();
     }
     // A silent Core is gone or hung; running again would proxy traffic to it.
     if (unanswered case (final error, final stackTrace)) {
