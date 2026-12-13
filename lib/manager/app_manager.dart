@@ -102,12 +102,17 @@ class _AppStateManagerState extends ConsumerState<AppStateManager>
   }
 
   void _updateVisible(AppLifecycleState? state) {
-    ref.read(appVisibleProvider.notifier).shown = switch (state) {
+    final visible = switch (state) {
       null || AppLifecycleState.resumed || AppLifecycleState.inactive => true,
       AppLifecycleState.hidden ||
       AppLifecycleState.paused ||
       AppLifecycleState.detached => false,
     };
+    final wasVisible = ref.read(appVisibleProvider);
+    ref.read(appVisibleProvider.notifier).shown = visible;
+    if (wasVisible && !visible) {
+      releaseImageCacheBudget();
+    }
   }
 
   @override

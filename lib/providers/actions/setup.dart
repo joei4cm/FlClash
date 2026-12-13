@@ -316,6 +316,9 @@ class SetupAction extends _$SetupAction
       return true;
     }
     _resetTraffic();
+    if (system.isDesktop) {
+      unawaited(TuiControllerEndpoint.clear());
+    }
     // A silent Core is gone or hung; running again would proxy traffic to it.
     if (unanswered case (final error, final stackTrace)) {
       Error.throwWithStackTrace(error, stackTrace);
@@ -553,12 +556,13 @@ class SetupAction extends _$SetupAction
     }
     final sync = ref.read(coreStateSyncProvider);
     final token = sync.patchStarted();
+    final patch = _applier.effectivePatchConfig(
+      ref.read(patchClashConfigProvider),
+      session,
+    );
     final seq = await _core.updateConfig(
       configPatchOf(
-        _applier.effectivePatchConfig(
-          ref.read(patchClashConfigProvider),
-          session,
-        ),
+        patch,
         authentication: ref
             .read(networkSettingProvider)
             .authentication
@@ -569,6 +573,10 @@ class SetupAction extends _$SetupAction
       generation: session?.connectionGeneration,
     );
     sync.patched(token, seq);
+    await TuiControllerEndpoint.syncFromPatch(
+      patch,
+      isDesktop: system.isDesktop,
+    );
     return SetupResult.applied;
   }
 
