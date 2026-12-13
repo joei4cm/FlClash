@@ -508,12 +508,9 @@ void _applyRulesAndGroups(
   }
   rawConfig['rules'] = rules;
   if (data.strategyLaneGroups.isNotEmpty) {
-    final merged = mergeStrategyLaneGroupsInto(
-      {
-        for (final entry in rawConfig.entries) entry.key.toString(): entry.value,
-      },
-      data.strategyLaneGroups,
-    );
+    final merged = mergeStrategyLaneGroupsInto({
+      for (final entry in rawConfig.entries) entry.key.toString(): entry.value,
+    }, data.strategyLaneGroups);
     rawConfig['proxy-groups'] = merged['proxy-groups'];
   }
 }
