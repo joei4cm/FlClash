@@ -54,15 +54,17 @@ class TuiControllerEndpoint {
         'secret': secret,
         'url': 'http://$address',
       });
-      await file.writeAsString(body);
+      // Sync I/O keeps this to one await. A second turn drops autoDispose
+      // config state in unit tests that do not hold a subscription.
+      file.writeAsStringSync(body);
     });
   }
 
   static Future<void> clear({AppPath? paths, String? homeDir}) async {
     await _bestEffort(() async {
       final file = File(await pathFor(paths: paths, homeDir: homeDir));
-      if (await file.exists()) {
-        await file.delete();
+      if (file.existsSync()) {
+        file.deleteSync();
       }
     });
   }
