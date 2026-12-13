@@ -1055,6 +1055,8 @@ void main() {
     await tester.pumpWidget(const SizedBox.shrink());
   });
 
+  // Concord ships failed dials on connection.watch (open+close + failure).
+  // That is the DialFailureNotify path Meta patched into Clash.Meta Go.
   testWidgets('a connection whose dial failed is recorded closed, with why', (
     tester,
   ) async {
