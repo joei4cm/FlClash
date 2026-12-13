@@ -118,7 +118,7 @@ class _MemoryInfoState extends ConsumerState<MemoryInfo>
   var _detailOpen = false;
 
   @override
-  Duration get pollInterval => const Duration(seconds: 2);
+  Duration get pollInterval => const Duration(seconds: 5);
 
   @override
   bool get canPoll => super.canPoll && !_detailOpen;

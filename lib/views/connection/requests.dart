@@ -121,7 +121,7 @@ class _RequestsViewState extends ConsumerState<RequestsView>
   bool get showsConnectionTraffic => _segment == RequestsSegment.connections;
 
   @override
-  Duration get pollInterval => const Duration(seconds: 1);
+  Duration get pollInterval => const Duration(seconds: 2);
 
   @override
   Future<void> poll(PollGuard isCurrent) async {

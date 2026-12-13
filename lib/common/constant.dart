@@ -190,13 +190,13 @@ const profilesStoreKey = PageStorageKey<String>('profiles');
 
 const defaultPrimaryColor = 0xFFF04D13;
 
-const maxLogsLength = 1024;
-const maxRequestsLength = 2000;
-const maxDnsQueriesLength = 1024;
+const maxLogsLength = 500;
+const maxRequestsLength = 400;
+const maxDnsQueriesLength = 500;
 const pausedMaxLogsLength = maxLogsLength * 2;
 const pausedMaxDnsQueriesLength = maxDnsQueriesLength * 2;
 
-const trafficSampleLength = 30;
+const trafficSampleLength = 16;
 
 // The app's own orange-red, then iOS 27's system colors but the deeper blue of
 // earlier iOS, in the order of the macOS accent colors.
