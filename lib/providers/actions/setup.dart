@@ -317,7 +317,7 @@ class SetupAction extends _$SetupAction
     }
     _resetTraffic();
     if (system.isDesktop) {
-      unawaited(TuiControllerEndpoint.clear());
+      await TuiControllerEndpoint.clear();
     }
     // A silent Core is gone or hung; running again would proxy traffic to it.
     if (unanswered case (final error, final stackTrace)) {

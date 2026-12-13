@@ -42,9 +42,9 @@ class AppPath {
   }
 
   void _bind() {
-    _dataDir = ResolveOnce(supportDirectory);
-    _downloadDir = ResolveOnce(downloadDirectory);
-    _tempDir = ResolveOnce(temporaryDirectory);
+    _dataDir = ResolveOnce(_supportOrTemp);
+    _downloadDir = ResolveOnce(_downloadOrNull);
+    _tempDir = ResolveOnce(_tempOrSystem);
     // Without onError, a missing path_provider leaves an unhandled async error
     // (and a Completer that never completes). completeError without a listener
     // is itself unhandled, so fall back to the system temp directory.
@@ -60,6 +60,30 @@ class AppPath {
         }
       },
     );
+  }
+
+  static Future<Directory> _supportOrTemp() async {
+    try {
+      return await supportDirectory();
+    } catch (_) {
+      return Directory.systemTemp;
+    }
+  }
+
+  static Future<Directory?> _downloadOrNull() async {
+    try {
+      return await downloadDirectory();
+    } catch (_) {
+      return null;
+    }
+  }
+
+  static Future<Directory> _tempOrSystem() async {
+    try {
+      return await temporaryDirectory();
+    } catch (_) {
+      return Directory.systemTemp;
+    }
   }
 
   factory AppPath() {
