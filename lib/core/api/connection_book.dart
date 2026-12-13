@@ -31,6 +31,11 @@ class CounterDemand extends ChangeNotifier {
   }
 }
 
+/// Maps `connection.watch` deltas into UI trackers.
+///
+/// Concord's first-party equivalent of Meta's Go `DialFailureNotify`: a dial
+/// that never becomes a live tracker still arrives here as an open+close pair
+/// with [TrackerInfo.failure], so the connections log can show why it failed.
 class ConnectionBook {
   /// Each hash taken as the connection opened; only its counters move after.
   final _open = <int, ({TrackerInfo tracker, int detail})>{};
