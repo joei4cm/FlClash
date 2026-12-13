@@ -615,6 +615,10 @@ class AppLocalizationsZh extends AppLocalizations {
   String get externalControllerCorsDesc => '允许网页面板从其他网址连接。';
 
   @override
+  String get tuiControllerTip =>
+      '桌面 TUI：开启外部控制器后，在另一终端运行 flclash-tui 进入交互菜单（策略组 / 模式 / 实时流量）。一次性命令：flclash-tui status。macOS 可用 /Applications/FlClash.app/Contents/MacOS/flclash-tui（或链到 PATH）。通过 API 接入，不抢 GUI 单实例锁。';
+
+  @override
   String get ipv6Desc => '开启 IPv6 后才会接收 IPv6 流量。';
 
   @override

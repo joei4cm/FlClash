@@ -618,6 +618,10 @@ class AppLocalizationsKo extends AppLocalizations {
   String get externalControllerCorsDesc => '웹 대시보드가 다른 사이트에서 연결할 수 있습니다.';
 
   @override
+  String get tuiControllerTip =>
+      '데스크톱 TUI: 컨트롤러를 켠 뒤 다른 터미널에서 flclash-tui 를 실행하세요. 일회성: flclash-tui status. macOS 는 /Applications/FlClash.app/Contents/MacOS/flclash-tui (또는 PATH 링크). GUI 단일 인스턴스 잠금을 가져가지 않습니다.';
+
+  @override
   String get ipv6Desc => 'IPv6 트래픽은 IPv6가 켜져 있을 때만 수신됩니다.';
 
   @override

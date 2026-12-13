@@ -645,6 +645,10 @@ class AppLocalizationsFr extends AppLocalizations {
       'Les tableaux de bord web peuvent se connecter depuis d’autres sites.';
 
   @override
+  String get tuiControllerTip =>
+      'TUI bureau : avec le contrôleur activé, lancez flclash-tui dans un autre terminal. Ponctuel : flclash-tui status. Sur macOS : /Applications/FlClash.app/Contents/MacOS/flclash-tui. Il s’attache sans verrouiller l’instance GUI.';
+
+  @override
   String get ipv6Desc => 'Le trafic IPv6 n’est reçu que si IPv6 est activé.';
 
   @override

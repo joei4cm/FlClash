@@ -196,6 +196,7 @@
   "externalControllerSecret": "External controller secret",
   "externalControllerCors": "Allow cross-origin access",
   "externalControllerCorsDesc": "Web dashboards can connect from other sites.",
+  "tuiControllerTip": "Desktop TUI: with the controller enabled, run flclash-tui in another terminal for an interactive menu (groups, mode, live traffic). One-shot: flclash-tui status. On macOS use /Applications/FlClash.app/Contents/MacOS/flclash-tui (or symlink it into PATH). It attaches without locking out the GUI.",
   "ipv6Desc": "IPv6 traffic is received only while IPv6 is on.",
   "app": "App",
   "general": "General",

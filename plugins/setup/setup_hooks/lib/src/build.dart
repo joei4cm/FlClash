@@ -10,6 +10,7 @@ import 'fingerprint.dart';
 import 'options.dart';
 import 'rust_builder.dart';
 import 'target.dart';
+import 'tui_builder.dart';
 
 final _log = Logger('setup_hooks');
 
@@ -87,6 +88,15 @@ Future<BuildReport> buildPlatform(BuildRequest request) async {
       ).build(target, coreSha256, dist.manifest.library);
       files['$helperName$ext'] = helper.path;
       inputs.addAll(helper.inputs);
+    }
+
+    if (TuiBuilder.supports(target)) {
+      final tui = await TuiBuilder(
+        rootDir: rootDir,
+        cache: cache,
+      ).build(target);
+      files['${TuiBuilder.binaryName}$ext'] = tui.path;
+      inputs.addAll(tui.inputs);
     }
 
     final set = await publishSet(

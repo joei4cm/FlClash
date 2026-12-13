@@ -446,6 +446,7 @@ class GeneralView extends ConsumerWidget {
               appLocalizations.externalControllerDesc,
               if (externalController)
                 appLocalizations.externalControllerCorsDesc,
+              if (externalController) appLocalizations.tuiControllerTip,
             ].join('\n'),
           ),
           generateSection(

@@ -618,6 +618,10 @@ class AppLocalizationsJa extends AppLocalizations {
   String get externalControllerCorsDesc => 'Web パネルが他のサイトから接続できるようにします。';
 
   @override
+  String get tuiControllerTip =>
+      'デスクトップ TUI: 外部コントローラーを有効にしたうえで、別ターミナルで flclash-tui を実行します。ワンショット: flclash-tui status。macOS は /Applications/FlClash.app/Contents/MacOS/flclash-tui（または PATH へリンク）。GUI の単一インスタンスロックは取りません。';
+
+  @override
   String get ipv6Desc => 'IPv6 トラフィックは IPv6 が有効なときだけ受信します。';
 
   @override

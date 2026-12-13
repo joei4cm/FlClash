@@ -635,6 +635,10 @@ class AppLocalizationsRu extends AppLocalizations {
       'Веб-панели смогут подключаться с других сайтов.';
 
   @override
+  String get tuiControllerTip =>
+      'Настольный TUI: включив контроллер, выполните flclash-tui в другом терминале. Разовая команда: flclash-tui status. На macOS: /Applications/FlClash.app/Contents/MacOS/flclash-tui. Подключается без блокировки GUI.';
+
+  @override
   String get ipv6Desc => 'Трафик IPv6 принимается, только когда IPv6 включён.';
 
   @override
