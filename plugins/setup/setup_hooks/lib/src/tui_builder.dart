@@ -13,10 +13,7 @@ final _log = Logger('tui_builder');
 
 /// Compiles the desktop `flclash-tui` AOT binary for publish into libclash/.
 class TuiBuilder {
-  TuiBuilder({
-    required this.rootDir,
-    required this.cache,
-  });
+  TuiBuilder({required this.rootDir, required this.cache});
 
   final String rootDir;
   final BuildCache cache;
@@ -25,9 +22,7 @@ class TuiBuilder {
 
   /// Desktop only: Android/iOS artifact sets must not ship a host AOT binary.
   static bool supports(Target target) =>
-      target.os == OS.linux ||
-      target.os == OS.windows ||
-      target.os == OS.macOS;
+      target.os == OS.linux || target.os == OS.windows || target.os == OS.macOS;
 
   Future<({String path, List<String> inputs})> build(Target target) async {
     final outDir = p.join(
@@ -45,9 +40,7 @@ class TuiBuilder {
       fingerprint: () async => _fingerprint(target),
       primaryOutput: outFile,
       build: () async {
-        final stagingDir = Directory(
-          p.join(outDir, '.staging-tui-$pid'),
-        );
+        final stagingDir = Directory(p.join(outDir, '.staging-tui-$pid'));
         final staged = p.join(
           stagingDir.path,
           '$binaryName${target.executableExtension}',
@@ -78,9 +71,9 @@ class TuiBuilder {
   }
 
   Future<Fingerprint> _fingerprint(Target target) async {
-    final dartFiles = collectFiles(p.join(rootDir, 'tool', 'tui'))
-        .where((path) => path.endsWith('.dart'))
-        .toList();
+    final dartFiles = collectFiles(
+      p.join(rootDir, 'tool', 'tui'),
+    ).where((path) => path.endsWith('.dart')).toList();
     final builder = FingerprintBuilder(rootDir: rootDir)
       ..addValue('kind', 'flclash-tui')
       ..addValue('os', target.os.name)

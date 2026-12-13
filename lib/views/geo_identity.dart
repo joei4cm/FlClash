@@ -113,7 +113,8 @@ class _GeoIdentityViewState extends ConsumerState<GeoIdentityView> {
       }
       if (system.isDesktop) {
         final systemProxy = ref.read(networkSettingProvider).systemProxy;
-        final tunReady = ref.read(patchClashConfigProvider).tun.enable &&
+        final tunReady =
+            ref.read(patchClashConfigProvider).tun.enable &&
             ref.read(tunAuthorizationStateProvider) is TunGrant;
         if (systemProxy || tunReady) {
           await Future<void>.delayed(const Duration(milliseconds: 400));
