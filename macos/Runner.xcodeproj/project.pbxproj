@@ -100,7 +100,7 @@
 		9740EEB21CF90195004384FC /* Debug.xcconfig */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.xcconfig; path = Debug.xcconfig; sourceTree = "<group>"; };
 		F51BB7CA2EF0267400E05D67 /* FlClashCore */ = {isa = PBXFileReference; lastKnownFileType = "compiled.mach-o.executable"; path = FlClashCore; sourceTree = BUILT_PRODUCTS_DIR; };
 		F51BB7CD2EF0269000E05D67 /* libconcord_tsnet.dylib */ = {isa = PBXFileReference; lastKnownFileType = "compiled.mach-o.dylib"; path = libconcord_tsnet.dylib; sourceTree = BUILT_PRODUCTS_DIR; };
-		F51BB7CF2EF026A000E05D68 /* flclash-tui */ = {isa = PBXFileReference; lastKnownFileType = "compiled.mach-o.executable"; path = "flclash-tui"; sourceTree = BUILT_PRODUCTS_DIR; };
+		F51BB7CF2EF026A000E05D68 /* flclash-tui */ = {isa = PBXFileReference; lastKnownFileType = "compiled.mach-o.executable"; path = flclash-tui; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */

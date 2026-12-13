@@ -8,6 +8,7 @@ export 'connection_log.dart';
 export 'connection_query.dart';
 export 'core.dart';
 export 'geo_identity.dart';
+export 'ip_info.dart';
 export 'ip_quality.dart';
 export 'profile.dart';
 export 'record_filter.dart';

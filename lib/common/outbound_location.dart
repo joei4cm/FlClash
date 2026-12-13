@@ -3,7 +3,7 @@ import 'dart:ui' show Offset, Size;
 import 'package:fl_clash/models/models.dart';
 
 /// Rough country centroids for when a probe only returns an ISO code.
-const countryCentroids = <String, (double, double)>{
+const _countryCentroids = <String, (double, double)>{
   'US': (39.8283, -98.5795),
   'CA': (56.1304, -106.3468),
   'MX': (23.6345, -102.5528),
@@ -57,7 +57,7 @@ const countryCentroids = <String, (double, double)>{
   if (info.hasCoordinates) {
     return (info.latitude!, info.longitude!);
   }
-  return countryCentroids[info.countryCode.trim().toUpperCase()];
+  return _countryCentroids[info.countryCode.trim().toUpperCase()];
 }
 
 bool isApproximateOutboundLocation(IpInfo info) => !info.hasCoordinates;
