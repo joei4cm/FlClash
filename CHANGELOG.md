@@ -1,5 +1,18 @@
 # Changelog
 
+## v0.9.29 (2026-12-13)
+
+**Features**
+
+- **core** Bump Clash.Meta Alpha tip and tighten live UI memory caps (5a1fe88)
+
+**Bug Fixes**
+
+- Restore release tests and product paths after v0.9.5 merge (c48f398)
+- **rust_api** Add linux pixbuf dep and screen lock signals (63066ac)
+- **rust_api** Sync tray/app_icon FRB with upstream (0ad9f38)
+- Repair v0.9.5 merge corruption for release builds (d540b40)
+
 ## v0.9.28 (2026-12-07)
 
 **Features**
