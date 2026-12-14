@@ -48,13 +48,13 @@ void main() {
 
     expect(readCount, 1);
 
-    await tester.pump(const Duration(seconds: 2));
+    await tester.pump(const Duration(seconds: 5));
     await tester.pump();
 
     expect(readCount, 2);
 
     tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.paused);
-    await tester.pump(const Duration(seconds: 4));
+    await tester.pump(const Duration(seconds: 6));
 
     expect(readCount, 2);
 
@@ -154,16 +154,16 @@ void main() {
       ),
     );
     await tester.pump();
-    await tester.pump(const Duration(seconds: 1));
+    expect(reads, 1);
 
     app += 512 * 1024;
-    await tester.pump(const Duration(seconds: 1));
+    await tester.pump(const Duration(seconds: 5));
     await tester.pump();
     expect(reads, 2);
     expect(tester.hasRunningAnimations, isFalse);
 
     app = 100 * 1024 * 1024;
-    await tester.pump(const Duration(seconds: 2));
+    await tester.pump(const Duration(seconds: 5));
     await tester.pump();
     expect(reads, 3);
     expect(tester.hasRunningAnimations, isTrue);
@@ -197,7 +197,7 @@ void main() {
     tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.paused);
     requests.first.complete(const MemorySnapshot(app: 1));
     await tester.pump();
-    await tester.pump(const Duration(seconds: 2));
+    await tester.pump(const Duration(seconds: 6));
 
     expect(requests, hasLength(1));
 
@@ -235,7 +235,7 @@ void main() {
     expect(readCount, 1);
     expect(tester.takeException(), null);
 
-    await tester.pump(const Duration(seconds: 2));
+    await tester.pump(const Duration(seconds: 5));
     await tester.pump();
 
     expect(readCount, 2);
@@ -267,7 +267,7 @@ void main() {
 
     tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
     await tester.pumpWidget(buildApp(isPageActive: false));
-    await tester.pump(const Duration(seconds: 4));
+    await tester.pump(const Duration(seconds: 6));
 
     expect(readCount, 0);
 
@@ -276,13 +276,13 @@ void main() {
 
     expect(readCount, 1);
 
-    await tester.pump(const Duration(seconds: 2));
+    await tester.pump(const Duration(seconds: 5));
     await tester.pump();
 
     expect(readCount, 2);
 
     await tester.pumpWidget(buildApp(isPageActive: false));
-    await tester.pump(const Duration(seconds: 4));
+    await tester.pump(const Duration(seconds: 6));
 
     expect(readCount, 2);
 
@@ -404,7 +404,7 @@ void main() {
     await tester.pumpWidget(const SizedBox.shrink());
     await tester.pumpWidget(app());
     await tester.pump();
-    await tester.pump(const Duration(seconds: 2));
+    await tester.pump(const Duration(seconds: 5));
     await tester.pump();
 
     expect(tester.takeException(), isNull);
