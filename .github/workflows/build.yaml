@@ -149,6 +149,21 @@ jobs:
             plugins/rust_api/rust
           cache-directories: .dart_tool/hooks_runner
 
+      # windows-2022 Git Bash has no unzip; flutter-action's setup.sh needs it.
+      - name: Install unzip for Flutter setup (Windows)
+        if: matrix.platform == 'windows'
+        shell: pwsh
+        run: |
+          if (Get-Command unzip -ErrorAction SilentlyContinue) {
+            Write-Host "unzip already on PATH"
+            exit 0
+          }
+          choco install unzip -y --no-progress
+          $chocoBin = "C:\ProgramData\chocolatey\bin"
+          Add-Content $env:GITHUB_PATH $chocoBin
+          $env:Path = "$chocoBin;$env:Path"
+          Get-Command unzip | Format-List
+
       - name: Setup Flutter
         uses: subosito/flutter-action@v2
         with:
@@ -472,6 +487,21 @@ jobs:
       - name: Enable git long paths (Windows)
         if: startsWith(matrix.os, 'windows')
         run: git config --global core.longpaths true
+
+      # windows-2022 Git Bash has no unzip; flutter-action's setup.sh needs it.
+      - name: Install unzip for Flutter setup (Windows)
+        if: startsWith(matrix.os, 'windows')
+        shell: pwsh
+        run: |
+          if (Get-Command unzip -ErrorAction SilentlyContinue) {
+            Write-Host "unzip already on PATH"
+            exit 0
+          }
+          choco install unzip -y --no-progress
+          $chocoBin = "C:\ProgramData\chocolatey\bin"
+          Add-Content $env:GITHUB_PATH $chocoBin
+          $env:Path = "$chocoBin;$env:Path"
+          Get-Command unzip | Format-List
 
       # Stable publishes no Windows or Linux arm64 archive; master makes the action
       # clone the SDK at the pinned tag and let it fetch the host's own Dart SDK.
