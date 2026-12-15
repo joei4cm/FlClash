@@ -22,8 +22,14 @@ final class ReleaseVersion implements Comparable<ReleaseVersion> {
     r'^v?(\d+)\.(\d+)\.(\d+)(?:-([0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*))?(?:\+(\d+))?$',
   );
 
+  /// Production tags are `vX.Y.Z_abcdef`; compares and asset names use bare
+  /// `X.Y.Z` (same strip as [releaseVersionOfTag]).
+  static final _commitSuffix = RegExp(r'_[0-9a-fA-F]{6}$');
+
   static ReleaseVersion? tryParse(String tag) {
-    final match = _pattern.firstMatch(tag.trim());
+    final match = _pattern.firstMatch(
+      tag.trim().replaceFirst(_commitSuffix, ''),
+    );
     if (match == null) return null;
     return ReleaseVersion(
       int.parse(match[1]!),
