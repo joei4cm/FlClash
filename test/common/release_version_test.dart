@@ -66,6 +66,14 @@ void main() {
       expect(ReleaseVersion.tryParse(''), isNull);
     });
 
+    test('strips a production commit suffix before comparing', () {
+      expect(_v('v0.9.29_0d36a1').compareTo(_v('v0.9.29')), 0);
+      expect(_v('v0.9.29_0d36a1'), greaterThan(_v('v0.9.28_fa7dea')));
+      expect(_v('0.9.29_ABCDEF').toString(), 'v0.9.29');
+      expect(ReleaseVersion.tryParse('v0.9.29_0d36a'), isNull);
+      expect(ReleaseVersion.tryParse('v0.9.29_0d36a1z'), isNull);
+    });
+
     test('prints back the tag it was read from', () {
       for (final tag in ['v1.2.3', 'v1.2.3-pre.4', 'v1.2.3-rs.1+2']) {
         expect(_v(tag).toString(), tag);
@@ -111,6 +119,15 @@ void main() {
         installedReleaseVersion('1.2.0', builtTag: '').toString(),
         'v1.2.0',
       );
+    });
+
+    test('a production build with a commit-suffix tag is offered the next', () {
+      final installed = installedReleaseVersion(
+        '0.9.28',
+        builtTag: 'v0.9.28_fa7dea',
+      );
+      expect(installed.toString(), 'v0.9.28');
+      expect(_v('v0.9.29_0d36a1'), greaterThan(installed));
     });
 
     test('a prerelease install is offered its release and a rebuild', () {
