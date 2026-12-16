@@ -483,6 +483,26 @@ class DelayDataSource extends _$DelayDataSource with AutoDisposeNotifierMixin {
     value = _published = UnmodifiableMapView(delayMap);
   }
 
+  /// Drops rows for proxies that left the live set, which a profile switch or
+  /// subscription refresh otherwise keeps until the next full setup.
+  void pruneToNames(Set<String> names) {
+    if (state.isEmpty) {
+      return;
+    }
+    final delayMap = _ownedDelayMap();
+    var changed = false;
+    delayMap.removeWhere((_, byName) {
+      final before = byName.length;
+      byName.removeWhere((name, _) => !names.contains(name));
+      final emptied = byName.isEmpty;
+      changed |= emptied || byName.length != before;
+      return emptied;
+    });
+    if (changed) {
+      value = _published = UnmodifiableMapView(delayMap);
+    }
+  }
+
   DelayMap _ownedDelayMap() {
     final owned = _owned;
     if (owned != null && identical(state, _published)) {

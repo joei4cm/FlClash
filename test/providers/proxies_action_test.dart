@@ -222,6 +222,18 @@ void main() {
       );
     });
 
+    test('prunes delay rows for proxies that left the live groups', () async {
+      final container = buildContainer();
+      told(container, proxyListing);
+      container.read(delayDataSourceProvider.notifier)
+        ..setDelay(const Delay(name: 'HK-01', url: _testUrl, value: 40))
+        ..setDelay(const Delay(name: 'gone', url: _testUrl, value: 90));
+
+      await actionOf(container).updateGroups();
+
+      expect(container.read(delayDataSourceProvider)[_testUrl], {'HK-01': 40});
+    });
+
     test(
       'a restarted Core with no config yet leaves the groups shown',
       () async {
