@@ -1756,5 +1756,20 @@
   "geoIdentityOpenGeoMirrorShort": "Browser fingerprint alignment",
   "geoIdentityShowAdvanced": "Show advanced",
   "geoIdentityHideAdvanced": "Hide advanced",
-  "tapToRetry": "Tap to retry"
+  "tapToRetry": "Tap to retry",
+  "appRouting": "App routing",
+  "appRoutingDesc": "Send a local app or process through DIRECT, a group, or a node",
+  "appRoutingTip": "These rules use PROCESS-NAME matching and apply as global added rules on every profile except custom ones; a profile can turn them off under Control global added rules. The Core looks up a connection's process when a rule needs it. On Android, use Access control instead.",
+  "appRoutingEmpty": "No app routing rules yet",
+  "appRoutingEmptyDesc": "Add a process name (for example chrome.exe or Cursor) and choose DIRECT, REJECT, a group, or a node.",
+  "appRoutingRules": "Process rules",
+  "appRoutingAdd": "Add app route",
+  "appRoutingEdit": "Edit app route",
+  "appRoutingProcessName": "Process name",
+  "appRoutingProcessHint": "chrome.exe / Cursor / firefox",
+  "appRoutingPickProcess": "Pick running process",
+  "appRoutingPickProcessDesc": "Choose from processes currently running on this computer",
+  "appRoutingPickProcessTitle": "Running processes",
+  "appRoutingProcessLoadFailed": "Could not list processes",
+  "appRoutingNoProcesses": "No processes found"
 }

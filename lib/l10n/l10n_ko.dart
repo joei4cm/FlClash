@@ -5109,4 +5109,51 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get tapToRetry => '탭하여 다시 시도';
+
+  @override
+  String get appRouting => '앱 라우팅';
+
+  @override
+  String get appRoutingDesc => '로컬 앱/프로세스를 DIRECT, 그룹 또는 노드로 보냅니다';
+
+  @override
+  String get appRoutingTip =>
+      '이 규칙은 PROCESS-NAME 매칭을 사용하며 사용자 지정 프로필을 제외한 모든 프로필에 전역 추가 규칙으로 적용됩니다. 프로필은 \'전역 추가 규칙 관리\'에서 끌 수 있습니다. 코어는 규칙이 필요로 할 때 연결의 프로세스를 찾습니다. Android에서는 접근 제어를 사용하세요.';
+
+  @override
+  String get appRoutingEmpty => '앱 라우팅 규칙이 아직 없습니다';
+
+  @override
+  String get appRoutingEmptyDesc =>
+      '프로세스 이름(예: chrome.exe 또는 Cursor)을 추가하고 DIRECT, REJECT, 그룹 또는 노드를 선택하세요.';
+
+  @override
+  String get appRoutingRules => '프로세스 규칙';
+
+  @override
+  String get appRoutingAdd => '앱 라우트 추가';
+
+  @override
+  String get appRoutingEdit => '앱 라우트 편집';
+
+  @override
+  String get appRoutingProcessName => '프로세스 이름';
+
+  @override
+  String get appRoutingProcessHint => 'chrome.exe / Cursor / firefox';
+
+  @override
+  String get appRoutingPickProcess => '실행 중인 프로세스 선택';
+
+  @override
+  String get appRoutingPickProcessDesc => '이 컴퓨터에서 실행 중인 프로세스에서 선택';
+
+  @override
+  String get appRoutingPickProcessTitle => '실행 중인 프로세스';
+
+  @override
+  String get appRoutingProcessLoadFailed => '프로세스 목록을 가져올 수 없습니다';
+
+  @override
+  String get appRoutingNoProcesses => '프로세스를 찾을 수 없습니다';
 }

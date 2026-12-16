@@ -1545,5 +1545,20 @@
   "geoIdentityOpenGeoMirrorShort": "Browser fingerprint alignment",
   "geoIdentityShowAdvanced": "Show advanced",
   "geoIdentityHideAdvanced": "Hide advanced",
-  "tapToRetry": "Appuyer pour réessayer"
+  "tapToRetry": "Appuyer pour réessayer",
+  "appRouting": "Routage d’apps",
+  "appRoutingDesc": "Envoyer une app ou un processus local via DIRECT, un groupe ou un nœud",
+  "appRoutingTip": "Ces règles utilisent PROCESS-NAME et s’appliquent comme règles globales ajoutées sur tous les profils sauf les profils personnalisés ; un profil peut les désactiver via « Gérer les règles ajoutées globales ». Le Core recherche le processus d’une connexion quand une règle en a besoin. Sur Android, utilisez le contrôle d’accès.",
+  "appRoutingEmpty": "Aucune règle de routage d’apps",
+  "appRoutingEmptyDesc": "Ajoutez un nom de processus (par ex. chrome.exe ou Cursor) et choisissez DIRECT, REJECT, un groupe ou un nœud.",
+  "appRoutingRules": "Règles de processus",
+  "appRoutingAdd": "Ajouter un routage d’app",
+  "appRoutingEdit": "Modifier le routage d’app",
+  "appRoutingProcessName": "Nom du processus",
+  "appRoutingProcessHint": "chrome.exe / Cursor / firefox",
+  "appRoutingPickProcess": "Choisir un processus en cours",
+  "appRoutingPickProcessDesc": "Choisir parmi les processus en cours sur cet ordinateur",
+  "appRoutingPickProcessTitle": "Processus en cours",
+  "appRoutingProcessLoadFailed": "Impossible de lister les processus",
+  "appRoutingNoProcesses": "Aucun processus trouvé"
 }
