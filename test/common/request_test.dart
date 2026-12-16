@@ -316,22 +316,19 @@ void main() {
       expect(release['body'], 'rs 3');
     });
 
-    test(
-      'pre looks past a full page with no rs release on it',
-      () async {
-        final request = Request()
-          ..dio.httpClientAdapter = _PageAdapter({
-            '1': () =>
-                json([for (var i = 1; i <= 100; i++) listed('v1.3.0-pre.$i')]),
-            '2': () => json([listed('v1.3.0-rs.2')]),
-          });
+    test('pre looks past a full page with no rs release on it', () async {
+      final request = Request()
+        ..dio.httpClientAdapter = _PageAdapter({
+          '1': () =>
+              json([for (var i = 1; i <= 100; i++) listed('v1.3.0-pre.$i')]),
+          '2': () => json([listed('v1.3.0-rs.2')]),
+        });
 
-        expect(
-          (await request.newestRelease(UpdateChannel.pre))['tag_name'],
-          'v1.3.0-rs.2',
-        );
-      },
-    );
+      expect(
+        (await request.newestRelease(UpdateChannel.pre))['tag_name'],
+        'v1.3.0-rs.2',
+      );
+    });
 
     test('pre skips a release still uploading its files', () async {
       final request = requestAnswering({
@@ -418,10 +415,8 @@ void main() {
       () async {
         final request = requestAnswering({
           api: () => json({'message': 'rate limited'}, 403),
-          feed: () => ResponseBody.fromString(
-            feedOf([...unnamed, 'v1.2.0-rs.2']),
-            200,
-          ),
+          feed: () =>
+              ResponseBody.fromString(feedOf([...unnamed, 'v1.2.0-rs.2']), 200),
           published('v1.2.0-rs.2'): redirect,
         });
 

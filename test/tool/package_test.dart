@@ -224,10 +224,7 @@ hooks:
 
   test('detects the rs line from concord_dir in build_config', () {
     expect(detectReleaseLine('.'), ReleaseLine.rs);
-    expect(
-      releaseLineOf('concord_dir: concord\n'),
-      ReleaseLine.rs,
-    );
+    expect(releaseLineOf('concord_dir: concord\n'), ReleaseLine.rs);
     expect(releaseLineOf('core_dir: core\n'), ReleaseLine.dev);
   });
 
