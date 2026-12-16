@@ -5313,4 +5313,54 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get tapToRetry => 'Appuyer pour réessayer';
+
+  @override
+  String get appRouting => 'Routage d’apps';
+
+  @override
+  String get appRoutingDesc =>
+      'Envoyer une app ou un processus local via DIRECT, un groupe ou un nœud';
+
+  @override
+  String get appRoutingTip =>
+      'Ces règles utilisent PROCESS-NAME et s’appliquent comme règles globales ajoutées sur tous les profils sauf les profils personnalisés ; un profil peut les désactiver via « Gérer les règles ajoutées globales ». Le Core recherche le processus d’une connexion quand une règle en a besoin. Sur Android, utilisez le contrôle d’accès.';
+
+  @override
+  String get appRoutingEmpty => 'Aucune règle de routage d’apps';
+
+  @override
+  String get appRoutingEmptyDesc =>
+      'Ajoutez un nom de processus (par ex. chrome.exe ou Cursor) et choisissez DIRECT, REJECT, un groupe ou un nœud.';
+
+  @override
+  String get appRoutingRules => 'Règles de processus';
+
+  @override
+  String get appRoutingAdd => 'Ajouter un routage d’app';
+
+  @override
+  String get appRoutingEdit => 'Modifier le routage d’app';
+
+  @override
+  String get appRoutingProcessName => 'Nom du processus';
+
+  @override
+  String get appRoutingProcessHint => 'chrome.exe / Cursor / firefox';
+
+  @override
+  String get appRoutingPickProcess => 'Choisir un processus en cours';
+
+  @override
+  String get appRoutingPickProcessDesc =>
+      'Choisir parmi les processus en cours sur cet ordinateur';
+
+  @override
+  String get appRoutingPickProcessTitle => 'Processus en cours';
+
+  @override
+  String get appRoutingProcessLoadFailed =>
+      'Impossible de lister les processus';
+
+  @override
+  String get appRoutingNoProcesses => 'Aucun processus trouvé';
 }
