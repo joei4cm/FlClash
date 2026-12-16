@@ -344,6 +344,10 @@ abstract class AppSettingProps with _$AppSettingProps {
     @Default({}) Map<String, Map<String, double>> tableColumnWidths,
     @Default(UsagePeriod.day) UsagePeriod usagePeriod,
     @Default(RequestsViewProps()) RequestsViewProps requestsView,
+    @Default(false) bool autoSelectStickyGeo,
+
+    /// Preferred region per auto group. Keys: `$profileId::$groupName`.
+    @Default({}) Map<String, String> autoSelectStickyGeoByGroup,
 
     /// Per-profile strategy-lane policies. Keys: `$profileId::$laneId`.
     @Default({}) Map<String, String> strategyLanePolicies,
