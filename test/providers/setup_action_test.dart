@@ -4711,8 +4711,12 @@ void main() {
 
       test('a grant that joins a running restart waits for its end and is '
           'taken back when it is superseded', () async {
+        final asked = Completer<void>();
         final setupAction = _ScriptedGrantSetupAction([
-          () async => AuthorizeCode.success,
+          () async {
+            asked.complete();
+            return AuthorizeCode.success;
+          },
         ]);
         final coreAction = _StubLifecycleCoreAction()
           ..outcome = CoreLifecycleOutcome.superseded;
@@ -4726,7 +4730,9 @@ void main() {
         final applied = setupAction
             .applyProfile(force: true)
             .whenComplete(() => settled = true);
+        await asked.future;
         await pumpEventQueue();
+        expect(authorization(scoped), isA<TunGrant>());
         expect(settled, isFalse);
         restartGate.complete();
 
