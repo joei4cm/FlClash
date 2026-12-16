@@ -5304,4 +5304,24 @@ class AppLocalizationsEn extends AppLocalizations {
   String autoGroupRegionNodes(String region, int count) {
     return '$region · $count';
   }
+
+  @override
+  String get enableAutoSelect => 'Create fallback auto group';
+
+  @override
+  String get enableAutoSelectCreateTip =>
+      'Most subscriptions already include url-test/fallback. None was found here—create a simple “FlClash Auto” fallback group? It replaces the profile’s strategy groups with Auto + PROXY (nodes stay via include-all-proxies).';
+
+  @override
+  String get enableAutoSelectFailed => 'Failed to create fallback auto group';
+
+  @override
+  String enableAutoSelectRestored(Object group) {
+    return 'Auto select restored for $group';
+  }
+
+  @override
+  String enableAutoSelectCreated(Object group) {
+    return 'Created fallback auto group $group. Select it under Proxies if needed.';
+  }
 }

@@ -5061,4 +5061,24 @@ class AppLocalizationsJa extends AppLocalizations {
   String autoGroupRegionNodes(String region, int count) {
     return '$region · $count';
   }
+
+  @override
+  String get enableAutoSelect => '予備の自動グループを作成';
+
+  @override
+  String get enableAutoSelectCreateTip =>
+      '多くのサブスクは既に url-test/fallback を含みます。見つからない場合のみ「FlClash Auto」予備グループを作成しますか？プロファイルの戦略グループを Auto + PROXY に置き換えます（ノードは include-all-proxies で保持）。';
+
+  @override
+  String get enableAutoSelectFailed => '予備の自動グループの作成に失敗しました';
+
+  @override
+  String enableAutoSelectRestored(Object group) {
+    return '$group の自動選択を復元しました';
+  }
+
+  @override
+  String enableAutoSelectCreated(Object group) {
+    return '予備の自動グループ $group を作成しました。必要ならプロキシで選択してください。';
+  }
 }

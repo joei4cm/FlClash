@@ -5358,4 +5358,25 @@ class AppLocalizationsFr extends AppLocalizations {
   String autoGroupRegionNodes(String region, int count) {
     return '$region · $count';
   }
+
+  @override
+  String get enableAutoSelect => 'Créer un groupe auto de secours';
+
+  @override
+  String get enableAutoSelectCreateTip =>
+      'La plupart des abonnements incluent déjà url-test/fallback. Aucun n’a été trouvé ici — créer un groupe de secours « FlClash Auto » ? Il remplace les groupes de stratégie du profil par Auto + PROXY (les nœuds restent via include-all-proxies).';
+
+  @override
+  String get enableAutoSelectFailed =>
+      'Échec de la création du groupe auto de secours';
+
+  @override
+  String enableAutoSelectRestored(Object group) {
+    return 'Sélection auto rétablie pour $group';
+  }
+
+  @override
+  String enableAutoSelectCreated(Object group) {
+    return 'Groupe auto de secours $group créé. Sélectionnez-le dans Proxies si besoin.';
+  }
 }

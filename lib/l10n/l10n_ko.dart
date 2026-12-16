@@ -5154,4 +5154,24 @@ class AppLocalizationsKo extends AppLocalizations {
   String autoGroupRegionNodes(String region, int count) {
     return '$region · $count';
   }
+
+  @override
+  String get enableAutoSelect => '대체 자동 그룹 만들기';
+
+  @override
+  String get enableAutoSelectCreateTip =>
+      '대부분의 구독에는 이미 url-test/fallback이 있습니다. 여기서는 찾지 못했습니다. 간단한 “FlClash Auto” 대체 그룹을 만들까요? 프로필의 전략 그룹을 Auto + PROXY로 교체합니다(노드는 include-all-proxies로 유지).';
+
+  @override
+  String get enableAutoSelectFailed => '대체 자동 그룹을 만들지 못했습니다';
+
+  @override
+  String enableAutoSelectRestored(Object group) {
+    return '$group의 자동 선택을 복원했습니다';
+  }
+
+  @override
+  String enableAutoSelectCreated(Object group) {
+    return '대체 자동 그룹 $group을(를) 만들었습니다. 필요하면 프록시에서 선택하세요.';
+  }
 }

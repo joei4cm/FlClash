@@ -9245,6 +9245,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{region} · {count}'**
   String autoGroupRegionNodes(String region, int count);
+
+  /// No description provided for @enableAutoSelect.
+  ///
+  /// In en, this message translates to:
+  /// **'Create fallback auto group'**
+  String get enableAutoSelect;
+
+  /// No description provided for @enableAutoSelectCreateTip.
+  ///
+  /// In en, this message translates to:
+  /// **'Most subscriptions already include url-test/fallback. None was found here—create a simple “FlClash Auto” fallback group? It replaces the profile’s strategy groups with Auto + PROXY (nodes stay via include-all-proxies).'**
+  String get enableAutoSelectCreateTip;
+
+  /// No description provided for @enableAutoSelectFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Failed to create fallback auto group'**
+  String get enableAutoSelectFailed;
+
+  /// No description provided for @enableAutoSelectRestored.
+  ///
+  /// In en, this message translates to:
+  /// **'Auto select restored for {group}'**
+  String enableAutoSelectRestored(Object group);
+
+  /// No description provided for @enableAutoSelectCreated.
+  ///
+  /// In en, this message translates to:
+  /// **'Created fallback auto group {group}. Select it under Proxies if needed.'**
+  String enableAutoSelectCreated(Object group);
 }
 
 class _AppLocalizationsDelegate

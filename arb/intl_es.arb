@@ -1556,5 +1556,10 @@
   "autoGroupStickyRegion": "Región preferida: {region}",
   "autoGroupPickRegion": "Cambiar por región",
   "autoGroupTestingRegion": "Probando {region}…",
-  "autoGroupRegionNodes": "{region} · {count}"
+  "autoGroupRegionNodes": "{region} · {count}",
+  "enableAutoSelect": "Crear grupo automático de respaldo",
+  "enableAutoSelectCreateTip": "La mayoría de las suscripciones ya incluyen url-test/fallback. Aquí no se encontró ninguno: ¿crear un grupo de respaldo “FlClash Auto”? Sustituye los grupos de estrategia del perfil por Auto + PROXY (los nodos se mantienen con include-all-proxies).",
+  "enableAutoSelectFailed": "No se pudo crear el grupo automático de respaldo",
+  "enableAutoSelectRestored": "Selección automática restaurada para {group}",
+  "enableAutoSelectCreated": "Grupo automático de respaldo {group} creado. Selecciónalo en Proxies si hace falta."
 }

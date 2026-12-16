@@ -5009,4 +5009,24 @@ class AppLocalizationsZh extends AppLocalizations {
   String autoGroupRegionNodes(String region, int count) {
     return '$region · $count';
   }
+
+  @override
+  String get enableAutoSelect => '创建备用自动组';
+
+  @override
+  String get enableAutoSelectCreateTip =>
+      '多数机场订阅已自带 url-test/fallback。当前配置未发现这类策略组——是否创建简单的 “FlClash Auto” 备用自动组？这会把配置中的策略组替换为 Auto + PROXY（节点仍通过 include-all-proxies 保留）。';
+
+  @override
+  String get enableAutoSelectFailed => '创建备用自动组失败';
+
+  @override
+  String enableAutoSelectRestored(Object group) {
+    return '已恢复 $group 的自动选优';
+  }
+
+  @override
+  String enableAutoSelectCreated(Object group) {
+    return '已创建备用自动组 $group。如需可在代理页选中它。';
+  }
 }

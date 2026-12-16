@@ -5312,4 +5312,24 @@ class AppLocalizationsRu extends AppLocalizations {
   String autoGroupRegionNodes(String region, int count) {
     return '$region · $count';
   }
+
+  @override
+  String get enableAutoSelect => 'Создать запасную автогруппу';
+
+  @override
+  String get enableAutoSelectCreateTip =>
+      'В большинстве подписок уже есть url-test/fallback. Здесь не найдено — создать простую запасную группу «FlClash Auto»? Группы стратегий профиля будут заменены на Auto + PROXY (узлы сохраняются через include-all-proxies).';
+
+  @override
+  String get enableAutoSelectFailed => 'Не удалось создать запасную автогруппу';
+
+  @override
+  String enableAutoSelectRestored(Object group) {
+    return 'Автовыбор восстановлен для $group';
+  }
+
+  @override
+  String enableAutoSelectCreated(Object group) {
+    return 'Создана запасная автогруппа $group. При необходимости выберите её в Proxies.';
+  }
 }

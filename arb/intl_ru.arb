@@ -1556,5 +1556,10 @@
   "autoGroupStickyRegion": "Предпочтительный регион: {region}",
   "autoGroupPickRegion": "Переключить по региону",
   "autoGroupTestingRegion": "Проверка {region}…",
-  "autoGroupRegionNodes": "{region} · {count}"
+  "autoGroupRegionNodes": "{region} · {count}",
+  "enableAutoSelect": "Создать запасную автогруппу",
+  "enableAutoSelectCreateTip": "В большинстве подписок уже есть url-test/fallback. Здесь не найдено — создать простую запасную группу «FlClash Auto»? Группы стратегий профиля будут заменены на Auto + PROXY (узлы сохраняются через include-all-proxies).",
+  "enableAutoSelectFailed": "Не удалось создать запасную автогруппу",
+  "enableAutoSelectRestored": "Автовыбор восстановлен для {group}",
+  "enableAutoSelectCreated": "Создана запасная автогруппа {group}. При необходимости выберите её в Proxies."
 }
