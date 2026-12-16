@@ -40,7 +40,7 @@ class _SetupProfileBuilder {
           }
         : profileBase?.base.config ??
               (profileId == null ? {} : await core.readConfig(profileId));
-    final proxyGroups = isCustom ? setupState.proxyGroups : <ProxyGroup>[];
+    final proxyGroups = setupState.proxyGroups;
     final rules = isCustom ? setupState.rules : <Rule>[];
     var ignoredInbounds = 0;
     if (setupState.profileType == ProfileType.url) {

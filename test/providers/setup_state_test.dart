@@ -1,3 +1,4 @@
+import 'package:fl_clash/common/constant.dart';
 import 'package:fl_clash/database/database.dart' as db;
 import 'package:fl_clash/enum/enum.dart';
 import 'package:fl_clash/models/models.dart';
@@ -79,6 +80,50 @@ void main() {
     final state = await container.read(setupStateProvider(profile.id).future);
 
     expect(state.trustInbounds, isTrue);
+  });
+
+  testWidgets('a subscription setup carries only its fallback auto groups', (
+    tester,
+  ) async {
+    const profile = Profile(
+      id: 1,
+      type: ProfileType.url,
+      url: 'https://example.com/sub',
+      autoUpdateDuration: Duration.zero,
+    );
+    await testDatabase.profilesDao.putAll([profile.toCompanion()]);
+    for (final (index, name) in [
+      flClashAutoGroupName,
+      flClashProxyGroupName,
+      'Stray',
+    ].indexed) {
+      await testDatabase.proxyGroups.put(
+        ProxyGroup(
+          id: 20 + index,
+          name: name,
+          type: GroupType.Selector,
+        ).toCompanion(profile.id),
+      );
+    }
+    final container = ProviderContainer(
+      overrides: [
+        profilesProvider.overrideWith(() => TestProfiles([profile])),
+      ],
+    );
+    addTearDown(container.dispose);
+    await tester.pumpWidget(
+      UncontrolledProviderScope(
+        container: container,
+        child: const SizedBox.shrink(),
+      ),
+    );
+
+    final state = await container.read(setupStateProvider(profile.id).future);
+
+    expect(state.proxyGroups.map((group) => group.name), [
+      flClashAutoGroupName,
+      flClashProxyGroupName,
+    ]);
   });
 
   testWidgets('a custom setup leaves the extension out but keeps its exits', (
