@@ -9179,6 +9179,72 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Tap to retry'**
   String get tapToRetry;
+
+  /// No description provided for @restoreAutoSelect.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore auto'**
+  String get restoreAutoSelect;
+
+  /// No description provided for @groupTypeUrlTest.
+  ///
+  /// In en, this message translates to:
+  /// **'URLTest'**
+  String get groupTypeUrlTest;
+
+  /// No description provided for @groupTypeFallback.
+  ///
+  /// In en, this message translates to:
+  /// **'Fallback'**
+  String get groupTypeFallback;
+
+  /// No description provided for @groupTypeSmart.
+  ///
+  /// In en, this message translates to:
+  /// **'Smart'**
+  String get groupTypeSmart;
+
+  /// No description provided for @autoGroupTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Auto · {type}'**
+  String autoGroupTitle(Object type);
+
+  /// No description provided for @autoGroupCurrent.
+  ///
+  /// In en, this message translates to:
+  /// **'Current node: {node}'**
+  String autoGroupCurrent(Object node);
+
+  /// No description provided for @autoGroupOverride.
+  ///
+  /// In en, this message translates to:
+  /// **'Manual override: {node}'**
+  String autoGroupOverride(Object node);
+
+  /// No description provided for @autoGroupStickyRegion.
+  ///
+  /// In en, this message translates to:
+  /// **'Preferred region: {region}'**
+  String autoGroupStickyRegion(Object region);
+
+  /// No description provided for @autoGroupPickRegion.
+  ///
+  /// In en, this message translates to:
+  /// **'Switch by region'**
+  String get autoGroupPickRegion;
+
+  /// No description provided for @autoGroupTestingRegion.
+  ///
+  /// In en, this message translates to:
+  /// **'Testing {region}…'**
+  String autoGroupTestingRegion(Object region);
+
+  /// No description provided for @autoGroupRegionNodes.
+  ///
+  /// In en, this message translates to:
+  /// **'{region} · {count}'**
+  String autoGroupRegionNodes(String region, int count);
 }
 
 class _AppLocalizationsDelegate

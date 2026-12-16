@@ -5267,4 +5267,49 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get tapToRetry => 'Нажмите, чтобы повторить';
+
+  @override
+  String get restoreAutoSelect => 'Вернуть авто';
+
+  @override
+  String get groupTypeUrlTest => 'URLTest';
+
+  @override
+  String get groupTypeFallback => 'Fallback';
+
+  @override
+  String get groupTypeSmart => 'Умный';
+
+  @override
+  String autoGroupTitle(Object type) {
+    return 'Авто · $type';
+  }
+
+  @override
+  String autoGroupCurrent(Object node) {
+    return 'Текущий узел: $node';
+  }
+
+  @override
+  String autoGroupOverride(Object node) {
+    return 'Ручной выбор: $node';
+  }
+
+  @override
+  String autoGroupStickyRegion(Object region) {
+    return 'Предпочтительный регион: $region';
+  }
+
+  @override
+  String get autoGroupPickRegion => 'Переключить по региону';
+
+  @override
+  String autoGroupTestingRegion(Object region) {
+    return 'Проверка $region…';
+  }
+
+  @override
+  String autoGroupRegionNodes(String region, int count) {
+    return '$region · $count';
+  }
 }

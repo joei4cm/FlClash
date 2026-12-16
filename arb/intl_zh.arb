@@ -1545,5 +1545,16 @@
   "geoIdentityOpenGeoMirrorShort": "浏览器指纹对齐",
   "geoIdentityShowAdvanced": "显示高级选项",
   "geoIdentityHideAdvanced": "隐藏高级选项",
-  "tapToRetry": "点按重试"
+  "tapToRetry": "点按重试",
+  "restoreAutoSelect": "恢复自动",
+  "groupTypeUrlTest": "自动测速",
+  "groupTypeFallback": "故障转移",
+  "groupTypeSmart": "智能",
+  "autoGroupTitle": "自动 · {type}",
+  "autoGroupCurrent": "当前节点：{node}",
+  "autoGroupOverride": "手动覆盖：{node}",
+  "autoGroupStickyRegion": "优选地区：{region}",
+  "autoGroupPickRegion": "按地区切换",
+  "autoGroupTestingRegion": "正在测试 {region}…",
+  "autoGroupRegionNodes": "{region} · {count}"
 }

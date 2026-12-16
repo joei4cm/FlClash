@@ -1545,5 +1545,16 @@
   "geoIdentityOpenGeoMirrorShort": "Browser fingerprint alignment",
   "geoIdentityShowAdvanced": "Show advanced",
   "geoIdentityHideAdvanced": "Hide advanced",
-  "tapToRetry": "탭하여 다시 시도"
+  "tapToRetry": "탭하여 다시 시도",
+  "restoreAutoSelect": "자동으로 복원",
+  "groupTypeUrlTest": "URLTest",
+  "groupTypeFallback": "Fallback",
+  "groupTypeSmart": "스마트",
+  "autoGroupTitle": "자동 · {type}",
+  "autoGroupCurrent": "현재 노드: {node}",
+  "autoGroupOverride": "수동 선택: {node}",
+  "autoGroupStickyRegion": "선호 지역: {region}",
+  "autoGroupPickRegion": "지역으로 전환",
+  "autoGroupTestingRegion": "{region} 테스트 중…",
+  "autoGroupRegionNodes": "{region} · {count}"
 }

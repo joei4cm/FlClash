@@ -4964,4 +4964,49 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get tapToRetry => '点按重试';
+
+  @override
+  String get restoreAutoSelect => '恢复自动';
+
+  @override
+  String get groupTypeUrlTest => '自动测速';
+
+  @override
+  String get groupTypeFallback => '故障转移';
+
+  @override
+  String get groupTypeSmart => '智能';
+
+  @override
+  String autoGroupTitle(Object type) {
+    return '自动 · $type';
+  }
+
+  @override
+  String autoGroupCurrent(Object node) {
+    return '当前节点：$node';
+  }
+
+  @override
+  String autoGroupOverride(Object node) {
+    return '手动覆盖：$node';
+  }
+
+  @override
+  String autoGroupStickyRegion(Object region) {
+    return '优选地区：$region';
+  }
+
+  @override
+  String get autoGroupPickRegion => '按地区切换';
+
+  @override
+  String autoGroupTestingRegion(Object region) {
+    return '正在测试 $region…';
+  }
+
+  @override
+  String autoGroupRegionNodes(String region, int count) {
+    return '$region · $count';
+  }
 }

@@ -1545,5 +1545,16 @@
   "geoIdentityOpenGeoMirrorShort": "ブラウザ指紋の整合",
   "geoIdentityShowAdvanced": "詳細を表示",
   "geoIdentityHideAdvanced": "詳細を隠す",
-  "tapToRetry": "タップして再試行"
+  "tapToRetry": "タップして再試行",
+  "restoreAutoSelect": "自動に戻す",
+  "groupTypeUrlTest": "URLTest",
+  "groupTypeFallback": "Fallback",
+  "groupTypeSmart": "スマート",
+  "autoGroupTitle": "自動 · {type}",
+  "autoGroupCurrent": "現在のノード：{node}",
+  "autoGroupOverride": "手動上書き：{node}",
+  "autoGroupStickyRegion": "優先地域：{region}",
+  "autoGroupPickRegion": "地域で切り替え",
+  "autoGroupTestingRegion": "{region} をテスト中…",
+  "autoGroupRegionNodes": "{region} · {count}"
 }

@@ -1545,5 +1545,16 @@
   "geoIdentityOpenGeoMirrorShort": "Выравнивание отпечатка браузера",
   "geoIdentityShowAdvanced": "Показать дополнительно",
   "geoIdentityHideAdvanced": "Скрыть дополнительно",
-  "tapToRetry": "Нажмите, чтобы повторить"
+  "tapToRetry": "Нажмите, чтобы повторить",
+  "restoreAutoSelect": "Вернуть авто",
+  "groupTypeUrlTest": "URLTest",
+  "groupTypeFallback": "Fallback",
+  "groupTypeSmart": "Умный",
+  "autoGroupTitle": "Авто · {type}",
+  "autoGroupCurrent": "Текущий узел: {node}",
+  "autoGroupOverride": "Ручной выбор: {node}",
+  "autoGroupStickyRegion": "Предпочтительный регион: {region}",
+  "autoGroupPickRegion": "Переключить по региону",
+  "autoGroupTestingRegion": "Проверка {region}…",
+  "autoGroupRegionNodes": "{region} · {count}"
 }

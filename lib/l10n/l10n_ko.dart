@@ -5109,4 +5109,49 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get tapToRetry => '탭하여 다시 시도';
+
+  @override
+  String get restoreAutoSelect => '자동으로 복원';
+
+  @override
+  String get groupTypeUrlTest => 'URLTest';
+
+  @override
+  String get groupTypeFallback => 'Fallback';
+
+  @override
+  String get groupTypeSmart => '스마트';
+
+  @override
+  String autoGroupTitle(Object type) {
+    return '자동 · $type';
+  }
+
+  @override
+  String autoGroupCurrent(Object node) {
+    return '현재 노드: $node';
+  }
+
+  @override
+  String autoGroupOverride(Object node) {
+    return '수동 선택: $node';
+  }
+
+  @override
+  String autoGroupStickyRegion(Object region) {
+    return '선호 지역: $region';
+  }
+
+  @override
+  String get autoGroupPickRegion => '지역으로 전환';
+
+  @override
+  String autoGroupTestingRegion(Object region) {
+    return '$region 테스트 중…';
+  }
+
+  @override
+  String autoGroupRegionNodes(String region, int count) {
+    return '$region · $count';
+  }
 }

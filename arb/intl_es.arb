@@ -1545,5 +1545,16 @@
   "geoIdentityOpenGeoMirrorShort": "Browser fingerprint alignment",
   "geoIdentityShowAdvanced": "Show advanced",
   "geoIdentityHideAdvanced": "Hide advanced",
-  "tapToRetry": "Toca para reintentar"
+  "tapToRetry": "Toca para reintentar",
+  "restoreAutoSelect": "Restaurar automático",
+  "groupTypeUrlTest": "URLTest",
+  "groupTypeFallback": "Fallback",
+  "groupTypeSmart": "Inteligente",
+  "autoGroupTitle": "Auto · {type}",
+  "autoGroupCurrent": "Nodo actual: {node}",
+  "autoGroupOverride": "Selección manual: {node}",
+  "autoGroupStickyRegion": "Región preferida: {region}",
+  "autoGroupPickRegion": "Cambiar por región",
+  "autoGroupTestingRegion": "Probando {region}…",
+  "autoGroupRegionNodes": "{region} · {count}"
 }

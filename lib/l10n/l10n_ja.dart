@@ -5016,4 +5016,49 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get tapToRetry => 'タップして再試行';
+
+  @override
+  String get restoreAutoSelect => '自動に戻す';
+
+  @override
+  String get groupTypeUrlTest => 'URLTest';
+
+  @override
+  String get groupTypeFallback => 'Fallback';
+
+  @override
+  String get groupTypeSmart => 'スマート';
+
+  @override
+  String autoGroupTitle(Object type) {
+    return '自動 · $type';
+  }
+
+  @override
+  String autoGroupCurrent(Object node) {
+    return '現在のノード：$node';
+  }
+
+  @override
+  String autoGroupOverride(Object node) {
+    return '手動上書き：$node';
+  }
+
+  @override
+  String autoGroupStickyRegion(Object region) {
+    return '優先地域：$region';
+  }
+
+  @override
+  String get autoGroupPickRegion => '地域で切り替え';
+
+  @override
+  String autoGroupTestingRegion(Object region) {
+    return '$region をテスト中…';
+  }
+
+  @override
+  String autoGroupRegionNodes(String region, int count) {
+    return '$region · $count';
+  }
 }

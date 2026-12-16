@@ -5312,4 +5312,49 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get tapToRetry => 'Toca para reintentar';
+
+  @override
+  String get restoreAutoSelect => 'Restaurar automático';
+
+  @override
+  String get groupTypeUrlTest => 'URLTest';
+
+  @override
+  String get groupTypeFallback => 'Fallback';
+
+  @override
+  String get groupTypeSmart => 'Inteligente';
+
+  @override
+  String autoGroupTitle(Object type) {
+    return 'Auto · $type';
+  }
+
+  @override
+  String autoGroupCurrent(Object node) {
+    return 'Nodo actual: $node';
+  }
+
+  @override
+  String autoGroupOverride(Object node) {
+    return 'Selección manual: $node';
+  }
+
+  @override
+  String autoGroupStickyRegion(Object region) {
+    return 'Región preferida: $region';
+  }
+
+  @override
+  String get autoGroupPickRegion => 'Cambiar por región';
+
+  @override
+  String autoGroupTestingRegion(Object region) {
+    return 'Probando $region…';
+  }
+
+  @override
+  String autoGroupRegionNodes(String region, int count) {
+    return '$region · $count';
+  }
 }
