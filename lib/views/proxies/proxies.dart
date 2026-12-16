@@ -132,17 +132,23 @@ class _ProxiesViewState extends ConsumerState<ProxiesView> {
       return;
     }
     final result = await enableAutoSelectWithContainer(ref);
-    final message = switch (result.message) {
-      'no_profile' => appLocalizations.nullProfileDesc,
-      'create_failed' => appLocalizations.enableAutoSelectFailed,
-      _ when result.enabledExisting =>
-        appLocalizations.enableAutoSelectRestored(result.groupName ?? ''),
-      _ when result.createdGroups => appLocalizations.enableAutoSelectCreated(
+    final message = _autoSelectMessage(result);
+    dialogs.showBanner(message);
+  }
+
+  String _autoSelectMessage(AutoSelectResult result) {
+    final l10n = context.appLocalizations;
+    return switch (result.message) {
+      'no_profile' => l10n.nullProfileDesc,
+      'create_failed' => l10n.enableAutoSelectFailed,
+      _ when result.enabledExisting => l10n.enableAutoSelectRestored(
         result.groupName ?? '',
       ),
-      _ => appLocalizations.enableAutoSelectFailed,
+      _ when result.createdGroups => l10n.enableAutoSelectCreated(
+        result.groupName ?? '',
+      ),
+      _ => l10n.enableAutoSelectFailed,
     };
-    dialogs.showBanner(message);
   }
 
   IconButtonData? _buildPrimaryAction() {
