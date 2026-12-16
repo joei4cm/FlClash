@@ -1,5 +1,11 @@
 # Changelog
 
+## v0.9.30 (2026-12-16)
+
+**Bug Fixes**
+
+- **update** Parse production tags with commit suffix (7b5bb51)
+
 ## v0.9.29 (2026-12-13)
 
 **Features**

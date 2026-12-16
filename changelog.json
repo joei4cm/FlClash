@@ -2,6 +2,77 @@
   "schemaVersion": 2,
   "versions": [
     {
+      "version": "0.9.30",
+      "tag": "v0.9.30",
+      "date": "2026-12-16",
+      "prerelease": false,
+      "groups": [
+        {
+          "type": "fix",
+          "entries": [
+            {
+              "id": "7b5bb51",
+              "scope": "update",
+              "text": "Parse production tags with commit suffix"
+            }
+          ]
+        }
+      ],
+      "omit": [
+        "0541913",
+        "076feeb",
+        "07c0e77",
+        "0ad9f38",
+        "0f92432",
+        "1688685",
+        "18c18c7",
+        "28ed728",
+        "2a5a42c",
+        "2d5e008",
+        "3172d8b",
+        "364ae42",
+        "3e41a9e",
+        "43a657b",
+        "46cf7ff",
+        "52b975f",
+        "53c5664",
+        "567fb62",
+        "592302d",
+        "5981a0b",
+        "5e565b1",
+        "63066ac",
+        "63aaf6d",
+        "656c064",
+        "75369ce",
+        "7d5db7e",
+        "7efb285",
+        "8d271bd",
+        "96197b5",
+        "989e6f9",
+        "9a9fe5c",
+        "b2e3550",
+        "b866879",
+        "b8b050a",
+        "b8f84b3",
+        "bb47f2c",
+        "bdb848d",
+        "c53ad89",
+        "c6c2988",
+        "cee2ca0",
+        "d537806",
+        "d540b40",
+        "d78c066",
+        "dc144ab",
+        "df34734",
+        "e67197b",
+        "e893d08",
+        "ec3c89e",
+        "f3c213b",
+        "f94c2fb",
+        "fbceba6"
+      ]
+    },
+    {
       "version": "0.9.29",
       "tag": "v0.9.29",
       "date": "2026-12-13",
