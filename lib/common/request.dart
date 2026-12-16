@@ -123,10 +123,12 @@ class Request {
   }
 
   Future<Map<String, dynamic>> newestRelease(UpdateChannel channel) {
-    return switch (channel) {
-      UpdateChannel.stable => latestRelease(),
-      UpdateChannel.pre => newestOfAllReleases(),
-    };
+    // GitHub `/releases/latest` skips prereleases, so an rs-line stable channel
+    // (tags like `vX.Y.Z-rs.N`) must read the list/feed like pre does.
+    if (channel == UpdateChannel.stable && appReleaseLine == ReleaseLine.dev) {
+      return latestRelease();
+    }
+    return newestOfAllReleases();
   }
 
   /// `releases/latest` never names a prerelease, so this reads the list. The
@@ -157,7 +159,7 @@ class Request {
           break;
         }
       }
-      throw const FormatException('No release in the list');
+      throw FormatException('No ${appReleaseLine.name} release in the list');
     } on DioException catch (error) {
       commonPrint.log(
         'release list API failed: ${compactError(error)}',
@@ -171,11 +173,11 @@ class Request {
     for (final tag in _candidates(releaseTagsOfFeed(response.data ?? ''))) {
       if (await _hasChecksums(tag)) return {'tag_name': tag};
     }
-    throw const FormatException('No release in the feed');
+    throw FormatException('No ${appReleaseLine.name} release in the feed');
   }
 
   Iterable<String> _candidates(Iterable<String> tags) =>
-      releaseTagsNewestFirst(tags).where(namesReleaseFiles);
+      releaseTagsNewestFirst(tags, appReleaseLine).where(namesReleaseFiles);
 
   bool _namesChecksums(List<dynamic> assets, String tag) {
     final name = updateChecksumsName(tag);

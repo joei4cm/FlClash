@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-repo="${SITE_REPOSITORY:-concord-net/FlClash}"
+repo="${SITE_REPOSITORY:-joei4cm/FlClash}"
 root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 out="${1:-$root/build/site}"
 
@@ -16,17 +16,22 @@ cp -R "$root/site/." "$out/"
 cp "$root/snapshots/preview.png" "$root/snapshots/preview-dark.png" "$out/"
 cp "$root/assets_source/images/icon/glyph.svg" "$out/favicon.svg"
 
+# Concord ships as GitHub prereleases (`vX.Y.Z-rs.N`); /releases/latest is Meta's bare tags.
 if stars="$(gh api "repos/$repo" --jq '.stargazers_count' 2>/dev/null)" &&
-  release="$(gh api "repos/$repo/releases/latest" --jq ".tag_name, ({
-  tag: .tag_name,
-  publishedAt: .published_at,
-  assets: [.assets[] | {name, size, digest}],
-  stars: $stars
-} | tojson)" 2>/dev/null)"; then
+  release="$(gh api --paginate "repos/$repo/releases?per_page=100" --jq "
+    [.[] | select(.draft == false and (.tag_name | test(\"^v[0-9]+\\.[0-9]+\\.[0-9]+-rs\\.[0-9]+(\\+[0-9]+)?$\")))]
+    | sort_by(.published_at) | reverse | .[0] // empty
+    | if . == null then empty else .tag_name, ({
+      tag: .tag_name,
+      publishedAt: .published_at,
+      assets: [.assets[] | {name, size, digest}],
+      stars: $stars
+    } | tojson) end
+  " 2>/dev/null)" && [[ -n "$release" ]]; then
   { read -r tag && read -r json; } <<<"$release"
   printf '%s\n' "$json" >"$out/release.json"
 else
-  echo "warning: no release metadata from $repo; the page falls back to CHANGELOG.md" >&2
+  echo "warning: no rs release metadata from $repo; the page falls back to CHANGELOG.md" >&2
   tag=""
 fi
 
@@ -41,6 +46,6 @@ else
   cp "$root/CHANGELOG.md" "$out/CHANGELOG.md"
 fi
 
-node "$root/tool/render_site.mjs" "$out" "${SITE_URL:-https://concord-net.github.io/FlClash}"
+node "$root/tool/render_site.mjs" "$out" "${SITE_URL:-https://joei4cm.github.io/FlClash}"
 
 echo "site assembled in $out"

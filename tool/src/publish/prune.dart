@@ -18,14 +18,18 @@ List<String> prereleasesToPrune(
         'draft': false,
       })
         if (ReleaseVersion.tryParse(tag) case final version?
-            when version.isPrerelease && version.isPublished)
+            when version.isPrerelease &&
+                version.isPublished &&
+                version.line == release.line)
           (tag: tag, version: version),
   ]..sort((a, b) => b.version.compareTo(a.version));
   ReleaseVersion? floor = release.isPrerelease ? null : release;
   for (final entry in releases) {
     if (entry case {'tag_name': final String tag, 'draft': false}) {
       if (ReleaseVersion.tryParse(tag) case final version?
-          when !version.isPrerelease && (floor == null || version > floor)) {
+          when !version.isPrerelease &&
+              version.line == release.line &&
+              (floor == null || version > floor)) {
         floor = version;
       }
     }

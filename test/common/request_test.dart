@@ -266,20 +266,24 @@ void main() {
     const api = 'api.github.com/repos/$repository/releases';
     const feed = 'github.com/$repository/releases.atom';
 
-    test('stable reads only the latest release', () async {
+    test('stable reads the newest rs release from the list', () async {
       final request = requestAnswering({
         '$api/latest': () => json({'tag_name': 'v1.2.0'}),
         api: () => json([
-          {'tag_name': 'v1.3.0-pre.1'},
+          listed('v1.3.0-rs.2', body: 'rs 2'),
+          listed('v1.3.0-pre.10'),
+          listed('v1.2.0'),
+          listed('v1.3.0-rs.1', body: 'rs 1'),
         ]),
       });
 
-      expect(await request.newestRelease(UpdateChannel.stable), {
-        'tag_name': 'v1.2.0',
-      });
+      final release = await request.newestRelease(UpdateChannel.stable);
+
+      expect(release['tag_name'], 'v1.3.0-rs.2');
+      expect(release['body'], 'rs 2');
     });
 
-    test('pre takes the newest published release from the list', () async {
+    test('pre takes the newest rs release from the list', () async {
       final request = requestAnswering({
         api: () => json([
           listed('v1.3.0-rs.4', body: 'rs'),
@@ -292,15 +296,15 @@ void main() {
 
       final release = await request.newestRelease(UpdateChannel.pre);
 
-      expect(release['tag_name'], 'v1.3.0-pre.10');
-      expect(release['body'], 'pre 10');
+      expect(release['tag_name'], 'v1.3.0-rs.4');
+      expect(release['body'], 'rs');
     });
 
-    test('pre passes over the -rs.N tags of the Concord preview', () async {
+    test('pre passes over Meta bare and -pre tags', () async {
       final request = requestAnswering({
         api: () => json([
-          listed('v0.9.5-rs.3'),
           listed('v0.9.6-pre.1', body: 'pre 1'),
+          listed('v0.9.5-rs.3', body: 'rs 3'),
           listed('v0.9.5-rs.1'),
           listed('v0.9.5'),
         ]),
@@ -308,34 +312,23 @@ void main() {
 
       final release = await request.newestRelease(UpdateChannel.pre);
 
-      expect(release['tag_name'], 'v0.9.6-pre.1');
-      expect(release['body'], 'pre 1');
-    });
-
-    test('pre answers a stable release newer than every prerelease', () async {
-      final request = requestAnswering({
-        api: () => json([listed('v1.3.0-pre.2'), listed('v1.3.0')]),
-      });
-
-      expect(
-        (await request.newestRelease(UpdateChannel.pre))['tag_name'],
-        'v1.3.0',
-      );
+      expect(release['tag_name'], 'v0.9.5-rs.3');
+      expect(release['body'], 'rs 3');
     });
 
     test(
-      'pre looks past a full page with no published release on it',
+      'pre looks past a full page with no rs release on it',
       () async {
         final request = Request()
           ..dio.httpClientAdapter = _PageAdapter({
             '1': () =>
-                json([for (var i = 1; i <= 100; i++) listed('v1.3.0-rs.$i')]),
-            '2': () => json([listed('v1.3.0-pre.2')]),
+                json([for (var i = 1; i <= 100; i++) listed('v1.3.0-pre.$i')]),
+            '2': () => json([listed('v1.3.0-rs.2')]),
           });
 
         expect(
           (await request.newestRelease(UpdateChannel.pre))['tag_name'],
-          'v1.3.0-pre.2',
+          'v1.3.0-rs.2',
         );
       },
     );
@@ -343,14 +336,14 @@ void main() {
     test('pre skips a release still uploading its files', () async {
       final request = requestAnswering({
         api: () => json([
-          listed('v1.3.0-pre.3', uploaded: false),
-          listed('v1.3.0-pre.2'),
+          listed('v1.3.0-rs.3', uploaded: false),
+          listed('v1.3.0-rs.2'),
         ]),
       });
 
       expect(
         (await request.newestRelease(UpdateChannel.pre))['tag_name'],
-        'v1.3.0-pre.2',
+        'v1.3.0-rs.2',
       );
     });
 
@@ -360,51 +353,6 @@ void main() {
     }
 
     ResponseBody redirect() => ResponseBody.fromString('', 302);
-
-    test('pre falls back to the feed when the API is rate limited', () async {
-      final request = requestAnswering({
-        api: () => json({'message': 'rate limited'}, 403),
-        feed: () => ResponseBody.fromString(_feed, 200),
-        published('v0.9.4-pre.2+2'): redirect,
-        published('v0.9.4-pre.1'): redirect,
-      });
-
-      expect(await request.newestRelease(UpdateChannel.pre), {
-        'tag_name': 'v0.9.4-pre.2+2',
-      });
-    });
-
-    test('pre skips a feed tag whose release has no files yet', () async {
-      final request = requestAnswering({
-        api: () => json({'message': 'rate limited'}, 403),
-        feed: () => ResponseBody.fromString(_feed, 200),
-        published('v0.9.4-pre.1'): redirect,
-      });
-
-      expect(await request.newestRelease(UpdateChannel.pre), {
-        'tag_name': 'v0.9.4-pre.1',
-      });
-    });
-
-    const unnamed = ['nightly', 'v1.3.0-beta-1', 'v1.2.0+1'];
-
-    test(
-      'pre passes over a listed tag no release files are named after',
-      () async {
-        final request = requestAnswering({
-          api: () => json([
-            for (final tag in unnamed)
-              {'tag_name': tag, 'draft': false, 'assets': <Object>[]},
-            listed('v1.2.0-pre.2'),
-          ]),
-        });
-
-        expect(
-          (await request.newestRelease(UpdateChannel.pre))['tag_name'],
-          'v1.2.0-pre.2',
-        );
-      },
-    );
 
     String entryOf(String tag) =>
         '<entry><link rel="alternate" type="text/html" '
@@ -417,20 +365,68 @@ void main() {
       '</feed>',
     ].join('\n');
 
+    test('pre falls back to the feed when the API is rate limited', () async {
+      final request = requestAnswering({
+        api: () => json({'message': 'rate limited'}, 403),
+        feed: () => ResponseBody.fromString(_feed, 200),
+        published('v0.9.4-rs.2'): redirect,
+        published('v0.9.4-pre.1'): redirect,
+      });
+
+      expect(await request.newestRelease(UpdateChannel.pre), {
+        'tag_name': 'v0.9.4-rs.2',
+      });
+    });
+
+    test('pre skips a feed tag whose release has no files yet', () async {
+      final request = requestAnswering({
+        api: () => json({'message': 'rate limited'}, 403),
+        feed: () => ResponseBody.fromString(
+          feedOf(['v0.9.4-rs.2', 'v0.9.4-rs.1']),
+          200,
+        ),
+        published('v0.9.4-rs.1'): redirect,
+      });
+
+      expect(await request.newestRelease(UpdateChannel.pre), {
+        'tag_name': 'v0.9.4-rs.1',
+      });
+    });
+
+    const unnamed = ['nightly', 'v1.3.0-beta-1', 'v1.2.0+1'];
+
+    test(
+      'pre passes over a listed tag no release files are named after',
+      () async {
+        final request = requestAnswering({
+          api: () => json([
+            for (final tag in unnamed)
+              {'tag_name': tag, 'draft': false, 'assets': <Object>[]},
+            listed('v1.2.0-rs.2'),
+          ]),
+        });
+
+        expect(
+          (await request.newestRelease(UpdateChannel.pre))['tag_name'],
+          'v1.2.0-rs.2',
+        );
+      },
+    );
+
     test(
       'pre passes over a feed tag no release files are named after',
       () async {
         final request = requestAnswering({
           api: () => json({'message': 'rate limited'}, 403),
           feed: () => ResponseBody.fromString(
-            feedOf([...unnamed, 'v1.2.0-pre.2']),
+            feedOf([...unnamed, 'v1.2.0-rs.2']),
             200,
           ),
-          published('v1.2.0-pre.2'): redirect,
+          published('v1.2.0-rs.2'): redirect,
         });
 
         expect(await request.newestRelease(UpdateChannel.pre), {
-          'tag_name': 'v1.2.0-pre.2',
+          'tag_name': 'v1.2.0-rs.2',
         });
       },
     );
@@ -441,14 +437,14 @@ void main() {
         final request = requestAnswering({
           api: () => json({'message': 'rate limited'}, 403),
           feed: () => ResponseBody.fromString(
-            feedOf([for (var n = 5; n > 0; n--) 'v1.2.0-pre.$n']),
+            feedOf([for (var n = 5; n > 0; n--) 'v1.2.0-rs.$n']),
             200,
           ),
-          published('v1.2.0-pre.1'): redirect,
+          published('v1.2.0-rs.1'): redirect,
         });
 
         expect(await request.newestRelease(UpdateChannel.pre), {
-          'tag_name': 'v1.2.0-pre.1',
+          'tag_name': 'v1.2.0-rs.1',
         });
       },
     );

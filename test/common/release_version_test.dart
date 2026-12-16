@@ -1,4 +1,5 @@
 import 'package:fl_clash/common/app_update.dart';
+import 'package:fl_clash/common/release_asset.dart';
 import 'package:fl_clash/common/release_version.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -49,24 +50,33 @@ void main() {
       );
     });
 
-    test('publishes only a release and a numbered pre', () {
+    test('reads the line from the first prerelease identifier', () {
+      expect(_v('v1.2.0').line, ReleaseLine.dev);
+      expect(_v('v1.2.0-pre.1').line, ReleaseLine.dev);
+      expect(_v('v1.2.0-rs.1+2').line, ReleaseLine.rs);
+      expect(_v('v1.2.0-pre.1').isPrerelease, isTrue);
+      expect(_v('v1.2.0').isPrerelease, isFalse);
+    });
+
+    test('publishes a release, a numbered pre, and a numbered rs', () {
       expect(_v('v1.2.0').isPublished, isTrue);
       expect(_v('v1.2.0-pre.1').isPublished, isTrue);
       expect(_v('v1.2.0-pre.1+2').isPublished, isTrue);
+      expect(_v('v1.2.0-rs.1').isPublished, isTrue);
+      expect(_v('v1.2.0-rs.1+2').isPublished, isTrue);
       for (final tag in [
         'v1.2.0+1',
-        'v1.2.0-rs.1',
-        'v1.2.0-rs.1+2',
         'v1.2.0-pre',
         'v1.2.0-pre.x',
         'v1.2.0-pre.1.2',
+        'v1.2.0-rs',
+        'v1.2.0-rs.x',
         'v1.2.0-beta.1',
         'v1.2.0-nightly.20261106.394f5bb',
+        'v1.2.0-rs.nightly.20261106.394f5bb',
       ]) {
         expect(_v(tag).isPublished, isFalse, reason: tag);
       }
-      expect(_v('v1.2.0-pre.1').isPrerelease, isTrue);
-      expect(_v('v1.2.0').isPrerelease, isFalse);
     });
 
     test('accepts a version without the v and rejects what is no tag', () {
@@ -75,6 +85,14 @@ void main() {
       expect(ReleaseVersion.tryParse('v1.2'), isNull);
       expect(ReleaseVersion.tryParse('v1.2.3+build.1'), isNull);
       expect(ReleaseVersion.tryParse(''), isNull);
+    });
+
+    test('strips a production commit suffix before comparing', () {
+      expect(_v('v0.9.29_0d36a1').compareTo(_v('v0.9.29')), 0);
+      expect(_v('v0.9.29_0d36a1'), greaterThan(_v('v0.9.28_fa7dea')));
+      expect(_v('0.9.29_ABCDEF').toString(), 'v0.9.29');
+      expect(ReleaseVersion.tryParse('v0.9.29_0d36a'), isNull);
+      expect(ReleaseVersion.tryParse('v0.9.29_0d36a1z'), isNull);
     });
 
     test('prints back the tag it was read from', () {
@@ -95,7 +113,7 @@ void main() {
     ];
 
     test('orders by version, not by listing', () {
-      expect(releaseTagsNewestFirst(tags), [
+      expect(releaseTagsNewestFirst(tags, ReleaseLine.dev), [
         'v1.2.1-pre.10',
         'v1.2.1-pre.2+4',
         'v1.2.1-pre.2',
@@ -103,12 +121,10 @@ void main() {
       ]);
     });
 
-    test('skips the -rs.N tags of the Concord preview', () {
-      expect(releaseTagsNewestFirst(['v0.9.5-rs.3', 'v0.9.6-pre.1']), [
-        'v0.9.6-pre.1',
-      ]);
-      expect(releaseTagsNewestFirst(['v0.9.5-rs.1', 'v0.9.4']), ['v0.9.4']);
-      expect(releaseTagsNewestFirst(['v1.2.0-rs.1']), isEmpty);
+    test('keeps to its own line', () {
+      expect(releaseTagsNewestFirst(tags, ReleaseLine.rs), ['v1.2.1-rs.3']);
+      expect(releaseTagsNewestFirst(['v1.2.0-rs.1'], ReleaseLine.dev), isEmpty);
+      expect(releaseTagsNewestFirst(['v1.2.0-pre.1'], ReleaseLine.rs), isEmpty);
     });
   });
 
@@ -125,6 +141,15 @@ void main() {
         installedReleaseVersion('1.2.0', builtTag: '').toString(),
         'v1.2.0',
       );
+    });
+
+    test('a production build with a commit-suffix tag is offered the next', () {
+      final installed = installedReleaseVersion(
+        '0.9.28',
+        builtTag: 'v0.9.28_fa7dea',
+      );
+      expect(installed.toString(), 'v0.9.28');
+      expect(_v('v0.9.29_0d36a1'), greaterThan(installed));
     });
 
     test('a prerelease install is offered its release and a rebuild', () {
@@ -157,5 +182,9 @@ void main() {
       '0.9.4-pre.2+1',
     );
     expect(installedVersionName('0.9.4', builtTag: ''), '0.9.4');
+  });
+
+  test('this Concord tree updates on the rs line', () {
+    expect(appReleaseLine, ReleaseLine.rs);
   });
 }

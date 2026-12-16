@@ -1,4 +1,5 @@
 // tool/publish.dart imports this on the plain Dart VM.
+import 'package:fl_clash/common/release_asset.dart';
 
 /// `+M` rebuilds a prerelease after a fix: it only breaks a precedence tie, so
 /// `-pre.3` is offered `-pre.3+1` and nothing ranks it above `-pre.4`.
@@ -21,8 +22,14 @@ final class ReleaseVersion implements Comparable<ReleaseVersion> {
     r'^v?(\d+)\.(\d+)\.(\d+)(?:-([0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*))?(?:\+(\d+))?$',
   );
 
+  /// Production tags are `vX.Y.Z_abcdef`; compares and asset names use bare
+  /// `X.Y.Z` (same strip as [releaseVersionOfTag]).
+  static final _commitSuffix = RegExp(r'_[0-9a-fA-F]{6}$');
+
   static ReleaseVersion? tryParse(String tag) {
-    final match = _pattern.firstMatch(tag.trim());
+    final match = _pattern.firstMatch(
+      tag.trim().replaceFirst(_commitSuffix, ''),
+    );
     if (match == null) return null;
     return ReleaseVersion(
       int.parse(match[1]!),
@@ -35,11 +42,14 @@ final class ReleaseVersion implements Comparable<ReleaseVersion> {
 
   bool get isPrerelease => prerelease.isNotEmpty;
 
-  /// The `-rs.N` tags of the Concord preview stay on GitHub, and semver ranks
-  /// them above `-pre.N`, so only the forms the release workflow tags count.
+  ReleaseLine get line =>
+      prerelease.firstOrNull == 'rs' ? ReleaseLine.rs : ReleaseLine.dev;
+
+  /// Numbered `-pre.N` / `-rs.N` (and rebuilds) and bare releases only.
   bool get isPublished => switch (prerelease) {
     [] => build == 0,
     ['pre', final number] => _numeric.hasMatch(number),
+    ['rs', final number] => _numeric.hasMatch(number),
     _ => false,
   };
 
@@ -92,11 +102,11 @@ int _compareIdentifier(String a, String b) {
   };
 }
 
-List<String> releaseTagsNewestFirst(Iterable<String> tags) {
+List<String> releaseTagsNewestFirst(Iterable<String> tags, ReleaseLine line) {
   final versions = [
     for (final tag in tags)
       if (ReleaseVersion.tryParse(tag) case final version?
-          when version.isPublished)
+          when version.line == line && version.isPublished)
         (tag: tag, version: version),
   ]..sort((a, b) => b.version.compareTo(a.version));
   return [for (final entry in versions) entry.tag];

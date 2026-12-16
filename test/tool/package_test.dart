@@ -203,18 +203,32 @@ hooks:
   });
 
   test('packages only a tag the release workflow publishes', () {
-    for (final tag in ['v0.9.6', 'v0.9.6-pre.1', 'v0.9.6-pre.1+2']) {
+    for (final tag in [
+      'v0.9.6',
+      'v0.9.6-pre.1',
+      'v0.9.6-pre.1+2',
+      'v0.9.5-rs.1',
+      'v0.9.5-rs.1+2',
+    ]) {
       expect(checkReleaseTag(tag), tag);
     }
     for (final tag in [
-      'v0.9.5-rs.1',
-      'v0.9.5-rs.1+2',
       '0.9.6',
       'v0.9.6+1',
       'v0.9.6-beta',
+      'v0.9.6-rs.nightly.20261106.394f5bb',
     ]) {
       expect(() => checkReleaseTag(tag), throwsA(isA<PackageError>()));
     }
+  });
+
+  test('detects the rs line from concord_dir in build_config', () {
+    expect(detectReleaseLine('.'), ReleaseLine.rs);
+    expect(
+      releaseLineOf('concord_dir: concord\n'),
+      ReleaseLine.rs,
+    );
+    expect(releaseLineOf('core_dir: core\n'), ReleaseLine.dev);
   });
 
   test('plans every target under its release name', () {
