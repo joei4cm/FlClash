@@ -1,3 +1,4 @@
+import 'package:fl_clash/common/common.dart';
 import 'package:fl_clash/enum/enum.dart';
 import 'package:fl_clash/models/models.dart';
 import 'package:fl_clash/providers/providers.dart';
@@ -56,4 +57,28 @@ void main() {
       expect(find.text('lazy-tool-target'), findsOneWidget);
     },
   );
+
+  testWidgets('App routing is offered on desktop only', (tester) async {
+    final container = ProviderContainer();
+    addTearDown(container.dispose);
+    globalState.container = container;
+    tester.view.physicalSize = const Size(420, 840);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    container.read(viewSizeProvider.notifier).value = const Size(420, 840);
+
+    await tester.pumpWidget(
+      UncontrolledProviderScope(
+        container: container,
+        child: const TestApp(child: ToolsView()),
+      ),
+    );
+    await tester.pump();
+
+    expect(
+      find.text(currentAppLocalizations.appRouting),
+      system.isDesktop ? findsOneWidget : findsNothing,
+    );
+  });
 }
