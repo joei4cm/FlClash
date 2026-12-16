@@ -1,4 +1,5 @@
 export 'app_localizations.dart';
+export 'app_routing.dart';
 export 'app_ports.dart';
 export 'app_update.dart';
 export 'backup.dart';
@@ -10,6 +11,7 @@ export 'constant.dart';
 export 'context.dart';
 export 'converter.dart';
 export 'datetime.dart';
+export 'desktop_processes.dart';
 export 'dialog.dart';
 export 'exception.dart';
 export 'file.dart';
