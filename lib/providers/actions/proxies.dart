@@ -211,6 +211,7 @@ class ProxiesAction extends _$ProxiesAction {
         return;
       }
       ref.read(groupsProvider.notifier).value = groups;
+      await AutoSelectSticky.enforce(ref, this, groups);
     } catch (e) {
       commonPrint.log(
         'updateGroups failed: $e',

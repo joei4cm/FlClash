@@ -2,6 +2,7 @@ import 'package:fl_clash/common/common.dart';
 import 'package:fl_clash/enum/enum.dart';
 import 'package:fl_clash/l10n/l10n.dart';
 import 'package:fl_clash/models/models.dart';
+import 'package:fl_clash/providers/auto_select_sticky.dart';
 import 'package:fl_clash/providers/providers.dart';
 import 'package:fl_clash/ui/icons/icons.dart';
 import 'package:fl_clash/widgets/widgets.dart';
@@ -209,6 +210,7 @@ class _StrategyLanesViewState extends ConsumerState<StrategyLanesView> {
   }
 
   Future<void> _followExtra(StrategyExtraGroup group) async {
+    AutoSelectSticky.clearStickyGeoForGroup(ref, group.groupName);
     ref
         .read(profilesActionProvider.notifier)
         .clearCurrentSelectedMap(group.groupName);
