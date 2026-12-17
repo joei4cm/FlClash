@@ -67,7 +67,7 @@ void _usage(ArgParser parser) {
   stderr
     ..writeln('Usage: dart tool/package.dart [platform] [options]')
     ..writeln('       dart tool/package.dart merge <dir>... [--out dist]')
-    ..writeln('       dart tool/package.dart check <dir>')
+    ..writeln('       dart tool/package.dart check <dir> [--allow-late-macos]')
     ..writeln()
     ..writeln('Platform: the host platform (default) or android.')
     ..writeln(parser.usage);
@@ -362,23 +362,40 @@ Future<int> _merge(List<String> arguments) async {
 }
 
 int _check(List<String> arguments) {
-  if (arguments.length != 1) {
-    throw const PackageError('check takes one merged directory');
+  final allowLateMacos = arguments.contains('--allow-late-macos');
+  final directories = [
+    for (final argument in arguments)
+      if (argument != '--allow-late-macos') argument,
+  ];
+  if (directories.length != 1) {
+    throw const PackageError(
+      'check takes one merged directory [--allow-late-macos]',
+    );
   }
+  final directory = directories.single;
   final failures = releaseContractFailures(
     Directory.current.path,
-    arguments.single,
+    directory,
+    allowLateAttachMacos: allowLateMacos,
   );
   for (final failure in failures) {
     stderr.writeln(failure);
   }
   if (failures.isNotEmpty) {
     throw PackageError(
-      '${arguments.single} lacks ${failures.length} file(s) the site, '
+      '$directory lacks ${failures.length} file(s) the site, '
       'release notes, Homebrew cask or in-app updater look up by name',
     );
   }
-  stdout.writeln('${arguments.single} serves every name it is looked up by');
+  if (allowLateMacos) {
+    for (final name in lateAttachMacosMissing(
+      Directory.current.path,
+      directory,
+    )) {
+      stderr.writeln('$name is missing; attach-macos may upload it later');
+    }
+  }
+  stdout.writeln('$directory serves every name it is looked up by');
   return 0;
 }
 
