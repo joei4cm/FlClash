@@ -1,0 +1,151 @@
+# Rebuild a macOS DMG and attach it to an existing release tag. Hosted macOS
+# runners are often capacity-starved, so build.yaml's own retries can end with a
+# release that published without a DMG; dispatch this to finish it later.
+name: macos-attach
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Release tag to attach to (e.g. v0.9.6-rs.1)'
+        required: true
+        type: string
+      arch:
+        description: 'Architecture to build'
+        required: true
+        type: choice
+        options: [arm64, amd64]
+      ref:
+        description: 'Git ref to build (defaults to the tag)'
+        required: false
+        type: string
+        default: ''
+
+concurrency:
+  group: macos-attach-${{ inputs.tag }}-${{ inputs.arch }}
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+env:
+  IS_STABLE: ${{ !contains(inputs.tag, '-') }}
+  BRANCH_CACHE: false
+  FLUTTER_VERSION: '3.50.2'
+  GO_VERSION: '1.27.3'
+  CA_BUNDLE: cacert-2026-09-25.pem
+  CA_BUNDLE_SHA256: a41b5d356aea97a529fe27e0f7316d2f9d946d75927476cf9cf1b90637d00505
+
+jobs:
+  build:
+    name: build (${{ matrix.runner }})
+    if: github.repository == 'joei4cm/FlClash'
+    continue-on-error: true
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [macos-latest, macos-15, macos-14]
+    runs-on: ${{ matrix.runner }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.ref != '' && inputs.ref || inputs.tag }}
+          submodules: recursive
+
+      - name: Setup Xcode
+        run: |
+          sudo xcode-select -s /Applications/Xcode_26.3.app || sudo xcode-select -s /Applications/Xcode_26.2.app
+          xcodebuild -version
+
+      - name: Setup Go
+        uses: actions/setup-go@v5
+        with:
+          go-version: ${{ env.GO_VERSION }}
+          cache: ${{ env.BRANCH_CACHE }}
+          cache-dependency-path: concord/crates/tsnet/go/go.sum
+
+      - name: Setup Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          cache: ${{ env.BRANCH_CACHE }}
+
+      - name: Get Flutter Dependency
+        run: |
+          flutter --version
+          flutter pub get
+
+      - name: Disable Impeller on Intel macOS
+        if: inputs.arch == 'amd64'
+        run: plutil -replace FLTEnableImpeller -bool NO macos/Runner/Info.plist
+
+      - name: Fetch CA certificates
+        shell: bash
+        run: |
+          bundle=concord/assets/ca-certificates.crt
+          curl -fsSL --retry 3 -o "$bundle" "https://curl.se/ca/$CA_BUNDLE"
+          echo "$CA_BUNDLE_SHA256  $bundle" | sha256sum -c -
+
+      - name: Setup
+        run: dart tool/package.dart macos --arch "${{ inputs.arch }}" --tag "${{ inputs.tag }}" ${{ env.IS_STABLE == 'true' && '--env stable' || '' }} -v
+
+      - name: Upload
+        uses: actions/upload-artifact@v4
+        with:
+          name: artifact-macos-${{ inputs.arch }}-${{ matrix.runner }}-${{ github.job }}
+          path: ./dist
+          overwrite: true
+          if-no-files-found: error
+
+  attach:
+    name: attach to release
+    permissions:
+      contents: write
+    needs: [build]
+    if: always() && !cancelled() && github.repository == 'joei4cm/FlClash'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Download macOS artifacts
+        uses: actions/download-artifact@v4
+        with:
+          pattern: artifact-macos-${{ inputs.arch }}-*
+          path: ./artifacts
+          merge-multiple: false
+
+      - name: Stage and verify the DMG
+        run: |
+          set -euo pipefail
+          python3 .github/scripts/stage_artifacts.py stage \
+            --artifacts ./artifacts \
+            --out ./dist \
+            --require-non-empty
+          compgen -G './dist/*macos-${{ inputs.arch }}*.dmg' > /dev/null
+
+      - name: Attach assets and refresh the manifest
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TAG: ${{ inputs.tag }}
+          ARCH: ${{ inputs.arch }}
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/existing
+          gh release download "$TAG" -D /tmp/existing -p manifest.json
+          python3 .github/scripts/stage_artifacts.py merge-manifest \
+            --existing /tmp/existing/manifest.json \
+            --incoming ./dist/manifest.json \
+            --out ./dist
+          mapfile -t files < <(find ./dist -type f ! -name '.*' | sort)
+          printf 'Attaching %s\n' "${files[@]}"
+          gh release upload "$TAG" "${files[@]}" --clobber
+
+          label=Intel
+          [[ "$ARCH" == arm64 ]] && label='Apple Silicon'
+          body="$(gh release view "$TAG" --json body -q .body)"
+          printf '%s\n' "$body" | sed "/macOS ${label}: the DMG was not ready/d" > /tmp/body.md
+          gh release edit "$TAG" --notes-file /tmp/body.md

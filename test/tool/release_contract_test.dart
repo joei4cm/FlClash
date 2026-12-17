@@ -16,16 +16,20 @@ const _version = '0.9.5';
 String _read(String relative) =>
     File(p.join(Directory.current.path, relative)).readAsStringSync();
 
-/// Packages every row of the release matrix in build.yaml the way CI does,
-/// with each file holding its own name, and merges them into [directory].
+/// Packages every row of the release matrix in build.yaml, and the macOS jobs
+/// that run beside it, the way CI does, with each file holding its own name,
+/// and merges them into [directory].
 Future<void> _writeRelease(String directory) async {
   final workflow = loadYaml(_read('.github/workflows/build.yaml')) as YamlMap;
   final rows =
       (((workflow['jobs'] as YamlMap)['build'] as YamlMap)['strategy']
               as YamlMap)['matrix']['include']
           as YamlList;
+  final macos = [
+    for (final arch in ['amd64', 'arm64']) {'platform': 'macos', 'arch': arch},
+  ];
   final entries = <ManifestEntry>[];
-  for (final row in rows.cast<YamlMap>()) {
+  for (final row in [...rows.cast<Map>(), ...macos]) {
     final os = ReleaseOs.values.byName(row['platform'] as String);
     final context = PackageContext(
       root: Directory.current.path,
@@ -163,6 +167,43 @@ void main() {
         '$releaseNotesTemplate looks for $missing',
         'in-app updater looks for $missing',
       ]);
+    });
+
+    test('lets a macOS DMG arrive late only when asked to', () async {
+      await _writeRelease(temp.path);
+      const dmg = 'FlClash-0.9.5-macos-arm64.dmg';
+      File(p.join(temp.path, dmg)).deleteSync();
+
+      expect(
+        releaseContractFailures(Directory.current.path, temp.path),
+        isNotEmpty,
+      );
+      expect(
+        releaseContractFailures(
+          Directory.current.path,
+          temp.path,
+          allowLateAttachMacos: true,
+        ),
+        [],
+      );
+      expect(lateAttachMacosMissing(Directory.current.path, temp.path), [dmg]);
+    });
+
+    test('does not excuse a missing installer that is not a DMG', () async {
+      await _writeRelease(temp.path);
+      File(p.join(temp.path, 'FlClash-0.9.5-macos-arm64.dmg')).deleteSync();
+      File(
+        p.join(temp.path, 'FlClash-0.9.5-windows-arm64-setup.exe'),
+      ).deleteSync();
+
+      expect(
+        releaseContractFailures(
+          Directory.current.path,
+          temp.path,
+          allowLateAttachMacos: true,
+        ),
+        hasLength(3),
+      );
     });
 
     test('catches a checksum file that misstates an installer', () async {
