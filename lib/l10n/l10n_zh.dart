@@ -5029,4 +5029,51 @@ class AppLocalizationsZh extends AppLocalizations {
   String enableAutoSelectCreated(Object group) {
     return '已创建备用自动组 $group。如需可在代理页选中它。';
   }
+
+  @override
+  String get appRouting => '应用分流';
+
+  @override
+  String get appRoutingDesc => '将本地应用/进程走 DIRECT、策略组或指定节点';
+
+  @override
+  String get appRoutingTip =>
+      '这些规则使用 PROCESS-NAME 匹配，作为全局附加规则应用于除自定义配置外的所有配置；配置可在“控制全局附加规则”中将其关闭。核心会在规则需要时查找连接所属进程。在 Android 上请改用访问控制。';
+
+  @override
+  String get appRoutingEmpty => '还没有应用分流规则';
+
+  @override
+  String get appRoutingEmptyDesc =>
+      '添加进程名（例如 chrome.exe 或 Cursor），并选择 DIRECT、REJECT、策略组或节点。';
+
+  @override
+  String get appRoutingRules => '进程规则';
+
+  @override
+  String get appRoutingAdd => '添加应用分流';
+
+  @override
+  String get appRoutingEdit => '编辑应用分流';
+
+  @override
+  String get appRoutingProcessName => '进程名';
+
+  @override
+  String get appRoutingProcessHint => 'chrome.exe / Cursor / firefox';
+
+  @override
+  String get appRoutingPickProcess => '选择正在运行的进程';
+
+  @override
+  String get appRoutingPickProcessDesc => '从本机当前运行的进程中选择';
+
+  @override
+  String get appRoutingPickProcessTitle => '正在运行的进程';
+
+  @override
+  String get appRoutingProcessLoadFailed => '无法列出进程';
+
+  @override
+  String get appRoutingNoProcesses => '未找到进程';
 }

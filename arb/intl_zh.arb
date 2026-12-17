@@ -1561,5 +1561,20 @@
   "enableAutoSelectCreateTip": "多数机场订阅已自带 url-test/fallback。当前配置未发现这类策略组——是否创建简单的 “FlClash Auto” 备用自动组？这会把配置中的策略组替换为 Auto + PROXY（节点仍通过 include-all-proxies 保留）。",
   "enableAutoSelectFailed": "创建备用自动组失败",
   "enableAutoSelectRestored": "已恢复 {group} 的自动选优",
-  "enableAutoSelectCreated": "已创建备用自动组 {group}。如需可在代理页选中它。"
+  "enableAutoSelectCreated": "已创建备用自动组 {group}。如需可在代理页选中它。",
+  "appRouting": "应用分流",
+  "appRoutingDesc": "将本地应用/进程走 DIRECT、策略组或指定节点",
+  "appRoutingTip": "这些规则使用 PROCESS-NAME 匹配，作为全局附加规则应用于除自定义配置外的所有配置；配置可在“控制全局附加规则”中将其关闭。核心会在规则需要时查找连接所属进程。在 Android 上请改用访问控制。",
+  "appRoutingEmpty": "还没有应用分流规则",
+  "appRoutingEmptyDesc": "添加进程名（例如 chrome.exe 或 Cursor），并选择 DIRECT、REJECT、策略组或节点。",
+  "appRoutingRules": "进程规则",
+  "appRoutingAdd": "添加应用分流",
+  "appRoutingEdit": "编辑应用分流",
+  "appRoutingProcessName": "进程名",
+  "appRoutingProcessHint": "chrome.exe / Cursor / firefox",
+  "appRoutingPickProcess": "选择正在运行的进程",
+  "appRoutingPickProcessDesc": "从本机当前运行的进程中选择",
+  "appRoutingPickProcessTitle": "正在运行的进程",
+  "appRoutingProcessLoadFailed": "无法列出进程",
+  "appRoutingNoProcesses": "未找到进程"
 }

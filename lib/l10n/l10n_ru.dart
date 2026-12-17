@@ -5332,4 +5332,54 @@ class AppLocalizationsRu extends AppLocalizations {
   String enableAutoSelectCreated(Object group) {
     return 'Создана запасная автогруппа $group. При необходимости выберите её в Proxies.';
   }
+
+  @override
+  String get appRouting => 'Маршрутизация приложений';
+
+  @override
+  String get appRoutingDesc =>
+      'Направлять локальное приложение или процесс в DIRECT, группу или узел';
+
+  @override
+  String get appRoutingTip =>
+      'Эти правила используют PROCESS-NAME и применяются как глобальные добавленные правила на всех профилях, кроме пользовательских; профиль может отключить их в разделе «Управление глобальными добавленными правилами». Ядро определяет процесс соединения, когда он нужен правилу. На Android используйте контроль доступа.';
+
+  @override
+  String get appRoutingEmpty => 'Пока нет правил маршрутизации приложений';
+
+  @override
+  String get appRoutingEmptyDesc =>
+      'Добавьте имя процесса (например chrome.exe или Cursor) и выберите DIRECT, REJECT, группу или узел.';
+
+  @override
+  String get appRoutingRules => 'Правила процессов';
+
+  @override
+  String get appRoutingAdd => 'Добавить маршрут приложения';
+
+  @override
+  String get appRoutingEdit => 'Изменить маршрут приложения';
+
+  @override
+  String get appRoutingProcessName => 'Имя процесса';
+
+  @override
+  String get appRoutingProcessHint => 'chrome.exe / Cursor / firefox';
+
+  @override
+  String get appRoutingPickProcess => 'Выбрать запущенный процесс';
+
+  @override
+  String get appRoutingPickProcessDesc =>
+      'Выберите из процессов, запущенных на этом компьютере';
+
+  @override
+  String get appRoutingPickProcessTitle => 'Запущенные процессы';
+
+  @override
+  String get appRoutingProcessLoadFailed =>
+      'Не удалось получить список процессов';
+
+  @override
+  String get appRoutingNoProcesses => 'Процессы не найдены';
 }

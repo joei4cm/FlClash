@@ -5378,4 +5378,54 @@ class AppLocalizationsEs extends AppLocalizations {
   String enableAutoSelectCreated(Object group) {
     return 'Grupo automático de respaldo $group creado. Selecciónalo en Proxies si hace falta.';
   }
+
+  @override
+  String get appRouting => 'Enrutado de apps';
+
+  @override
+  String get appRoutingDesc =>
+      'Enviar una app o proceso local por DIRECT, un grupo o un nodo';
+
+  @override
+  String get appRoutingTip =>
+      'Estas reglas usan PROCESS-NAME y se aplican como reglas globales añadidas en todos los perfiles excepto los personalizados; un perfil puede desactivarlas en «Controlar las reglas añadidas globales». El Core busca el proceso de una conexión cuando una regla lo necesita. En Android usa el control de acceso.';
+
+  @override
+  String get appRoutingEmpty => 'Aún no hay reglas de enrutado de apps';
+
+  @override
+  String get appRoutingEmptyDesc =>
+      'Añade un nombre de proceso (por ejemplo chrome.exe o Cursor) y elige DIRECT, REJECT, un grupo o un nodo.';
+
+  @override
+  String get appRoutingRules => 'Reglas de proceso';
+
+  @override
+  String get appRoutingAdd => 'Añadir ruta de app';
+
+  @override
+  String get appRoutingEdit => 'Editar ruta de app';
+
+  @override
+  String get appRoutingProcessName => 'Nombre del proceso';
+
+  @override
+  String get appRoutingProcessHint => 'chrome.exe / Cursor / firefox';
+
+  @override
+  String get appRoutingPickProcess => 'Elegir proceso en ejecución';
+
+  @override
+  String get appRoutingPickProcessDesc =>
+      'Elige entre los procesos en ejecución en este equipo';
+
+  @override
+  String get appRoutingPickProcessTitle => 'Procesos en ejecución';
+
+  @override
+  String get appRoutingProcessLoadFailed =>
+      'No se pudieron listar los procesos';
+
+  @override
+  String get appRoutingNoProcesses => 'No se encontraron procesos';
 }

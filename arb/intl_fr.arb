@@ -1561,5 +1561,20 @@
   "enableAutoSelectCreateTip": "La plupart des abonnements incluent déjà url-test/fallback. Aucun n’a été trouvé ici — créer un groupe de secours « FlClash Auto » ? Il remplace les groupes de stratégie du profil par Auto + PROXY (les nœuds restent via include-all-proxies).",
   "enableAutoSelectFailed": "Échec de la création du groupe auto de secours",
   "enableAutoSelectRestored": "Sélection auto rétablie pour {group}",
-  "enableAutoSelectCreated": "Groupe auto de secours {group} créé. Sélectionnez-le dans Proxies si besoin."
+  "enableAutoSelectCreated": "Groupe auto de secours {group} créé. Sélectionnez-le dans Proxies si besoin.",
+  "appRouting": "Routage d’apps",
+  "appRoutingDesc": "Envoyer une app ou un processus local via DIRECT, un groupe ou un nœud",
+  "appRoutingTip": "Ces règles utilisent PROCESS-NAME et s’appliquent comme règles globales ajoutées sur tous les profils sauf les profils personnalisés ; un profil peut les désactiver via « Gérer les règles ajoutées globales ». Le Core recherche le processus d’une connexion quand une règle en a besoin. Sur Android, utilisez le contrôle d’accès.",
+  "appRoutingEmpty": "Aucune règle de routage d’apps",
+  "appRoutingEmptyDesc": "Ajoutez un nom de processus (par ex. chrome.exe ou Cursor) et choisissez DIRECT, REJECT, un groupe ou un nœud.",
+  "appRoutingRules": "Règles de processus",
+  "appRoutingAdd": "Ajouter un routage d’app",
+  "appRoutingEdit": "Modifier le routage d’app",
+  "appRoutingProcessName": "Nom du processus",
+  "appRoutingProcessHint": "chrome.exe / Cursor / firefox",
+  "appRoutingPickProcess": "Choisir un processus en cours",
+  "appRoutingPickProcessDesc": "Choisir parmi les processus en cours sur cet ordinateur",
+  "appRoutingPickProcessTitle": "Processus en cours",
+  "appRoutingProcessLoadFailed": "Impossible de lister les processus",
+  "appRoutingNoProcesses": "Aucun processus trouvé"
 }

@@ -211,6 +211,12 @@ class ProxiesAction extends _$ProxiesAction {
         return;
       }
       ref.read(groupsProvider.notifier).value = groups;
+      ref.read(delayDataSourceProvider.notifier).pruneToNames({
+        for (final group in groups) ...[
+          group.name,
+          for (final proxy in group.all) proxy.name,
+        ],
+      });
       await AutoSelectSticky.enforce(ref, this, groups);
     } catch (e) {
       commonPrint.log(

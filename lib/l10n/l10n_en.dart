@@ -5324,4 +5324,53 @@ class AppLocalizationsEn extends AppLocalizations {
   String enableAutoSelectCreated(Object group) {
     return 'Created fallback auto group $group. Select it under Proxies if needed.';
   }
+
+  @override
+  String get appRouting => 'App routing';
+
+  @override
+  String get appRoutingDesc =>
+      'Send a local app or process through DIRECT, a group, or a node';
+
+  @override
+  String get appRoutingTip =>
+      'These rules use PROCESS-NAME matching and apply as global added rules on every profile except custom ones; a profile can turn them off under Control global added rules. The Core looks up a connection\'s process when a rule needs it. On Android, use Access control instead.';
+
+  @override
+  String get appRoutingEmpty => 'No app routing rules yet';
+
+  @override
+  String get appRoutingEmptyDesc =>
+      'Add a process name (for example chrome.exe or Cursor) and choose DIRECT, REJECT, a group, or a node.';
+
+  @override
+  String get appRoutingRules => 'Process rules';
+
+  @override
+  String get appRoutingAdd => 'Add app route';
+
+  @override
+  String get appRoutingEdit => 'Edit app route';
+
+  @override
+  String get appRoutingProcessName => 'Process name';
+
+  @override
+  String get appRoutingProcessHint => 'chrome.exe / Cursor / firefox';
+
+  @override
+  String get appRoutingPickProcess => 'Pick running process';
+
+  @override
+  String get appRoutingPickProcessDesc =>
+      'Choose from processes currently running on this computer';
+
+  @override
+  String get appRoutingPickProcessTitle => 'Running processes';
+
+  @override
+  String get appRoutingProcessLoadFailed => 'Could not list processes';
+
+  @override
+  String get appRoutingNoProcesses => 'No processes found';
 }

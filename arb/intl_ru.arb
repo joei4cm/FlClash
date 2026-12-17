@@ -1561,5 +1561,20 @@
   "enableAutoSelectCreateTip": "В большинстве подписок уже есть url-test/fallback. Здесь не найдено — создать простую запасную группу «FlClash Auto»? Группы стратегий профиля будут заменены на Auto + PROXY (узлы сохраняются через include-all-proxies).",
   "enableAutoSelectFailed": "Не удалось создать запасную автогруппу",
   "enableAutoSelectRestored": "Автовыбор восстановлен для {group}",
-  "enableAutoSelectCreated": "Создана запасная автогруппа {group}. При необходимости выберите её в Proxies."
+  "enableAutoSelectCreated": "Создана запасная автогруппа {group}. При необходимости выберите её в Proxies.",
+  "appRouting": "Маршрутизация приложений",
+  "appRoutingDesc": "Направлять локальное приложение или процесс в DIRECT, группу или узел",
+  "appRoutingTip": "Эти правила используют PROCESS-NAME и применяются как глобальные добавленные правила на всех профилях, кроме пользовательских; профиль может отключить их в разделе «Управление глобальными добавленными правилами». Ядро определяет процесс соединения, когда он нужен правилу. На Android используйте контроль доступа.",
+  "appRoutingEmpty": "Пока нет правил маршрутизации приложений",
+  "appRoutingEmptyDesc": "Добавьте имя процесса (например chrome.exe или Cursor) и выберите DIRECT, REJECT, группу или узел.",
+  "appRoutingRules": "Правила процессов",
+  "appRoutingAdd": "Добавить маршрут приложения",
+  "appRoutingEdit": "Изменить маршрут приложения",
+  "appRoutingProcessName": "Имя процесса",
+  "appRoutingProcessHint": "chrome.exe / Cursor / firefox",
+  "appRoutingPickProcess": "Выбрать запущенный процесс",
+  "appRoutingPickProcessDesc": "Выберите из процессов, запущенных на этом компьютере",
+  "appRoutingPickProcessTitle": "Запущенные процессы",
+  "appRoutingProcessLoadFailed": "Не удалось получить список процессов",
+  "appRoutingNoProcesses": "Процессы не найдены"
 }

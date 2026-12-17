@@ -5081,4 +5081,51 @@ class AppLocalizationsJa extends AppLocalizations {
   String enableAutoSelectCreated(Object group) {
     return '予備の自動グループ $group を作成しました。必要ならプロキシで選択してください。';
   }
+
+  @override
+  String get appRouting => 'アプリ振り分け';
+
+  @override
+  String get appRoutingDesc => 'ローカルアプリ/プロセスを DIRECT・グループ・ノードへ送る';
+
+  @override
+  String get appRoutingTip =>
+      'これらのルールは PROCESS-NAME で一致し、カスタム以外のすべてのプロファイルにグローバル追加ルールとして適用されます。プロファイルごとに「グローバル追加ルールを管理」でオフにできます。コアはルールが必要とするときに接続のプロセスを検出します。Android ではアクセス制御を使ってください。';
+
+  @override
+  String get appRoutingEmpty => 'アプリ振り分けルールはまだありません';
+
+  @override
+  String get appRoutingEmptyDesc =>
+      'プロセス名（例: chrome.exe や Cursor）を追加し、DIRECT / REJECT / グループ / ノードを選んでください。';
+
+  @override
+  String get appRoutingRules => 'プロセスルール';
+
+  @override
+  String get appRoutingAdd => 'アプリ振り分けを追加';
+
+  @override
+  String get appRoutingEdit => 'アプリ振り分けを編集';
+
+  @override
+  String get appRoutingProcessName => 'プロセス名';
+
+  @override
+  String get appRoutingProcessHint => 'chrome.exe / Cursor / firefox';
+
+  @override
+  String get appRoutingPickProcess => '実行中のプロセスを選ぶ';
+
+  @override
+  String get appRoutingPickProcessDesc => 'このコンピュータで実行中のプロセスから選択';
+
+  @override
+  String get appRoutingPickProcessTitle => '実行中のプロセス';
+
+  @override
+  String get appRoutingProcessLoadFailed => 'プロセス一覧を取得できませんでした';
+
+  @override
+  String get appRoutingNoProcesses => 'プロセスが見つかりません';
 }
