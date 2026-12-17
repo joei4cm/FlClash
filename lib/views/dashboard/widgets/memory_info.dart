@@ -71,6 +71,8 @@ class MemorySnapshot {
   }
 }
 
+const memorySummaryPollInterval = Duration(seconds: 5);
+
 typedef MemoryReader = Future<MemorySnapshot> Function();
 
 Future<MemorySnapshot?> _readMemory(WidgetRef ref, MemoryReader? reader) async {
@@ -118,7 +120,7 @@ class _MemoryInfoState extends ConsumerState<MemoryInfo>
   var _detailOpen = false;
 
   @override
-  Duration get pollInterval => const Duration(seconds: 5);
+  Duration get pollInterval => memorySummaryPollInterval;
 
   @override
   bool get canPoll => super.canPoll && !_detailOpen;

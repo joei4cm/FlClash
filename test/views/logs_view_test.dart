@@ -399,11 +399,12 @@ void main() {
     await tester.pump();
 
     final notifier = container.read(logsProvider.notifier);
+    final perBatch = (pausedMaxLogsLength - logCount) ~/ 3;
     for (var batch = 0; batch < 3; batch++) {
-      for (var i = 0; i < 600; i++) {
+      for (var i = 0; i < perBatch; i++) {
         notifier.add(
           Log(
-            payload: 'new ${batch * 600 + i}',
+            payload: 'new ${batch * perBatch + i}',
             dateTime: '2024-01-01 12:01:00',
           ),
         );

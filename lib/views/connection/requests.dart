@@ -19,6 +19,8 @@ import 'requests_memory.dart';
 /// segment of their own the DNS queries. The log the Core's events keep is
 /// shown as it changes; polling the open connections adds their speeds and
 /// settles what the events missed.
+const requestsPollInterval = Duration(seconds: 2);
+
 class RequestsView extends ConsumerStatefulWidget {
   final ScrollController? scrollController;
 
@@ -121,7 +123,7 @@ class _RequestsViewState extends ConsumerState<RequestsView>
   bool get showsConnectionTraffic => _segment == RequestsSegment.connections;
 
   @override
-  Duration get pollInterval => const Duration(seconds: 2);
+  Duration get pollInterval => requestsPollInterval;
 
   @override
   Future<void> poll(PollGuard isCurrent) async {
