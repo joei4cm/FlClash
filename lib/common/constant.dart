@@ -200,7 +200,7 @@ const proxiesListStoreKey = PageStorageKey<String>('proxies_list');
 const toolsStoreKey = PageStorageKey<String>('tools');
 const profilesStoreKey = PageStorageKey<String>('profiles');
 
-const defaultPrimaryColor = 0xFFF04D13;
+const defaultPrimaryColor = 0xFFF44847;
 
 const maxLogsLength = 500;
 const maxRequestsLength = 400;
