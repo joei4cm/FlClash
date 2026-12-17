@@ -399,7 +399,7 @@ void main() {
     await tester.pump();
 
     final notifier = container.read(logsProvider.notifier);
-    final perBatch = (pausedMaxLogsLength - logCount) ~/ 3;
+    const perBatch = (pausedMaxLogsLength - logCount) ~/ 3;
     for (var batch = 0; batch < 3; batch++) {
       for (var i = 0; i < perBatch; i++) {
         notifier.add(
