@@ -9179,6 +9179,96 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Tap to retry'**
   String get tapToRetry;
+
+  /// No description provided for @appRouting.
+  ///
+  /// In en, this message translates to:
+  /// **'App routing'**
+  String get appRouting;
+
+  /// No description provided for @appRoutingDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Send a local app or process through DIRECT, a group, or a node'**
+  String get appRoutingDesc;
+
+  /// No description provided for @appRoutingTip.
+  ///
+  /// In en, this message translates to:
+  /// **'These rules use PROCESS-NAME matching and apply as global added rules on every profile except custom ones; a profile can turn them off under Control global added rules. The Core looks up a connection\'s process when a rule needs it. On Android, use Access control instead.'**
+  String get appRoutingTip;
+
+  /// No description provided for @appRoutingEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No app routing rules yet'**
+  String get appRoutingEmpty;
+
+  /// No description provided for @appRoutingEmptyDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a process name (for example chrome.exe or Cursor) and choose DIRECT, REJECT, a group, or a node.'**
+  String get appRoutingEmptyDesc;
+
+  /// No description provided for @appRoutingRules.
+  ///
+  /// In en, this message translates to:
+  /// **'Process rules'**
+  String get appRoutingRules;
+
+  /// No description provided for @appRoutingAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add app route'**
+  String get appRoutingAdd;
+
+  /// No description provided for @appRoutingEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit app route'**
+  String get appRoutingEdit;
+
+  /// No description provided for @appRoutingProcessName.
+  ///
+  /// In en, this message translates to:
+  /// **'Process name'**
+  String get appRoutingProcessName;
+
+  /// No description provided for @appRoutingProcessHint.
+  ///
+  /// In en, this message translates to:
+  /// **'chrome.exe / Cursor / firefox'**
+  String get appRoutingProcessHint;
+
+  /// No description provided for @appRoutingPickProcess.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick running process'**
+  String get appRoutingPickProcess;
+
+  /// No description provided for @appRoutingPickProcessDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose from processes currently running on this computer'**
+  String get appRoutingPickProcessDesc;
+
+  /// No description provided for @appRoutingPickProcessTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Running processes'**
+  String get appRoutingPickProcessTitle;
+
+  /// No description provided for @appRoutingProcessLoadFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not list processes'**
+  String get appRoutingProcessLoadFailed;
+
+  /// No description provided for @appRoutingNoProcesses.
+  ///
+  /// In en, this message translates to:
+  /// **'No processes found'**
+  String get appRoutingNoProcesses;
 }
 
 class _AppLocalizationsDelegate

@@ -46,7 +46,7 @@ void main() {
 
     expect(readCount, 1);
 
-    await tester.pump(const Duration(seconds: 2));
+    await tester.pump(memorySummaryPollInterval);
     await tester.pump();
 
     expect(readCount, 2);
@@ -184,13 +184,13 @@ void main() {
     await tester.pump(const Duration(seconds: 1));
 
     app += 512 * 1024;
-    await tester.pump(const Duration(seconds: 1));
+    await tester.pump(memorySummaryPollInterval - const Duration(seconds: 1));
     await tester.pump();
     expect(reads, 2);
     expect(tester.hasRunningAnimations, isFalse);
 
     app = 100 * 1024 * 1024;
-    await tester.pump(const Duration(seconds: 2));
+    await tester.pump(memorySummaryPollInterval);
     await tester.pump();
     expect(reads, 3);
     expect(tester.hasRunningAnimations, isTrue);
@@ -262,7 +262,7 @@ void main() {
     expect(readCount, 1);
     expect(tester.takeException(), null);
 
-    await tester.pump(const Duration(seconds: 2));
+    await tester.pump(memorySummaryPollInterval);
     await tester.pump();
 
     expect(readCount, 2);
@@ -303,7 +303,7 @@ void main() {
 
     expect(readCount, 1);
 
-    await tester.pump(const Duration(seconds: 2));
+    await tester.pump(memorySummaryPollInterval);
     await tester.pump();
 
     expect(readCount, 2);
@@ -830,9 +830,9 @@ void main() {
         };
         addTearDown(() => debugOnRebuildDirtyWidget = previous);
 
-        await tester.pump(const Duration(seconds: 2));
+        await tester.pump(memorySummaryPollInterval);
         await tester.pump();
-        await tester.pump(const Duration(seconds: 2));
+        await tester.pump(memorySummaryPollInterval);
         await tester.pump();
 
         expect(reads, 3);

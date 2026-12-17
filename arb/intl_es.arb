@@ -1545,5 +1545,20 @@
   "geoIdentityOpenGeoMirrorShort": "Browser fingerprint alignment",
   "geoIdentityShowAdvanced": "Show advanced",
   "geoIdentityHideAdvanced": "Hide advanced",
-  "tapToRetry": "Toca para reintentar"
+  "tapToRetry": "Toca para reintentar",
+  "appRouting": "Enrutado de apps",
+  "appRoutingDesc": "Enviar una app o proceso local por DIRECT, un grupo o un nodo",
+  "appRoutingTip": "Estas reglas usan PROCESS-NAME y se aplican como reglas globales añadidas en todos los perfiles excepto los personalizados; un perfil puede desactivarlas en «Controlar las reglas añadidas globales». El Core busca el proceso de una conexión cuando una regla lo necesita. En Android usa el control de acceso.",
+  "appRoutingEmpty": "Aún no hay reglas de enrutado de apps",
+  "appRoutingEmptyDesc": "Añade un nombre de proceso (por ejemplo chrome.exe o Cursor) y elige DIRECT, REJECT, un grupo o un nodo.",
+  "appRoutingRules": "Reglas de proceso",
+  "appRoutingAdd": "Añadir ruta de app",
+  "appRoutingEdit": "Editar ruta de app",
+  "appRoutingProcessName": "Nombre del proceso",
+  "appRoutingProcessHint": "chrome.exe / Cursor / firefox",
+  "appRoutingPickProcess": "Elegir proceso en ejecución",
+  "appRoutingPickProcessDesc": "Elige entre los procesos en ejecución en este equipo",
+  "appRoutingPickProcessTitle": "Procesos en ejecución",
+  "appRoutingProcessLoadFailed": "No se pudieron listar los procesos",
+  "appRoutingNoProcesses": "No se encontraron procesos"
 }
