@@ -1407,7 +1407,7 @@ void main() {
     expect(copied, ['1.1.1.1:443']);
 
     live = [];
-    await tester.pump(const Duration(seconds: 1));
+    await tester.pump(requestsPollInterval);
     await tester.pumpAndSettle();
     expect(speeds(), findsNothing);
 
