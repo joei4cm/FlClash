@@ -5018,6 +5018,71 @@ class AppLocalizationsJa extends AppLocalizations {
   String get tapToRetry => 'タップして再試行';
 
   @override
+  String get restoreAutoSelect => '自動に戻す';
+
+  @override
+  String get groupTypeUrlTest => 'URLTest';
+
+  @override
+  String get groupTypeFallback => 'Fallback';
+
+  @override
+  String get groupTypeSmart => 'スマート';
+
+  @override
+  String autoGroupTitle(Object type) {
+    return '自動 · $type';
+  }
+
+  @override
+  String autoGroupCurrent(Object node) {
+    return '現在のノード：$node';
+  }
+
+  @override
+  String autoGroupOverride(Object node) {
+    return '手動上書き：$node';
+  }
+
+  @override
+  String autoGroupStickyRegion(Object region) {
+    return '優先地域：$region';
+  }
+
+  @override
+  String get autoGroupPickRegion => '地域で切り替え';
+
+  @override
+  String autoGroupTestingRegion(Object region) {
+    return '$region をテスト中…';
+  }
+
+  @override
+  String autoGroupRegionNodes(String region, int count) {
+    return '$region · $count';
+  }
+
+  @override
+  String get enableAutoSelect => '予備の自動グループを作成';
+
+  @override
+  String get enableAutoSelectCreateTip =>
+      '多くのサブスクは既に url-test/fallback を含みます。見つからない場合のみ「FlClash Auto」予備グループを作成しますか？プロファイルの戦略グループを Auto + PROXY に置き換えます（ノードは include-all-proxies で保持）。';
+
+  @override
+  String get enableAutoSelectFailed => '予備の自動グループの作成に失敗しました';
+
+  @override
+  String enableAutoSelectRestored(Object group) {
+    return '$group の自動選択を復元しました';
+  }
+
+  @override
+  String enableAutoSelectCreated(Object group) {
+    return '予備の自動グループ $group を作成しました。必要ならプロキシで選択してください。';
+  }
+
+  @override
   String get appRouting => 'アプリ振り分け';
 
   @override

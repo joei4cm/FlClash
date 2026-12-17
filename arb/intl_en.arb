@@ -1757,6 +1757,32 @@
   "geoIdentityShowAdvanced": "Show advanced",
   "geoIdentityHideAdvanced": "Hide advanced",
   "tapToRetry": "Tap to retry",
+  "restoreAutoSelect": "Restore auto",
+  "groupTypeUrlTest": "URLTest",
+  "groupTypeFallback": "Fallback",
+  "groupTypeSmart": "Smart",
+  "autoGroupTitle": "Auto · {type}",
+  "autoGroupCurrent": "Current node: {node}",
+  "autoGroupOverride": "Manual override: {node}",
+  "autoGroupStickyRegion": "Preferred region: {region}",
+  "autoGroupPickRegion": "Switch by region",
+  "autoGroupTestingRegion": "Testing {region}…",
+  "autoGroupRegionNodes": "{region} · {count}",
+  "@autoGroupRegionNodes": {
+    "placeholders": {
+      "region": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "enableAutoSelect": "Create fallback auto group",
+  "enableAutoSelectCreateTip": "Most subscriptions already include url-test/fallback. None was found here—create a simple “FlClash Auto” fallback group? It replaces the profile’s strategy groups with Auto + PROXY (nodes stay via include-all-proxies).",
+  "enableAutoSelectFailed": "Failed to create fallback auto group",
+  "enableAutoSelectRestored": "Auto select restored for {group}",
+  "enableAutoSelectCreated": "Created fallback auto group {group}. Select it under Proxies if needed.",
   "appRouting": "App routing",
   "appRoutingDesc": "Send a local app or process through DIRECT, a group, or a node",
   "appRoutingTip": "These rules use PROCESS-NAME matching and apply as global added rules on every profile except custom ones; a profile can turn them off under Control global added rules. The Core looks up a connection's process when a rule needs it. On Android, use Access control instead.",

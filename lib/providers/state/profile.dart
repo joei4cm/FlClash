@@ -141,6 +141,7 @@ Future<SetupState> setupState(Ref ref, int? profileId) async {
       );
       addedRules = normal.addedRules;
       script = normal.script;
+      proxyGroups = normal.proxyGroups;
     }
   }
   return SetupState(
@@ -208,14 +209,34 @@ Future<_CustomSetupRead> Function(Database) _customSetupReader(int profileId) =>
       },
     );
 
-Future<({List<Rule> addedRules, Script? script})> Function(Database)
-_normalSetupReader(int profileId, int? scriptId) =>
+typedef _NormalSetupRead = ({
+  List<Rule> addedRules,
+  Script? script,
+  List<ProxyGroup> proxyGroups,
+});
+
+Future<_NormalSetupRead> Function(Database) _normalSetupReader(
+  int profileId,
+  int? scriptId,
+) =>
     (db) async => (
       addedRules: await db.rulesDao.queryAddedRules(profileId).get(),
       script: scriptId == null
           ? null
           : await db.scriptsDao.get(scriptId).getSingleOrNull(),
+      proxyGroups: _fallbackProxyGroups(
+        await db.proxyGroupsDao.query(profileId).get(),
+      ),
     );
+
+/// A subscription keeps its own groups; only the fallback pair the app created
+/// for it is written over them.
+List<ProxyGroup> _fallbackProxyGroups(List<ProxyGroup> stored) => [
+  for (final group in stored)
+    if (group.name == flClashAutoGroupName ||
+        group.name == flClashProxyGroupName)
+      group,
+];
 
 /// Subscription profiles double as proxy providers for custom profiles.
 @riverpod

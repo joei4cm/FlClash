@@ -12,6 +12,17 @@ void main() {
     expect(decision.proxyName, 'US-1');
     expect(decision.reason, 'sticky');
   });
+
+  test('proxyGeoRegionOrder stays unique and includes US', () {
+    expect(proxyGeoRegionOrder, contains('US'));
+    expect(proxyGeoRegionOrder.toSet().length, proxyGeoRegionOrder.length);
+  });
+
+  test('AutoSelectDecision keeps proxy and reason', () {
+    const decision = AutoSelectDecision(proxyName: 'US-1', reason: 'sticky');
+    expect(decision.proxyName, 'US-1');
+    expect(decision.reason, 'sticky');
+  });
   test('inferProxyGeoRegion detects common tags', () {
     expect(inferProxyGeoRegion('US-AWS-01'), 'US');
     expect(inferProxyGeoRegion('US01'), 'US');

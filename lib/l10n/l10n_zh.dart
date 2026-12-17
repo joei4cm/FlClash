@@ -4966,6 +4966,71 @@ class AppLocalizationsZh extends AppLocalizations {
   String get tapToRetry => '点按重试';
 
   @override
+  String get restoreAutoSelect => '恢复自动';
+
+  @override
+  String get groupTypeUrlTest => '自动测速';
+
+  @override
+  String get groupTypeFallback => '故障转移';
+
+  @override
+  String get groupTypeSmart => '智能';
+
+  @override
+  String autoGroupTitle(Object type) {
+    return '自动 · $type';
+  }
+
+  @override
+  String autoGroupCurrent(Object node) {
+    return '当前节点：$node';
+  }
+
+  @override
+  String autoGroupOverride(Object node) {
+    return '手动覆盖：$node';
+  }
+
+  @override
+  String autoGroupStickyRegion(Object region) {
+    return '优选地区：$region';
+  }
+
+  @override
+  String get autoGroupPickRegion => '按地区切换';
+
+  @override
+  String autoGroupTestingRegion(Object region) {
+    return '正在测试 $region…';
+  }
+
+  @override
+  String autoGroupRegionNodes(String region, int count) {
+    return '$region · $count';
+  }
+
+  @override
+  String get enableAutoSelect => '创建备用自动组';
+
+  @override
+  String get enableAutoSelectCreateTip =>
+      '多数机场订阅已自带 url-test/fallback。当前配置未发现这类策略组——是否创建简单的 “FlClash Auto” 备用自动组？这会把配置中的策略组替换为 Auto + PROXY（节点仍通过 include-all-proxies 保留）。';
+
+  @override
+  String get enableAutoSelectFailed => '创建备用自动组失败';
+
+  @override
+  String enableAutoSelectRestored(Object group) {
+    return '已恢复 $group 的自动选优';
+  }
+
+  @override
+  String enableAutoSelectCreated(Object group) {
+    return '已创建备用自动组 $group。如需可在代理页选中它。';
+  }
+
+  @override
   String get appRouting => '应用分流';
 
   @override

@@ -217,6 +217,7 @@ class ProxiesAction extends _$ProxiesAction {
           for (final proxy in group.all) proxy.name,
         ],
       });
+      await AutoSelectSticky.enforce(ref, this, groups);
     } catch (e) {
       commonPrint.log(
         'updateGroups failed: $e',
@@ -245,15 +246,19 @@ class ProxiesAction extends _$ProxiesAction {
     ref.read(delayDataSourceProvider.notifier).setDelay(delay);
   }
 
-  Future<void> changeProxy({
+  Future<bool> changeProxy({
     required String groupName,
     required String proxyName,
+    bool persistOverride = true,
+    bool? closeConnections,
   }) async {
     final profilesAction = ref.read(profilesActionProvider.notifier);
     final rollbackName =
         _pendingSelectedRollback.remove(groupName) ??
         _currentSelectedName(groupName);
-    profilesAction.updateCurrentSelectedMap(groupName, proxyName);
+    if (persistOverride) {
+      profilesAction.updateCurrentSelectedMap(groupName, proxyName);
+    }
     final sync = ref.read(coreStateSyncProvider);
     final bool changed;
     sync.selectStarted(groupName);
@@ -266,19 +271,23 @@ class ProxiesAction extends _$ProxiesAction {
         'changeProxy($groupName -> $proxyName) failed: $error',
         logLevel: coreFailureLogLevel(error),
       );
-      profilesAction.updateCurrentSelectedMap(groupName, rollbackName);
+      if (persistOverride) {
+        profilesAction.updateCurrentSelectedMap(groupName, rollbackName);
+      }
       sync.selectEnded(groupName, null);
       dialogs.showBanner(
         currentAppLocalizations.changeProxyFailedTip,
         level: BannerLevel.error,
       );
-      return;
+      return false;
     }
     if (!changed) {
-      return;
+      return true;
     }
+    final shouldClose =
+        closeConnections ?? ref.read(appSettingProvider).closeConnections;
     try {
-      if (ref.read(appSettingProvider).closeConnections) {
+      if (shouldClose) {
         await _core.api.closeConnections();
       } else {
         await _core.api.resetNetwork();
@@ -291,6 +300,7 @@ class ProxiesAction extends _$ProxiesAction {
     }
     // After the reset, which closes the probes out through the tunnel too.
     ref.read(routeTrackerProvider.notifier).markPicked();
+    return true;
   }
 
   Future<void> updateProvider(

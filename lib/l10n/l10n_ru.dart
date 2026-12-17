@@ -5269,6 +5269,71 @@ class AppLocalizationsRu extends AppLocalizations {
   String get tapToRetry => 'Нажмите, чтобы повторить';
 
   @override
+  String get restoreAutoSelect => 'Вернуть авто';
+
+  @override
+  String get groupTypeUrlTest => 'URLTest';
+
+  @override
+  String get groupTypeFallback => 'Fallback';
+
+  @override
+  String get groupTypeSmart => 'Умный';
+
+  @override
+  String autoGroupTitle(Object type) {
+    return 'Авто · $type';
+  }
+
+  @override
+  String autoGroupCurrent(Object node) {
+    return 'Текущий узел: $node';
+  }
+
+  @override
+  String autoGroupOverride(Object node) {
+    return 'Ручной выбор: $node';
+  }
+
+  @override
+  String autoGroupStickyRegion(Object region) {
+    return 'Предпочтительный регион: $region';
+  }
+
+  @override
+  String get autoGroupPickRegion => 'Переключить по региону';
+
+  @override
+  String autoGroupTestingRegion(Object region) {
+    return 'Проверка $region…';
+  }
+
+  @override
+  String autoGroupRegionNodes(String region, int count) {
+    return '$region · $count';
+  }
+
+  @override
+  String get enableAutoSelect => 'Создать запасную автогруппу';
+
+  @override
+  String get enableAutoSelectCreateTip =>
+      'В большинстве подписок уже есть url-test/fallback. Здесь не найдено — создать простую запасную группу «FlClash Auto»? Группы стратегий профиля будут заменены на Auto + PROXY (узлы сохраняются через include-all-proxies).';
+
+  @override
+  String get enableAutoSelectFailed => 'Не удалось создать запасную автогруппу';
+
+  @override
+  String enableAutoSelectRestored(Object group) {
+    return 'Автовыбор восстановлен для $group';
+  }
+
+  @override
+  String enableAutoSelectCreated(Object group) {
+    return 'Создана запасная автогруппа $group. При необходимости выберите её в Proxies.';
+  }
+
+  @override
   String get appRouting => 'Маршрутизация приложений';
 
   @override

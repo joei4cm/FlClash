@@ -5314,6 +5314,72 @@ class AppLocalizationsEs extends AppLocalizations {
   String get tapToRetry => 'Toca para reintentar';
 
   @override
+  String get restoreAutoSelect => 'Restaurar automático';
+
+  @override
+  String get groupTypeUrlTest => 'URLTest';
+
+  @override
+  String get groupTypeFallback => 'Fallback';
+
+  @override
+  String get groupTypeSmart => 'Inteligente';
+
+  @override
+  String autoGroupTitle(Object type) {
+    return 'Auto · $type';
+  }
+
+  @override
+  String autoGroupCurrent(Object node) {
+    return 'Nodo actual: $node';
+  }
+
+  @override
+  String autoGroupOverride(Object node) {
+    return 'Selección manual: $node';
+  }
+
+  @override
+  String autoGroupStickyRegion(Object region) {
+    return 'Región preferida: $region';
+  }
+
+  @override
+  String get autoGroupPickRegion => 'Cambiar por región';
+
+  @override
+  String autoGroupTestingRegion(Object region) {
+    return 'Probando $region…';
+  }
+
+  @override
+  String autoGroupRegionNodes(String region, int count) {
+    return '$region · $count';
+  }
+
+  @override
+  String get enableAutoSelect => 'Crear grupo automático de respaldo';
+
+  @override
+  String get enableAutoSelectCreateTip =>
+      'La mayoría de las suscripciones ya incluyen url-test/fallback. Aquí no se encontró ninguno: ¿crear un grupo de respaldo “FlClash Auto”? Sustituye los grupos de estrategia del perfil por Auto + PROXY (los nodos se mantienen con include-all-proxies).';
+
+  @override
+  String get enableAutoSelectFailed =>
+      'No se pudo crear el grupo automático de respaldo';
+
+  @override
+  String enableAutoSelectRestored(Object group) {
+    return 'Selección automática restaurada para $group';
+  }
+
+  @override
+  String enableAutoSelectCreated(Object group) {
+    return 'Grupo automático de respaldo $group creado. Selecciónalo en Proxies si hace falta.';
+  }
+
+  @override
   String get appRouting => 'Enrutado de apps';
 
   @override

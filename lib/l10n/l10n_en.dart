@@ -5261,6 +5261,71 @@ class AppLocalizationsEn extends AppLocalizations {
   String get tapToRetry => 'Tap to retry';
 
   @override
+  String get restoreAutoSelect => 'Restore auto';
+
+  @override
+  String get groupTypeUrlTest => 'URLTest';
+
+  @override
+  String get groupTypeFallback => 'Fallback';
+
+  @override
+  String get groupTypeSmart => 'Smart';
+
+  @override
+  String autoGroupTitle(Object type) {
+    return 'Auto · $type';
+  }
+
+  @override
+  String autoGroupCurrent(Object node) {
+    return 'Current node: $node';
+  }
+
+  @override
+  String autoGroupOverride(Object node) {
+    return 'Manual override: $node';
+  }
+
+  @override
+  String autoGroupStickyRegion(Object region) {
+    return 'Preferred region: $region';
+  }
+
+  @override
+  String get autoGroupPickRegion => 'Switch by region';
+
+  @override
+  String autoGroupTestingRegion(Object region) {
+    return 'Testing $region…';
+  }
+
+  @override
+  String autoGroupRegionNodes(String region, int count) {
+    return '$region · $count';
+  }
+
+  @override
+  String get enableAutoSelect => 'Create fallback auto group';
+
+  @override
+  String get enableAutoSelectCreateTip =>
+      'Most subscriptions already include url-test/fallback. None was found here—create a simple “FlClash Auto” fallback group? It replaces the profile’s strategy groups with Auto + PROXY (nodes stay via include-all-proxies).';
+
+  @override
+  String get enableAutoSelectFailed => 'Failed to create fallback auto group';
+
+  @override
+  String enableAutoSelectRestored(Object group) {
+    return 'Auto select restored for $group';
+  }
+
+  @override
+  String enableAutoSelectCreated(Object group) {
+    return 'Created fallback auto group $group. Select it under Proxies if needed.';
+  }
+
+  @override
   String get appRouting => 'App routing';
 
   @override

@@ -9,6 +9,7 @@ import 'package:fl_clash/widgets/widgets.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import 'auto_group_bar.dart';
 import 'card.dart';
 import 'common.dart';
 import 'group_tabs.dart';
@@ -253,7 +254,7 @@ class ProxyGroupView extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final proxies = group.all;
-    return Scrollbar(
+    final grid = Scrollbar(
       controller: controller,
       thumbVisibility: true,
       child: ArrivalCacheExtentBuilder(
@@ -287,6 +288,18 @@ class ProxyGroupView extends ConsumerWidget {
           },
         ),
       ),
+    );
+    if (!group.type.isComputedSelected) {
+      return grid;
+    }
+    return Column(
+      children: [
+        Padding(
+          padding: context.listInsets.page(bottom: 16),
+          child: AutoGroupBar(group: group),
+        ),
+        Expanded(child: grid),
+      ],
     );
   }
 }

@@ -9180,6 +9180,102 @@ abstract class AppLocalizations {
   /// **'Tap to retry'**
   String get tapToRetry;
 
+  /// No description provided for @restoreAutoSelect.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore auto'**
+  String get restoreAutoSelect;
+
+  /// No description provided for @groupTypeUrlTest.
+  ///
+  /// In en, this message translates to:
+  /// **'URLTest'**
+  String get groupTypeUrlTest;
+
+  /// No description provided for @groupTypeFallback.
+  ///
+  /// In en, this message translates to:
+  /// **'Fallback'**
+  String get groupTypeFallback;
+
+  /// No description provided for @groupTypeSmart.
+  ///
+  /// In en, this message translates to:
+  /// **'Smart'**
+  String get groupTypeSmart;
+
+  /// No description provided for @autoGroupTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Auto · {type}'**
+  String autoGroupTitle(Object type);
+
+  /// No description provided for @autoGroupCurrent.
+  ///
+  /// In en, this message translates to:
+  /// **'Current node: {node}'**
+  String autoGroupCurrent(Object node);
+
+  /// No description provided for @autoGroupOverride.
+  ///
+  /// In en, this message translates to:
+  /// **'Manual override: {node}'**
+  String autoGroupOverride(Object node);
+
+  /// No description provided for @autoGroupStickyRegion.
+  ///
+  /// In en, this message translates to:
+  /// **'Preferred region: {region}'**
+  String autoGroupStickyRegion(Object region);
+
+  /// No description provided for @autoGroupPickRegion.
+  ///
+  /// In en, this message translates to:
+  /// **'Switch by region'**
+  String get autoGroupPickRegion;
+
+  /// No description provided for @autoGroupTestingRegion.
+  ///
+  /// In en, this message translates to:
+  /// **'Testing {region}…'**
+  String autoGroupTestingRegion(Object region);
+
+  /// No description provided for @autoGroupRegionNodes.
+  ///
+  /// In en, this message translates to:
+  /// **'{region} · {count}'**
+  String autoGroupRegionNodes(String region, int count);
+
+  /// No description provided for @enableAutoSelect.
+  ///
+  /// In en, this message translates to:
+  /// **'Create fallback auto group'**
+  String get enableAutoSelect;
+
+  /// No description provided for @enableAutoSelectCreateTip.
+  ///
+  /// In en, this message translates to:
+  /// **'Most subscriptions already include url-test/fallback. None was found here—create a simple “FlClash Auto” fallback group? It replaces the profile’s strategy groups with Auto + PROXY (nodes stay via include-all-proxies).'**
+  String get enableAutoSelectCreateTip;
+
+  /// No description provided for @enableAutoSelectFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Failed to create fallback auto group'**
+  String get enableAutoSelectFailed;
+
+  /// No description provided for @enableAutoSelectRestored.
+  ///
+  /// In en, this message translates to:
+  /// **'Auto select restored for {group}'**
+  String enableAutoSelectRestored(Object group);
+
+  /// No description provided for @enableAutoSelectCreated.
+  ///
+  /// In en, this message translates to:
+  /// **'Created fallback auto group {group}. Select it under Proxies if needed.'**
+  String enableAutoSelectCreated(Object group);
+
   /// No description provided for @appRouting.
   ///
   /// In en, this message translates to:

@@ -495,6 +495,57 @@ void main() {
       },
     );
 
+    test('an explicit closeConnections overrides the setting', () async {
+      final container = buildContainer();
+      container.read(appSettingProvider.notifier).value = const AppSettingProps(
+        closeConnections: true,
+      );
+
+      await actionOf(container).changeProxy(
+        groupName: 'Proxy',
+        proxyName: 'HK-01',
+        closeConnections: false,
+      );
+
+      verify(mocks.api.resetNetwork).called(1);
+      verifyNever(mocks.api.closeConnections);
+    });
+
+    test('leaves the persisted selection alone when told not to', () async {
+      final container = buildContainer(profile: _selectedProfile('HK-00'));
+
+      final switched = await actionOf(container).changeProxy(
+        groupName: 'Proxy',
+        proxyName: 'HK-01',
+        persistOverride: false,
+      );
+
+      expect(switched, isTrue);
+      verify(() => mocks.api.selectProxy('Proxy', 'HK-01')).called(1);
+      expect(container.read(currentProfileProvider)?.selectedMap, {
+        'Proxy': 'HK-00',
+      });
+    });
+
+    test('reports whether the Core took the switch', () async {
+      final container = buildContainer(profile: _selectedProfile('HK-00'));
+      final action = actionOf(container);
+
+      expect(
+        await action.changeProxy(groupName: 'Proxy', proxyName: 'HK-01'),
+        isTrue,
+      );
+
+      when(
+        () => mocks.api.selectProxy(any(), any()),
+      ).thenThrow(StateError('core down'));
+
+      expect(
+        await action.changeProxy(groupName: 'Proxy', proxyName: 'HK-02'),
+        isFalse,
+      );
+    });
+
     test('rolls the selection back when the Core refuses the switch', () async {
       when(() => mocks.api.selectProxy(any(), any())).thenThrow(
         const CoreMethodException(

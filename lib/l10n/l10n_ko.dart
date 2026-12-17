@@ -5111,6 +5111,71 @@ class AppLocalizationsKo extends AppLocalizations {
   String get tapToRetry => '탭하여 다시 시도';
 
   @override
+  String get restoreAutoSelect => '자동으로 복원';
+
+  @override
+  String get groupTypeUrlTest => 'URLTest';
+
+  @override
+  String get groupTypeFallback => 'Fallback';
+
+  @override
+  String get groupTypeSmart => '스마트';
+
+  @override
+  String autoGroupTitle(Object type) {
+    return '자동 · $type';
+  }
+
+  @override
+  String autoGroupCurrent(Object node) {
+    return '현재 노드: $node';
+  }
+
+  @override
+  String autoGroupOverride(Object node) {
+    return '수동 선택: $node';
+  }
+
+  @override
+  String autoGroupStickyRegion(Object region) {
+    return '선호 지역: $region';
+  }
+
+  @override
+  String get autoGroupPickRegion => '지역으로 전환';
+
+  @override
+  String autoGroupTestingRegion(Object region) {
+    return '$region 테스트 중…';
+  }
+
+  @override
+  String autoGroupRegionNodes(String region, int count) {
+    return '$region · $count';
+  }
+
+  @override
+  String get enableAutoSelect => '대체 자동 그룹 만들기';
+
+  @override
+  String get enableAutoSelectCreateTip =>
+      '대부분의 구독에는 이미 url-test/fallback이 있습니다. 여기서는 찾지 못했습니다. 간단한 “FlClash Auto” 대체 그룹을 만들까요? 프로필의 전략 그룹을 Auto + PROXY로 교체합니다(노드는 include-all-proxies로 유지).';
+
+  @override
+  String get enableAutoSelectFailed => '대체 자동 그룹을 만들지 못했습니다';
+
+  @override
+  String enableAutoSelectRestored(Object group) {
+    return '$group의 자동 선택을 복원했습니다';
+  }
+
+  @override
+  String enableAutoSelectCreated(Object group) {
+    return '대체 자동 그룹 $group을(를) 만들었습니다. 필요하면 프록시에서 선택하세요.';
+  }
+
+  @override
   String get appRouting => '앱 라우팅';
 
   @override

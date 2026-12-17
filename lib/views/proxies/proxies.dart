@@ -110,7 +110,45 @@ class _ProxiesViewState extends ConsumerState<ProxiesView> {
               state.copyWith(hideTimeoutProxies: !state.hideTimeoutProxies),
         ),
       ),
+      if (!ref
+          .read(groupsProvider)
+          .any((group) => group.type.isComputedSelected))
+        PopupMenuItem(
+          glyph: AppGlyphs.bolt,
+          label: appLocalizations.enableAutoSelect,
+          section: const PopupMenuSection(),
+          onPressed: () => _enableAutoSelect(context),
+        ),
     ];
+  }
+
+  Future<void> _enableAutoSelect(BuildContext context) async {
+    final appLocalizations = context.appLocalizations;
+    final confirmed = await dialogs.showMessage(
+      title: appLocalizations.enableAutoSelect,
+      message: TextSpan(text: appLocalizations.enableAutoSelectCreateTip),
+    );
+    if (confirmed != true || !mounted) {
+      return;
+    }
+    final result = await enableAutoSelectWithContainer(ref);
+    final message = _autoSelectMessage(result);
+    dialogs.showBanner(message);
+  }
+
+  String _autoSelectMessage(AutoSelectResult result) {
+    final l10n = context.appLocalizations;
+    return switch (result.message) {
+      'no_profile' => l10n.nullProfileDesc,
+      'create_failed' => l10n.enableAutoSelectFailed,
+      _ when result.enabledExisting => l10n.enableAutoSelectRestored(
+        result.groupName ?? '',
+      ),
+      _ when result.createdGroups => l10n.enableAutoSelectCreated(
+        result.groupName ?? '',
+      ),
+      _ => l10n.enableAutoSelectFailed,
+    };
   }
 
   IconButtonData? _buildPrimaryAction() {

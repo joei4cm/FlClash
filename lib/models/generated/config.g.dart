@@ -106,6 +106,12 @@ _AppSettingProps _$AppSettingPropsFromJson(
       : RequestsViewProps.fromJson(
           json['requestsView'] as Map<String, dynamic>,
         ),
+  autoSelectStickyGeo: json['autoSelectStickyGeo'] as bool? ?? false,
+  autoSelectStickyGeoByGroup:
+      (json['autoSelectStickyGeoByGroup'] as Map<String, dynamic>?)?.map(
+        (k, e) => MapEntry(k, e as String),
+      ) ??
+      const {},
   strategyLanePolicies:
       (json['strategyLanePolicies'] as Map<String, dynamic>?)?.map(
         (k, e) => MapEntry(k, e as String),
@@ -156,6 +162,8 @@ Map<String, dynamic> _$AppSettingPropsToJson(_AppSettingProps instance) =>
       'tableColumnWidths': instance.tableColumnWidths,
       'usagePeriod': _$UsagePeriodEnumMap[instance.usagePeriod]!,
       'requestsView': instance.requestsView,
+      'autoSelectStickyGeo': instance.autoSelectStickyGeo,
+      'autoSelectStickyGeoByGroup': instance.autoSelectStickyGeoByGroup,
       'strategyLanePolicies': instance.strategyLanePolicies,
     };
 
