@@ -143,12 +143,12 @@ const List<DashboardWidget> defaultDashboardWidgets = [
   DashboardWidget.outboundMode,
   DashboardWidget.vpnButton,
   DashboardWidget.networkTakeover,
-  DashboardWidget.outboundLocation,
   DashboardWidget.intranetIp,
   DashboardWidget.serviceStatus,
   DashboardWidget.profiles,
   DashboardWidget.proxyGroups,
   DashboardWidget.connectionStats,
+  DashboardWidget.outboundLocation,
 ];
 
 /// A phone starts without the VPN switch and the diagnostic cards, which stay
