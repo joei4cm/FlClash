@@ -128,7 +128,7 @@ void main() {
     expect(find.textContaining('alpha.test'), findsNothing);
 
     readConnections = () => [_tracker(id: 1, host: 'alpha.test')];
-    await tester.pump(const Duration(seconds: 1));
+    await tester.pump(requestsPollInterval);
     await pumpSettled(tester);
 
     expect(find.byType(NullStatus), findsNothing);

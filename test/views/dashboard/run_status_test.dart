@@ -482,8 +482,13 @@ void main() {
           isTrue,
         );
         expect(find.byType(ExitStatusPreview), findsNWidgets(2));
-        // The card behind the sheet looks it up; the two previews do not.
-        expect(ips!.watched, [routedOutbound]);
+        // The card behind the sheet looks it up, and so does the location
+        // card where the view is tall enough to build it; the two previews do
+        // not.
+        expect(ips!.watched, [
+          routedOutbound,
+          if (size.height > 1000) routedOutbound,
+        ]);
 
         await tester.pumpWidget(const SizedBox.shrink());
         await tester.pump(const Duration(seconds: 5));

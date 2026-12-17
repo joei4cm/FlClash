@@ -624,7 +624,7 @@ void main() {
     expect(find.byType(MitmExchangeView), findsOneWidget);
 
     page = const MitmQueryPage(capturing: true, version: 0);
-    await tester.pump(const Duration(seconds: 1));
+    await tester.pump(requestsPollInterval);
     await tester.pumpAndSettle();
 
     expect(find.byType(MitmExchangeView), findsNothing);
@@ -655,7 +655,7 @@ void main() {
       version: 0,
       exchanges: [_summary(1, path: '/other')],
     );
-    await tester.pump(const Duration(seconds: 1));
+    await tester.pump(requestsPollInterval);
     await tester.pumpAndSettle();
 
     expect(find.text('/other'), findsOneWidget);
