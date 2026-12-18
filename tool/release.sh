@@ -15,8 +15,11 @@ dry_run=0
 
 usage() {
   cat <<'EOF'
-Usage: tool/release.sh <pre|stable> [options]
+Usage: tool/release.sh <rs|pre|stable> [options]
 
+  rs                 Tag the next vX.Y.Z-rs.N prerelease on HEAD, no commit.
+                     This line publishes Concord builds as rs prereleases so
+                     Meta clients, which follow vX.Y.Z, are not offered them.
   pre                Tag the next vX.Y.Z-pre.N prerelease on HEAD, no commit.
   stable             Write the changelog, pause for edits, commit it, and
                      tag vX.Y.Z.
@@ -27,8 +30,8 @@ so neither mode writes a build number into pubspec.yaml.
 Options:
   --version X.Y.Z    Target app version. Defaults to the pubspec version,
                      bumping the patch when that version is already tagged.
-  --rebuild          With pre: tag vX.Y.Z-pre.N+M, rebuilding the newest
-                     prerelease N instead of starting N+1.
+  --rebuild          With rs or pre: tag vX.Y.Z-rs.N+M or vX.Y.Z-pre.N+M,
+                     rebuilding the newest prerelease N instead of starting N+1.
   --push             Push the branch and the tag once the local steps pass.
   --remote NAME      Remote to push to (default origin).
   --yes              Skip the confirmation prompt and the changelog pause.
@@ -36,8 +39,9 @@ Options:
   -h, --help         Show this help.
 
 Examples:
+  tool/release.sh rs --push             # v1.0.0-rs.1, notes rendered by CI
+  tool/release.sh rs --rebuild --push   # v1.0.0-rs.1+1 after a fix
   tool/release.sh pre --push            # v0.8.97-pre.1, notes rendered by CI
-  tool/release.sh pre --rebuild --push  # v0.8.97-pre.1+1 after a fix
   tool/release.sh stable --push         # v0.8.97 with a chore(release) commit
 EOF
 }
@@ -49,7 +53,7 @@ die() {
 
 while (($#)); do
   case "$1" in
-    pre | stable)
+    rs | pre | stable)
       [[ -z "$mode" ]] || die "mode given twice: $mode and $1"
       mode="$1"
       ;;
@@ -98,9 +102,9 @@ fi
 
 branch="$(git rev-parse --abbrev-ref HEAD)"
 [[ "$branch" != "HEAD" ]] || die "detached HEAD; check out a branch first"
-if [[ "$branch" != "main" ]]; then
-  echo "note: releasing from '$branch', not main. CI triggers on the tag, so"
-  echo "      this publishes '$branch' while main stays behind."
+if [[ "$branch" != "production-2.0" ]]; then
+  echo "note: releasing from '$branch', not production-2.0. CI triggers on the tag, so"
+  echo "      this publishes '$branch' while production-2.0 stays behind."
 fi
 
 current="$(pubspec_version)"
@@ -136,7 +140,7 @@ if [[ "$mode" != "stable" ]]; then
     tag="v$version-$mode.$(((${last:-0}) + 1))"
   fi
 else
-  ((rebuild == 0)) || die "--rebuild only applies to pre"
+  ((rebuild == 0)) || die "--rebuild only applies to rs or pre"
   tag="v$version"
 fi
 

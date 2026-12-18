@@ -54,4 +54,13 @@ void main() {
     expect(result.stdout, contains('changelog.json cannot be read'));
     expect(run('git', ['status', '--porcelain']).stdout, isEmpty);
   });
+
+  test('an rs dry run plans the next rs prerelease', () {
+    final result = run('bash', ['tool/release.sh', 'rs', '--dry-run']);
+
+    expect(result.exitCode, 0, reason: '${result.stderr}');
+    expect(result.stdout, contains('tag       : v1.0.0-rs.1'));
+    expect(run('git', ['tag', '--list']).stdout, isEmpty);
+    expect(run('git', ['status', '--porcelain']).stdout, isEmpty);
+  });
 }

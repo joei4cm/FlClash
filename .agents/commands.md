@@ -403,6 +403,9 @@ the patch when pubspec still names an already tagged one), prints the notes the 
 `--push`:
 
 ```bash
+tool/release.sh rs --dry-run             # plan and notes, changes nothing
+tool/release.sh rs --push                # tag vX.Y.Z-rs.N on HEAD, push; no commit
+tool/release.sh rs --rebuild --push      # tag vX.Y.Z-rs.N+M on HEAD after a fix
 tool/release.sh pre --dry-run            # plan and notes, changes nothing
 tool/release.sh pre --push               # tag vX.Y.Z-pre.N on HEAD, push; no commit
 tool/release.sh pre --rebuild --push     # tag vX.Y.Z-pre.N+M on HEAD after a fix
@@ -437,7 +440,7 @@ in `CHANGELOG.md`, and are never regenerated.
 (`git tag --merged`). A branch cut before the newest release cannot derive that version at all, so `verify` names it as
 skipped and moves on instead of reporting drift that does not exist.
 
-Prerelease tags (`v0.8.96-pre.N[+M]`) skip the release commit, and CI renders their notes with `build --unreleased`.
+Prerelease tags (`v1.0.0-rs.N[+M]`, and the older `v0.8.96-pre.N[+M]`) skip the release commit, and CI renders their notes with `build --unreleased`. Concord builds on this branch use the rs line so a Meta install is not offered them.
 They publish a GitHub release marked as a prerelease and never as latest, with the same files as a stable one, and the
 update check offers them only on the prerelease update channel. `build --unreleased` reads the
 version from `pubspec.yaml`, which the upload job has already set from the tag, and refuses to collect anything while
