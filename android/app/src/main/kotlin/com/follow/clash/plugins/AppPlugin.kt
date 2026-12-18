@@ -1,6 +1,7 @@
 package com.follow.clash.plugins
 
 import android.app.Activity
+import android.app.ActivityManager
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
@@ -18,6 +19,7 @@ import com.follow.clash.SystemCaStore
 import com.follow.clash.VpnConsentRequest
 import com.follow.clash.common.Components
 import com.follow.clash.common.GlobalState
+import com.follow.clash.common.R as CommonR
 import com.follow.clash.common.registerReceiverCompat
 import com.follow.clash.getPackageIconPath
 import com.follow.clash.getPackageLabel
@@ -213,6 +215,19 @@ class AppPlugin : FlutterPlugin, MethodChannel.MethodCallHandler, ActivityAware 
             }
 
             "openAppSettings" -> result.success(systemActions.openAppSettings())
+            "getLauncherIcon" -> result.success(currentLauncherIcon())
+            "setLauncherIcon" -> {
+                val id = call.argument<String>("id")
+                if (id.isNullOrBlank()) {
+                    result.error("INVALID_ARGUMENT", "Launcher icon id is required", null)
+                } else {
+                    result.success(setLauncherIcon(id))
+                }
+            }
+            "setAppDisplayName" -> {
+                setAppDisplayName(call.argument<String>("name").orEmpty())
+                result.success(null)
+            }
             "getLastExitInfo" -> reply(result) { GlobalState.lastExitInfo() }
             "locateCaCertificate" -> reply(result) {
                 SystemCaStore.locate(requireNotNull(call.argument<ByteArray>("der")))
@@ -349,6 +364,7 @@ class AppPlugin : FlutterPlugin, MethodChannel.MethodCallHandler, ActivityAware 
         activity = binding.activity
         binding.addActivityResultListener(activityResultListener)
         binding.addRequestPermissionsResultListener(permissionsResultListener)
+        applyTaskDescription(savedDisplayName())
         if (isTelevision) {
             ViewCompat.setOnApplyWindowInsetsListener(
                 binding.activity.window.decorView,
@@ -391,5 +407,77 @@ class AppPlugin : FlutterPlugin, MethodChannel.MethodCallHandler, ActivityAware 
         channel.invokeMethod("exit", null)
         detachFromActivity()
         permissions.cancelAll()
+    }
+
+    private fun currentLauncherIcon(): String {
+        val pm = GlobalState.application.packageManager
+        for ((id, component) in Components.launcherIcons) {
+            val state = pm.getComponentEnabledSetting(component)
+            val enabled = when (state) {
+                PackageManager.COMPONENT_ENABLED_STATE_ENABLED -> true
+                PackageManager.COMPONENT_ENABLED_STATE_DISABLED -> false
+                else -> component.className.endsWith(".IconClassic")
+            }
+            if (enabled) return id
+        }
+        return "classic"
+    }
+
+    private fun setLauncherIcon(id: String): Boolean {
+        val match = Components.launcherIcons.firstOrNull { it.first == id } ?: return false
+        val pm = GlobalState.application.packageManager
+        for ((_, component) in Components.launcherIcons) {
+            val enable = component == match.second
+            pm.setComponentEnabledSetting(
+                component,
+                if (enable) {
+                    PackageManager.COMPONENT_ENABLED_STATE_ENABLED
+                } else {
+                    PackageManager.COMPONENT_ENABLED_STATE_DISABLED
+                },
+                PackageManager.DONT_KILL_APP,
+            )
+        }
+        return true
+    }
+
+    private fun savedDisplayName(): String {
+        val prefs = GlobalState.application
+            .getSharedPreferences(DISPLAY_PREFS, Context.MODE_PRIVATE)
+        return prefs.getString(DISPLAY_NAME_KEY, null)?.takeIf { it.isNotBlank() }
+            ?: GlobalState.application.getString(CommonR.string.app_name)
+    }
+
+    private fun applyTaskDescription(label: String) {
+        onMainThread {
+            val current = activity ?: return@onMainThread
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+                current.setTaskDescription(
+                    ActivityManager.TaskDescription.Builder()
+                        .setLabel(label)
+                        .build(),
+                )
+            } else {
+                @Suppress("DEPRECATION")
+                current.setTaskDescription(ActivityManager.TaskDescription(label))
+            }
+        }
+    }
+
+    private fun setAppDisplayName(name: String) {
+        val label = name.ifBlank {
+            GlobalState.application.getString(CommonR.string.app_name)
+        }
+        GlobalState.application
+            .getSharedPreferences(DISPLAY_PREFS, Context.MODE_PRIVATE)
+            .edit()
+            .putString(DISPLAY_NAME_KEY, label)
+            .apply()
+        applyTaskDescription(label)
+    }
+
+    companion object {
+        private const val DISPLAY_PREFS = "flclash_display"
+        private const val DISPLAY_NAME_KEY = "app_display_name"
     }
 }

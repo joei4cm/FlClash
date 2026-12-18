@@ -5221,4 +5221,73 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get appRoutingNoProcesses => '프로세스를 찾을 수 없습니다';
+
+  @override
+  String get launcherIcon => '앱 아이콘';
+
+  @override
+  String get launcherIconClassic => '클래식';
+
+  @override
+  String get launcherIconFrost => '프로스트';
+
+  @override
+  String get launcherIconMidnight => '미드나잇';
+
+  @override
+  String get launcherIconIndigo => '인디고';
+
+  @override
+  String get launcherIconTide => '타이드';
+
+  @override
+  String get launcherIconGraphite => '그래파이트';
+
+  @override
+  String get appDisplayName => '앱 이름';
+
+  @override
+  String get appDisplayNameDefaultTip => '기본: FlClash (홈 화면 이름은 런처에 따라 다름)';
+
+  @override
+  String get launcherIconKittyOrange => '주황 고양이';
+
+  @override
+  String get launcherIconKittyCheese => '치즈 고양이';
+
+  @override
+  String get launcherIconKittyBlack => '검은 고양이';
+
+  @override
+  String get launcherIconKittyCalico => '삼색 고양이';
+
+  @override
+  String get launcherIconPuppyDachshund => '닥스훈트';
+
+  @override
+  String get launcherIconPuppyBulldog => '불독';
+
+  @override
+  String get launcherIconPuppyCorgi => '코기';
+
+  @override
+  String get launcherIconBunny => '토끼';
+
+  @override
+  String get launcherIconHamster => '햄스터';
+
+  @override
+  String get launcherIconOtter => '수달';
+
+  @override
+  String get launcherIconSectionBrand => '브랜드';
+
+  @override
+  String get launcherIconSectionKitty => '고양이';
+
+  @override
+  String get launcherIconSectionPuppy => '강아지';
+
+  @override
+  String get launcherIconSectionAnimal => '다른 동물';
 }

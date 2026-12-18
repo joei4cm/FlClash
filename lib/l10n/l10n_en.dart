@@ -5373,4 +5373,74 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get appRoutingNoProcesses => 'No processes found';
+
+  @override
+  String get launcherIcon => 'App icon';
+
+  @override
+  String get launcherIconClassic => 'Classic';
+
+  @override
+  String get launcherIconFrost => 'Frost';
+
+  @override
+  String get launcherIconMidnight => 'Midnight';
+
+  @override
+  String get launcherIconIndigo => 'Indigo';
+
+  @override
+  String get launcherIconTide => 'Tide';
+
+  @override
+  String get launcherIconGraphite => 'Graphite';
+
+  @override
+  String get appDisplayName => 'App name';
+
+  @override
+  String get appDisplayNameDefaultTip =>
+      'Default: FlClash (home-screen label depends on the launcher)';
+
+  @override
+  String get launcherIconKittyOrange => 'Orange kitty';
+
+  @override
+  String get launcherIconKittyCheese => 'Cheese kitty';
+
+  @override
+  String get launcherIconKittyBlack => 'Black kitty';
+
+  @override
+  String get launcherIconKittyCalico => 'Calico kitty';
+
+  @override
+  String get launcherIconPuppyDachshund => 'Dachshund';
+
+  @override
+  String get launcherIconPuppyBulldog => 'Bulldog';
+
+  @override
+  String get launcherIconPuppyCorgi => 'Corgi';
+
+  @override
+  String get launcherIconBunny => 'Bunny';
+
+  @override
+  String get launcherIconHamster => 'Hamster';
+
+  @override
+  String get launcherIconOtter => 'Otter';
+
+  @override
+  String get launcherIconSectionBrand => 'Brand';
+
+  @override
+  String get launcherIconSectionKitty => 'Cats';
+
+  @override
+  String get launcherIconSectionPuppy => 'Dogs';
+
+  @override
+  String get launcherIconSectionAnimal => 'Animals';
 }

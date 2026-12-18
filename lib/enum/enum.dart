@@ -1113,6 +1113,48 @@ enum RuleProviderFormat { yaml, text, mrs }
 
 enum RestoreStrategy { compatible, override }
 
+/// Android phone launcher looks (activity-aliases). Desktop keeps the packaged icon.
+enum LauncherIcon {
+  classic,
+  frost,
+  midnight,
+  indigo,
+  tide,
+  graphite,
+  kittyCheese,
+  kittyOrange,
+  kittyBlack,
+  kittyCalico,
+  puppyCorgi,
+  puppyDachshund,
+  puppyBulldog,
+  bunny,
+  hamster,
+  otter;
+
+  String get id {
+    final buffer = StringBuffer();
+    for (var i = 0; i < name.length; i++) {
+      final ch = name[i];
+      final lower = ch.toLowerCase();
+      if (ch != lower && i > 0) {
+        buffer.write('_');
+      }
+      buffer.write(lower);
+    }
+    return buffer.toString();
+  }
+
+  String get asset => 'assets/images/app_icons/$id.png';
+
+  static LauncherIcon fromId(String? id) {
+    return LauncherIcon.values.firstWhere(
+      (value) => value.id == id,
+      orElse: () => LauncherIcon.classic,
+    );
+  }
+}
+
 enum TabAnimation { slide, fade }
 
 enum UpdateChannel { stable, pre }

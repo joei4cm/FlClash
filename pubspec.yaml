@@ -84,6 +84,7 @@ flutter:
     - assets/data/
     - assets/fonts/
     - assets/images/
+    - assets/images/app_icons/
     - assets/images/avatar/
     - assets/images/services/
     - concord/assets/ca-certificates.crt

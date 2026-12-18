@@ -147,6 +147,24 @@ class App extends AppIconSource {
   Future<String?> getPackageLabel(String packageName) => methodChannel
       .invokeMethod<String>('getPackageLabel', {'packageName': packageName});
 
+  Future<String?> getLauncherIcon() async {
+    if (!Platform.isAndroid) return null;
+    return methodChannel.invokeMethod<String>('getLauncherIcon');
+  }
+
+  Future<bool> setLauncherIcon(String id) async {
+    if (!Platform.isAndroid) return false;
+    return await methodChannel.invokeMethod<bool>('setLauncherIcon', {
+          'id': id,
+        }) ??
+        false;
+  }
+
+  Future<void> setAppDisplayName(String name) async {
+    if (!Platform.isAndroid) return;
+    await methodChannel.invokeMethod<void>('setAppDisplayName', {'name': name});
+  }
+
   Future<bool?> tip(String? message) async {
     return methodChannel.invokeMethod<bool>('tip', {'message': '$message'});
   }

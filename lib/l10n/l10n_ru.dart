@@ -5382,4 +5382,74 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get appRoutingNoProcesses => 'Процессы не найдены';
+
+  @override
+  String get launcherIcon => 'Значок приложения';
+
+  @override
+  String get launcherIconClassic => 'Классический';
+
+  @override
+  String get launcherIconFrost => 'Иней';
+
+  @override
+  String get launcherIconMidnight => 'Полночь';
+
+  @override
+  String get launcherIconIndigo => 'Индиго';
+
+  @override
+  String get launcherIconTide => 'Прилив';
+
+  @override
+  String get launcherIconGraphite => 'Графит';
+
+  @override
+  String get appDisplayName => 'Имя приложения';
+
+  @override
+  String get appDisplayNameDefaultTip =>
+      'По умолчанию: FlClash (подпись на экране зависит от лаунчера)';
+
+  @override
+  String get launcherIconKittyOrange => 'Рыжий котёнок';
+
+  @override
+  String get launcherIconKittyCheese => 'Сырный котёнок';
+
+  @override
+  String get launcherIconKittyBlack => 'Чёрный котёнок';
+
+  @override
+  String get launcherIconKittyCalico => 'Трёхцветный котёнок';
+
+  @override
+  String get launcherIconPuppyDachshund => 'Такса';
+
+  @override
+  String get launcherIconPuppyBulldog => 'Бульдог';
+
+  @override
+  String get launcherIconPuppyCorgi => 'Корги';
+
+  @override
+  String get launcherIconBunny => 'Кролик';
+
+  @override
+  String get launcherIconHamster => 'Хомяк';
+
+  @override
+  String get launcherIconOtter => 'Выдра';
+
+  @override
+  String get launcherIconSectionBrand => 'Бренд';
+
+  @override
+  String get launcherIconSectionKitty => 'Котики';
+
+  @override
+  String get launcherIconSectionPuppy => 'Собачки';
+
+  @override
+  String get launcherIconSectionAnimal => 'Зверушки';
 }

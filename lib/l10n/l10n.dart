@@ -9365,6 +9365,144 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No processes found'**
   String get appRoutingNoProcesses;
+
+  /// No description provided for @launcherIcon.
+  ///
+  /// In en, this message translates to:
+  /// **'App icon'**
+  String get launcherIcon;
+
+  /// No description provided for @launcherIconClassic.
+  ///
+  /// In en, this message translates to:
+  /// **'Classic'**
+  String get launcherIconClassic;
+
+  /// No description provided for @launcherIconFrost.
+  ///
+  /// In en, this message translates to:
+  /// **'Frost'**
+  String get launcherIconFrost;
+
+  /// No description provided for @launcherIconMidnight.
+  ///
+  /// In en, this message translates to:
+  /// **'Midnight'**
+  String get launcherIconMidnight;
+
+  /// No description provided for @launcherIconIndigo.
+  ///
+  /// In en, this message translates to:
+  /// **'Indigo'**
+  String get launcherIconIndigo;
+
+  /// No description provided for @launcherIconTide.
+  ///
+  /// In en, this message translates to:
+  /// **'Tide'**
+  String get launcherIconTide;
+
+  /// No description provided for @launcherIconGraphite.
+  ///
+  /// In en, this message translates to:
+  /// **'Graphite'**
+  String get launcherIconGraphite;
+
+  /// No description provided for @appDisplayName.
+  ///
+  /// In en, this message translates to:
+  /// **'App name'**
+  String get appDisplayName;
+
+  /// No description provided for @appDisplayNameDefaultTip.
+  ///
+  /// In en, this message translates to:
+  /// **'Default: FlClash (home-screen label depends on the launcher)'**
+  String get appDisplayNameDefaultTip;
+
+  /// No description provided for @launcherIconKittyOrange.
+  ///
+  /// In en, this message translates to:
+  /// **'Orange kitty'**
+  String get launcherIconKittyOrange;
+
+  /// No description provided for @launcherIconKittyCheese.
+  ///
+  /// In en, this message translates to:
+  /// **'Cheese kitty'**
+  String get launcherIconKittyCheese;
+
+  /// No description provided for @launcherIconKittyBlack.
+  ///
+  /// In en, this message translates to:
+  /// **'Black kitty'**
+  String get launcherIconKittyBlack;
+
+  /// No description provided for @launcherIconKittyCalico.
+  ///
+  /// In en, this message translates to:
+  /// **'Calico kitty'**
+  String get launcherIconKittyCalico;
+
+  /// No description provided for @launcherIconPuppyDachshund.
+  ///
+  /// In en, this message translates to:
+  /// **'Dachshund'**
+  String get launcherIconPuppyDachshund;
+
+  /// No description provided for @launcherIconPuppyBulldog.
+  ///
+  /// In en, this message translates to:
+  /// **'Bulldog'**
+  String get launcherIconPuppyBulldog;
+
+  /// No description provided for @launcherIconPuppyCorgi.
+  ///
+  /// In en, this message translates to:
+  /// **'Corgi'**
+  String get launcherIconPuppyCorgi;
+
+  /// No description provided for @launcherIconBunny.
+  ///
+  /// In en, this message translates to:
+  /// **'Bunny'**
+  String get launcherIconBunny;
+
+  /// No description provided for @launcherIconHamster.
+  ///
+  /// In en, this message translates to:
+  /// **'Hamster'**
+  String get launcherIconHamster;
+
+  /// No description provided for @launcherIconOtter.
+  ///
+  /// In en, this message translates to:
+  /// **'Otter'**
+  String get launcherIconOtter;
+
+  /// No description provided for @launcherIconSectionBrand.
+  ///
+  /// In en, this message translates to:
+  /// **'Brand'**
+  String get launcherIconSectionBrand;
+
+  /// No description provided for @launcherIconSectionKitty.
+  ///
+  /// In en, this message translates to:
+  /// **'Cats'**
+  String get launcherIconSectionKitty;
+
+  /// No description provided for @launcherIconSectionPuppy.
+  ///
+  /// In en, this message translates to:
+  /// **'Dogs'**
+  String get launcherIconSectionPuppy;
+
+  /// No description provided for @launcherIconSectionAnimal.
+  ///
+  /// In en, this message translates to:
+  /// **'Animals'**
+  String get launcherIconSectionAnimal;
 }
 
 class _AppLocalizationsDelegate

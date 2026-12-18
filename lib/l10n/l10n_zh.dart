@@ -5076,4 +5076,73 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get appRoutingNoProcesses => '未找到进程';
+
+  @override
+  String get launcherIcon => '应用图标';
+
+  @override
+  String get launcherIconClassic => '经典';
+
+  @override
+  String get launcherIconFrost => '霜白';
+
+  @override
+  String get launcherIconMidnight => '午夜';
+
+  @override
+  String get launcherIconIndigo => '靛蓝';
+
+  @override
+  String get launcherIconTide => '潮汐';
+
+  @override
+  String get launcherIconGraphite => '石墨';
+
+  @override
+  String get appDisplayName => '应用名称';
+
+  @override
+  String get appDisplayNameDefaultTip => '默认：FlClash（桌面图标名称取决于系统启动器）';
+
+  @override
+  String get launcherIconKittyOrange => '橘猫';
+
+  @override
+  String get launcherIconKittyCheese => '起司猫';
+
+  @override
+  String get launcherIconKittyBlack => '黑猫';
+
+  @override
+  String get launcherIconKittyCalico => '三花猫';
+
+  @override
+  String get launcherIconPuppyDachshund => '腊肠狗';
+
+  @override
+  String get launcherIconPuppyBulldog => '法斗';
+
+  @override
+  String get launcherIconPuppyCorgi => '柯基';
+
+  @override
+  String get launcherIconBunny => '兔子';
+
+  @override
+  String get launcherIconHamster => '仓鼠';
+
+  @override
+  String get launcherIconOtter => '水獭';
+
+  @override
+  String get launcherIconSectionBrand => '品牌';
+
+  @override
+  String get launcherIconSectionKitty => '猫猫';
+
+  @override
+  String get launcherIconSectionPuppy => '狗狗';
+
+  @override
+  String get launcherIconSectionAnimal => '其他动物';
 }

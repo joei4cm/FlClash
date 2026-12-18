@@ -5128,4 +5128,73 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get appRoutingNoProcesses => 'プロセスが見つかりません';
+
+  @override
+  String get launcherIcon => 'アプリアイコン';
+
+  @override
+  String get launcherIconClassic => 'クラシック';
+
+  @override
+  String get launcherIconFrost => 'フロスト';
+
+  @override
+  String get launcherIconMidnight => 'ミッドナイト';
+
+  @override
+  String get launcherIconIndigo => 'インディゴ';
+
+  @override
+  String get launcherIconTide => 'タイド';
+
+  @override
+  String get launcherIconGraphite => 'グラファイト';
+
+  @override
+  String get appDisplayName => 'アプリ名';
+
+  @override
+  String get appDisplayNameDefaultTip => 'デフォルト: FlClash（ホーム画面の表示名はランチャー次第）';
+
+  @override
+  String get launcherIconKittyOrange => '茶トラ猫';
+
+  @override
+  String get launcherIconKittyCheese => 'チーズ猫';
+
+  @override
+  String get launcherIconKittyBlack => '黒猫';
+
+  @override
+  String get launcherIconKittyCalico => '三毛猫';
+
+  @override
+  String get launcherIconPuppyDachshund => 'ダックス';
+
+  @override
+  String get launcherIconPuppyBulldog => 'ブルドッグ';
+
+  @override
+  String get launcherIconPuppyCorgi => 'コーギー';
+
+  @override
+  String get launcherIconBunny => 'うさぎ';
+
+  @override
+  String get launcherIconHamster => 'ハムスター';
+
+  @override
+  String get launcherIconOtter => 'カワウソ';
+
+  @override
+  String get launcherIconSectionBrand => 'ブランド';
+
+  @override
+  String get launcherIconSectionKitty => 'ねこ';
+
+  @override
+  String get launcherIconSectionPuppy => 'いぬ';
+
+  @override
+  String get launcherIconSectionAnimal => 'どうぶつ';
 }

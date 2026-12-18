@@ -5428,4 +5428,74 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get appRoutingNoProcesses => 'No se encontraron procesos';
+
+  @override
+  String get launcherIcon => 'Icono de la app';
+
+  @override
+  String get launcherIconClassic => 'Clásico';
+
+  @override
+  String get launcherIconFrost => 'Escarcha';
+
+  @override
+  String get launcherIconMidnight => 'Medianoche';
+
+  @override
+  String get launcherIconIndigo => 'Índigo';
+
+  @override
+  String get launcherIconTide => 'Marea';
+
+  @override
+  String get launcherIconGraphite => 'Grafito';
+
+  @override
+  String get appDisplayName => 'Nombre de la app';
+
+  @override
+  String get appDisplayNameDefaultTip =>
+      'Predeterminado: FlClash (el nombre en la pantalla de inicio depende del lanzador)';
+
+  @override
+  String get launcherIconKittyOrange => 'Gatito naranja';
+
+  @override
+  String get launcherIconKittyCheese => 'Gatito queso';
+
+  @override
+  String get launcherIconKittyBlack => 'Gatito negro';
+
+  @override
+  String get launcherIconKittyCalico => 'Gatito calicó';
+
+  @override
+  String get launcherIconPuppyDachshund => 'Teckel';
+
+  @override
+  String get launcherIconPuppyBulldog => 'Bulldog';
+
+  @override
+  String get launcherIconPuppyCorgi => 'Corgi';
+
+  @override
+  String get launcherIconBunny => 'Conejito';
+
+  @override
+  String get launcherIconHamster => 'Hámster';
+
+  @override
+  String get launcherIconOtter => 'Nutria';
+
+  @override
+  String get launcherIconSectionBrand => 'Marca';
+
+  @override
+  String get launcherIconSectionKitty => 'Gatos';
+
+  @override
+  String get launcherIconSectionPuppy => 'Perros';
+
+  @override
+  String get launcherIconSectionAnimal => 'Animales';
 }

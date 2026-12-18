@@ -13,6 +13,12 @@ import 'package:flutter/widgets.dart';
 /// Core socket only under a directory of this name.
 const appName = 'FlClash';
 
+/// Empty or whitespace [custom] keeps the packaged [appName].
+String resolveAppDisplayName([String? custom]) {
+  final trimmed = custom?.trim() ?? '';
+  return trimmed.isEmpty ? appName : trimmed;
+}
+
 /// The status card's glow while su is granted stays off until the card shows
 /// something that needs root again.
 const suAccessGlowShown = false;

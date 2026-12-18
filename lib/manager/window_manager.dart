@@ -498,7 +498,15 @@ class _WindowHeaderState extends ConsumerState<WindowHeader> {
       onActionsWidthChanged: desktopWindow.setCaptionButtonsWidth,
       // rust_api answers title-bar double clicks on macOS by the system setting.
       onDoubleTap: system.isMacOS ? null : caption.toggleMaximized,
-      title: system.isMacOS ? const Text(appName) : null,
+      title: system.isMacOS
+          ? Text(
+              resolveAppDisplayName(
+                ref.watch(
+                  appSettingProvider.select((state) => state.appDisplayName),
+                ),
+              ),
+            )
+          : null,
       actions: system.isMacOS
           ? null
           : WindowHeaderActions(
