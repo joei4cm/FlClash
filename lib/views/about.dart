@@ -71,25 +71,9 @@ class AboutView extends ConsumerWidget {
           bottom: 32 + context.bottomInset,
         ),
         children: [
-          _AboutHero(
-            displayName: resolveAppDisplayName(
-              ref.watch(
-                appSettingProvider.select((state) => state.appDisplayName),
-              ),
-            ),
+          _AboutHeroSection(
             isCheckingUpdate: isLoading,
-            onCheckUpdate: () {
-              _checkUpdate(context, ref);
-            },
-            onEnterDeveloperMode: () {
-              ref
-                  .read(appSettingProvider.notifier)
-                  .update((state) => state.copyWith(developerMode: true));
-              dialogs.showBanner(
-                appLocalizations.developerModeEnableTip,
-                level: BannerLevel.success,
-              );
-            },
+            onCheckUpdate: () => _checkUpdate(context, ref),
           ),
           const SizedBox(height: 8),
           generateSection(
@@ -177,6 +161,36 @@ class AboutView extends ConsumerWidget {
           ),
         ],
       ),
+    );
+  }
+}
+
+class _AboutHeroSection extends ConsumerWidget {
+  const _AboutHeroSection({
+    required this.isCheckingUpdate,
+    required this.onCheckUpdate,
+  });
+
+  final bool isCheckingUpdate;
+  final VoidCallback onCheckUpdate;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    return _AboutHero(
+      displayName: resolveAppDisplayName(
+        ref.watch(appSettingProvider.select((state) => state.appDisplayName)),
+      ),
+      isCheckingUpdate: isCheckingUpdate,
+      onCheckUpdate: onCheckUpdate,
+      onEnterDeveloperMode: () {
+        ref
+            .read(appSettingProvider.notifier)
+            .update((state) => state.copyWith(developerMode: true));
+        dialogs.showBanner(
+          context.appLocalizations.developerModeEnableTip,
+          level: BannerLevel.success,
+        );
+      },
     );
   }
 }
