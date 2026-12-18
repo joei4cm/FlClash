@@ -591,6 +591,10 @@ _Tailscale _$TailscaleFromJson(Map<String, dynamic> json) => _Tailscale(
   acceptRoutes: json['acceptRoutes'] as bool? ?? false,
   exitNode: json['exitNode'] as String? ?? '',
   exitNodeAllowLanAccess: json['exitNodeAllowLanAccess'] as bool? ?? false,
+  apiAccessToken: json['apiAccessToken'] as String? ?? '',
+  apiTags:
+      (json['apiTags'] as List<dynamic>?)?.map((e) => e as String).toList() ??
+      const [],
 );
 
 Map<String, dynamic> _$TailscaleToJson(_Tailscale instance) =>
@@ -603,6 +607,8 @@ Map<String, dynamic> _$TailscaleToJson(_Tailscale instance) =>
       'acceptRoutes': instance.acceptRoutes,
       'exitNode': instance.exitNode,
       'exitNodeAllowLanAccess': instance.exitNodeAllowLanAccess,
+      'apiAccessToken': instance.apiAccessToken,
+      'apiTags': instance.apiTags,
     };
 
 _Config _$ConfigFromJson(Map<String, dynamic> json) => _Config(

@@ -1,8 +1,10 @@
 import 'dart:async';
 
+import 'package:dio/dio.dart';
 import 'package:fl_clash/common/common.dart';
 import 'package:fl_clash/core/core.dart';
 import 'package:fl_clash/enum/enum.dart';
+import 'package:fl_clash/features/form/form.dart';
 import 'package:fl_clash/l10n/l10n.dart';
 import 'package:fl_clash/models/models.dart';
 import 'package:fl_clash/providers/providers.dart';
@@ -12,6 +14,9 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'tailscale_devices.dart';
+
+@visibleForTesting
+Dio Function() tailscaleApiDio = () => request.dio;
 
 void _updateTailscale(WidgetRef ref, Tailscale Function(Tailscale) update) {
   ref.read(tailscaleSettingProvider.notifier).update(update);
@@ -212,6 +217,7 @@ class TailscaleView extends ConsumerWidget {
           bottom: 16 + context.bottomInset,
         ),
         children: [
+          if (isAndroid) const _AndroidCoexistenceSection(),
           generateSection(
             footer: tunOn ? null : appLocalizations.meshTunOffNote,
             items: [
@@ -269,7 +275,9 @@ class TailscaleView extends ConsumerWidget {
                 keyboardType: TextInputType.url,
                 emptyText: appLocalizations.optionalUsesOfficialControl,
               ),
+              const _ApiTokenItem(),
               const _AuthKeyItem(),
+              const _GenerateAuthKeyItem(),
               ListItem.open(
                 title: Text(appLocalizations.advancedOptions),
                 widget: const _TailscaleAdvancedView(),
@@ -328,6 +336,275 @@ class _ExitNodeItem extends ConsumerWidget {
       textBuilder: (value) =>
           value.isEmpty ? appLocalizations.none : names[value] ?? value,
       onChanged: (value) => unawaited(_selectExitNode(ref, value)),
+    );
+  }
+}
+
+class _AndroidCoexistenceSection extends ConsumerStatefulWidget {
+  const _AndroidCoexistenceSection();
+
+  @override
+  ConsumerState<_AndroidCoexistenceSection> createState() =>
+      _AndroidCoexistenceSectionState();
+}
+
+class _AndroidCoexistenceSectionState
+    extends ConsumerState<_AndroidCoexistenceSection> {
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted || ref.read(packagesProvider).isNotEmpty) {
+        return;
+      }
+      unawaited(ref.read(systemActionProvider.notifier).getPackages());
+    });
+  }
+
+  Future<void> _apply(AndroidTailscaleMode mode) async {
+    final settings = androidTailscaleModeSettings(mode);
+    ref
+        .read(vpnSettingProvider.notifier)
+        .update((state) => state.copyWith(enable: settings.vpnEnable));
+    _updateTailscale(
+      ref,
+      (state) => state.copyWith(enable: settings.tailscaleEnable),
+    );
+    dialogs.showBanner(
+      mode == AndroidTailscaleMode.flclashVpn
+          ? context.appLocalizations.tailscaleAndroidModeFlclashApplied
+          : context.appLocalizations.tailscaleAndroidModeAppApplied,
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final appLocalizations = context.appLocalizations;
+    final vpnEnable = ref.watch(
+      vpnSettingProvider.select((state) => state.enable),
+    );
+    final selected = resolveAndroidTailscaleMode(vpnEnable: vpnEnable);
+    final installed = packagesIncludeTailscaleApp(ref.watch(packagesProvider));
+    return generateSection(
+      title: appLocalizations.tailscaleAndroidModeTitle,
+      footer: appLocalizations.tailscaleAndroidModeDesc,
+      items: [
+        for (final mode in AndroidTailscaleMode.values)
+          DecorationListItem(
+            isSelected: mode == selected,
+            leading: GlyphIcon(
+              mode == AndroidTailscaleMode.flclashVpn
+                  ? AppGlyphs.vpn
+                  : AppGlyphs.devices,
+            ),
+            title: Text(
+              mode == AndroidTailscaleMode.flclashVpn
+                  ? appLocalizations.tailscaleAndroidModeFlclashTitle
+                  : appLocalizations.tailscaleAndroidModeAppTitle,
+            ),
+            subtitle: Text(
+              mode == AndroidTailscaleMode.flclashVpn
+                  ? appLocalizations.tailscaleAndroidModeFlclashBody
+                  : appLocalizations.tailscaleAndroidModeAppBody,
+            ),
+            trailing: mode == selected ? const SelectionBadge(size: 24) : null,
+            onPressed: () {
+              if (mode == selected) {
+                return;
+              }
+              unawaited(_apply(mode));
+            },
+          ),
+        if (installed)
+          ListItem(
+            leading: const GlyphIcon(AppGlyphs.info),
+            title: Text(
+              selected == AndroidTailscaleMode.flclashVpn
+                  ? appLocalizations.tailscaleAndroidConflictBuiltin
+                  : appLocalizations.tailscaleAndroidConflictApp,
+            ),
+          ),
+      ],
+    );
+  }
+}
+
+class _ApiTokenItem extends ConsumerWidget {
+  const _ApiTokenItem();
+
+  Future<void> _edit(BuildContext context, WidgetRef ref) async {
+    final setting = ref.read(tailscaleSettingProvider);
+    final result = await dialogs
+        .showCommonDialog<({String token, String tags})>(
+          child: _ApiTokenDialog(
+            token: setting.apiAccessToken,
+            tags: setting.apiTags.join(', '),
+          ),
+        );
+    if (result == null || !ref.context.mounted) {
+      return;
+    }
+    final tags = [
+      for (final tag in result.tags.split(RegExp(r'[\s,]')))
+        if (tag.trim().isNotEmpty) tag.trim(),
+    ];
+    _updateTailscale(
+      ref,
+      (state) =>
+          state.copyWith(apiAccessToken: result.token.trim(), apiTags: tags),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final appLocalizations = context.appLocalizations;
+    final token = ref.watch(
+      tailscaleSettingProvider.select((state) => state.apiAccessToken),
+    );
+    final hasToken = token.trim().isNotEmpty;
+    return ListItem(
+      leading: const GlyphIcon(AppGlyphs.key),
+      title: Text(
+        hasToken
+            ? appLocalizations.tailscaleApiTokenConfigured
+            : appLocalizations.tailscaleApiTokenAdd,
+      ),
+      subtitle: Text(
+        hasToken
+            ? appLocalizations.tailscaleApiTokenConfiguredDesc
+            : appLocalizations.tailscaleApiTokenHint,
+      ),
+      onTap: () => unawaited(_edit(context, ref)),
+    );
+  }
+}
+
+class _ApiTokenDialog extends StatefulWidget {
+  const _ApiTokenDialog({required this.token, required this.tags});
+
+  final String token;
+  final String tags;
+
+  @override
+  State<_ApiTokenDialog> createState() => _ApiTokenDialogState();
+}
+
+class _ApiTokenDialogState extends State<_ApiTokenDialog> {
+  late final TextEditingController _token;
+  late final TextEditingController _tags;
+
+  @override
+  void initState() {
+    super.initState();
+    _token = TextEditingController(text: widget.token);
+    _tags = TextEditingController(text: widget.tags);
+  }
+
+  @override
+  void dispose() {
+    _token.dispose();
+    _tags.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final appLocalizations = context.appLocalizations;
+    return AlertDialog(
+      title: appLocalizations.tailscaleApiTokenTitle,
+      actions: [
+        TextButton(
+          onPressed: () => Navigator.of(context).pop(),
+          child: Text(appLocalizations.cancel),
+        ),
+        TextButton(
+          onPressed: () {
+            Navigator.of(context).pop((token: _token.text, tags: _tags.text));
+          },
+          child: Text(appLocalizations.confirm),
+        ),
+      ],
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          FormRowTextField(
+            controller: _token,
+            hintText: appLocalizations.tailscaleApiTokenField,
+            obscureText: true,
+            autofocus: true,
+          ),
+          const SizedBox(height: 12),
+          FormRowTextField(
+            controller: _tags,
+            hintText: appLocalizations.tailscaleApiTagsField,
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _GenerateAuthKeyItem extends ConsumerStatefulWidget {
+  const _GenerateAuthKeyItem();
+
+  @override
+  ConsumerState<_GenerateAuthKeyItem> createState() =>
+      _GenerateAuthKeyItemState();
+}
+
+class _GenerateAuthKeyItemState extends ConsumerState<_GenerateAuthKeyItem> {
+  var _generating = false;
+
+  Future<void> _generate() async {
+    final setting = ref.read(tailscaleSettingProvider);
+    final token = setting.apiAccessToken.trim();
+    if (token.isEmpty || _generating) {
+      return;
+    }
+    setState(() => _generating = true);
+    try {
+      final created = await createTailscaleAuthKey(
+        accessToken: token,
+        dio: tailscaleApiDio(),
+        tags: setting.apiTags,
+        ephemeral: setting.ephemeral,
+        description: setting.hostname.trim().isEmpty
+            ? 'FlClash'
+            : setting.hostname.trim(),
+      );
+      if (!mounted) {
+        return;
+      }
+      _updateTailscale(ref, (state) => state.copyWith(authKey: created.key));
+      dialogs.showBanner(context.appLocalizations.tailscaleAuthKeyGenerated);
+    } on TailscaleApiException catch (error) {
+      dialogs.showBanner(error.message, level: BannerLevel.error);
+    } catch (error) {
+      dialogs.showBanner(compactError(error), level: BannerLevel.error);
+    } finally {
+      if (mounted) {
+        setState(() => _generating = false);
+      }
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final token = ref.watch(
+      tailscaleSettingProvider.select((state) => state.apiAccessToken),
+    );
+    if (token.trim().isEmpty) {
+      return const SizedBox.shrink();
+    }
+    final appLocalizations = context.appLocalizations;
+    return ListItem(
+      title: Text(
+        _generating
+            ? appLocalizations.tailscaleAuthKeyGenerating
+            : appLocalizations.tailscaleAuthKeyGenerate,
+      ),
+      trailing: _generating ? const ActivityIndicator(size: 20) : null,
+      onTap: _generating ? null : () => unawaited(_generate()),
     );
   }
 }

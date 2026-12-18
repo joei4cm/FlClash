@@ -9503,6 +9503,138 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Animals'**
   String get launcherIconSectionAnimal;
+
+  /// No description provided for @tailscaleAndroidModeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Android VPN coexistence'**
+  String get tailscaleAndroidModeTitle;
+
+  /// No description provided for @tailscaleAndroidModeDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Android allows only one VPN at a time. Pick how FlClash and the Tailscale app should share this phone.'**
+  String get tailscaleAndroidModeDesc;
+
+  /// No description provided for @tailscaleAndroidModeFlclashTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'FlClash as VPN (recommended)'**
+  String get tailscaleAndroidModeFlclashTitle;
+
+  /// No description provided for @tailscaleAndroidModeFlclashBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep FlClash\'s VPN on and let FlClash join the tailnet. Turn the Tailscale app\'s VPN switch off.'**
+  String get tailscaleAndroidModeFlclashBody;
+
+  /// No description provided for @tailscaleAndroidModeAppTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Tailscale app as VPN'**
+  String get tailscaleAndroidModeAppTitle;
+
+  /// No description provided for @tailscaleAndroidModeAppBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn FlClash VPN off so the Tailscale app can own the tunnel. FlClash will not route system traffic until you switch back.'**
+  String get tailscaleAndroidModeAppBody;
+
+  /// No description provided for @tailscaleAndroidModeFlclashApplied.
+  ///
+  /// In en, this message translates to:
+  /// **'Applied: FlClash VPN + embedded Tailscale. Disable VPN inside the Tailscale app if it is installed.'**
+  String get tailscaleAndroidModeFlclashApplied;
+
+  /// No description provided for @tailscaleAndroidModeAppApplied.
+  ///
+  /// In en, this message translates to:
+  /// **'Applied: FlClash VPN off. Start the Tailscale app VPN if you need the tunnel there; start FlClash only as a local proxy if needed.'**
+  String get tailscaleAndroidModeAppApplied;
+
+  /// No description provided for @tailscaleAndroidConflictBuiltin.
+  ///
+  /// In en, this message translates to:
+  /// **'Tailscale app detected. Keep its VPN off while FlClash VPN is on, or this VPN will drop when Tailscale connects.'**
+  String get tailscaleAndroidConflictBuiltin;
+
+  /// No description provided for @tailscaleAndroidConflictApp.
+  ///
+  /// In en, this message translates to:
+  /// **'Tailscale app detected. FlClash VPN is off so Tailscale can own the tunnel.'**
+  String get tailscaleAndroidConflictApp;
+
+  /// No description provided for @tailscaleApiTokenTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'API access token'**
+  String get tailscaleApiTokenTitle;
+
+  /// No description provided for @tailscaleApiTokenDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Paste a Tailscale API access token to mint an auth key automatically. You can still paste an auth key by hand.'**
+  String get tailscaleApiTokenDesc;
+
+  /// No description provided for @tailscaleApiTokenAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add API access token'**
+  String get tailscaleApiTokenAdd;
+
+  /// No description provided for @tailscaleApiTokenConfigured.
+  ///
+  /// In en, this message translates to:
+  /// **'API access token saved'**
+  String get tailscaleApiTokenConfigured;
+
+  /// No description provided for @tailscaleApiTokenConfiguredDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'The auth key can be generated from this token.'**
+  String get tailscaleApiTokenConfiguredDesc;
+
+  /// No description provided for @tailscaleApiTokenHint.
+  ///
+  /// In en, this message translates to:
+  /// **'From Tailscale admin → Settings → Keys → API access tokens (or a short-lived OAuth access token).'**
+  String get tailscaleApiTokenHint;
+
+  /// No description provided for @tailscaleApiTokenField.
+  ///
+  /// In en, this message translates to:
+  /// **'API access token'**
+  String get tailscaleApiTokenField;
+
+  /// No description provided for @tailscaleApiTagsField.
+  ///
+  /// In en, this message translates to:
+  /// **'Tags (optional)'**
+  String get tailscaleApiTagsField;
+
+  /// No description provided for @tailscaleApiTagsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Comma-separated tags such as tag:flclash. Required when using an OAuth client with auth_keys scope.'**
+  String get tailscaleApiTagsHint;
+
+  /// No description provided for @tailscaleAuthKeyGenerate.
+  ///
+  /// In en, this message translates to:
+  /// **'Generate auth key from API token'**
+  String get tailscaleAuthKeyGenerate;
+
+  /// No description provided for @tailscaleAuthKeyGenerating.
+  ///
+  /// In en, this message translates to:
+  /// **'Generating…'**
+  String get tailscaleAuthKeyGenerating;
+
+  /// No description provided for @tailscaleAuthKeyGenerated.
+  ///
+  /// In en, this message translates to:
+  /// **'Auth key generated and saved.'**
+  String get tailscaleAuthKeyGenerated;
 }
 
 class _AppLocalizationsDelegate

@@ -82,7 +82,7 @@ class BackupAction extends _$BackupAction {
     final configMap = ref
         .read(configProvider)
         .copyWith
-        .tailscale(authKey: '')
+        .tailscale(authKey: '', apiAccessToken: '')
         .toJson();
     configMap['version'] = await preferences.getVersion();
     final archivePath = join(workDir, 'backup.zip');
@@ -152,9 +152,10 @@ class BackupAction extends _$BackupAction {
       ref,
       config.copyWith(
         davProps: config.davProps ?? ref.read(davSettingProvider),
-        // A backup carries no auth key; the one entered here stays.
+        // A backup carries no auth key or API token; the ones entered here stay.
         tailscale: config.tailscale.copyWith(
           authKey: ref.read(tailscaleSettingProvider).authKey,
+          apiAccessToken: ref.read(tailscaleSettingProvider).apiAccessToken,
         ),
         vpnProps: config.vpnProps.copyWith(
           accessControlProps: accessControlProps,

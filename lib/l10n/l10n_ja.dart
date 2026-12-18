@@ -5197,4 +5197,81 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get launcherIconSectionAnimal => 'どうぶつ';
+
+  @override
+  String get tailscaleAndroidModeTitle => 'Android VPN の共存';
+
+  @override
+  String get tailscaleAndroidModeDesc =>
+      'Android は VPN を同時に 1 つだけ許可します。FlClash と Tailscale アプリの使い方を選んでください。';
+
+  @override
+  String get tailscaleAndroidModeFlclashTitle => 'FlClash を VPN に（推奨）';
+
+  @override
+  String get tailscaleAndroidModeFlclashBody =>
+      'FlClash の VPN を維持し、FlClash が tailnet に参加します。Tailscale アプリの VPN はオフにしてください。';
+
+  @override
+  String get tailscaleAndroidModeAppTitle => 'Tailscale アプリを VPN に';
+
+  @override
+  String get tailscaleAndroidModeAppBody =>
+      'FlClash VPN をオフにし、Tailscale アプリにトンネルを任せます。戻すまで FlClash はシステム通信を扱いません。';
+
+  @override
+  String get tailscaleAndroidModeFlclashApplied =>
+      '適用済み: FlClash VPN + 内蔵 Tailscale。Tailscale アプリがある場合はその VPN をオフにしてください。';
+
+  @override
+  String get tailscaleAndroidModeAppApplied =>
+      '適用済み: FlClash VPN をオフにしました。トンネルが必要なら Tailscale アプリ側の VPN を開始し、FlClash は必要ならローカルプロキシとして使います。';
+
+  @override
+  String get tailscaleAndroidConflictBuiltin =>
+      'Tailscale アプリを検出しました。FlClash VPN 使用中はその VPN をオフにしてください。オンにすると本 VPN が切断されます。';
+
+  @override
+  String get tailscaleAndroidConflictApp =>
+      'Tailscale アプリを検出しました。FlClash VPN はオフで、Tailscale がトンネルを所有します。';
+
+  @override
+  String get tailscaleApiTokenTitle => 'API access token';
+
+  @override
+  String get tailscaleApiTokenDesc =>
+      'Paste a Tailscale API access token to mint an auth key automatically. You can still paste an auth key by hand.';
+
+  @override
+  String get tailscaleApiTokenAdd => 'Add API access token';
+
+  @override
+  String get tailscaleApiTokenConfigured => 'API access token saved';
+
+  @override
+  String get tailscaleApiTokenConfiguredDesc =>
+      'The auth key can be generated from this token.';
+
+  @override
+  String get tailscaleApiTokenHint =>
+      'From Tailscale admin → Settings → Keys → API access tokens (or a short-lived OAuth access token).';
+
+  @override
+  String get tailscaleApiTokenField => 'API access token';
+
+  @override
+  String get tailscaleApiTagsField => 'Tags (optional)';
+
+  @override
+  String get tailscaleApiTagsHint =>
+      'Comma-separated tags such as tag:flclash. Required when using an OAuth client with auth_keys scope.';
+
+  @override
+  String get tailscaleAuthKeyGenerate => 'Generate auth key from API token';
+
+  @override
+  String get tailscaleAuthKeyGenerating => 'Generating…';
+
+  @override
+  String get tailscaleAuthKeyGenerated => 'Auth key generated and saved.';
 }

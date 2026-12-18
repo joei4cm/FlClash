@@ -5145,4 +5145,80 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get launcherIconSectionAnimal => '其他动物';
+
+  @override
+  String get tailscaleAndroidModeTitle => 'Android VPN 共存方式';
+
+  @override
+  String get tailscaleAndroidModeDesc =>
+      'Android 同一时间只允许一个 VPN。请选择 FlClash 与 Tailscale 应用如何共用本机。';
+
+  @override
+  String get tailscaleAndroidModeFlclashTitle => 'FlClash 作 VPN（推荐）';
+
+  @override
+  String get tailscaleAndroidModeFlclashBody =>
+      '保持 FlClash VPN，并由 FlClash 加入尾网。请关闭 Tailscale 应用里的 VPN 开关。';
+
+  @override
+  String get tailscaleAndroidModeAppTitle => 'Tailscale 应用作 VPN';
+
+  @override
+  String get tailscaleAndroidModeAppBody =>
+      '关闭 FlClash VPN，让 Tailscale 应用接管隧道。在切回前 FlClash 不会接管系统流量。';
+
+  @override
+  String get tailscaleAndroidModeFlclashApplied =>
+      '已应用：FlClash VPN + 内置 Tailscale。若已安装 Tailscale 应用，请在其内关闭 VPN。';
+
+  @override
+  String get tailscaleAndroidModeAppApplied =>
+      '已应用：已关闭 FlClash VPN。需要隧道时请在 Tailscale 应用内开启 VPN；FlClash 仅在需要时作为本地代理使用。';
+
+  @override
+  String get tailscaleAndroidConflictBuiltin =>
+      '检测到 Tailscale 应用。使用 FlClash VPN 时请关闭其 VPN，否则一连接就会把本 VPN 顶掉。';
+
+  @override
+  String get tailscaleAndroidConflictApp =>
+      '检测到 Tailscale 应用。已关闭 FlClash VPN，由 Tailscale 接管隧道。';
+
+  @override
+  String get tailscaleApiTokenTitle => 'API 访问令牌';
+
+  @override
+  String get tailscaleApiTokenDesc =>
+      '粘贴 Tailscale API access token，即可自动生成认证密钥；仍可手动填写认证密钥。';
+
+  @override
+  String get tailscaleApiTokenAdd => '添加 API 访问令牌';
+
+  @override
+  String get tailscaleApiTokenConfigured => '已保存 API 访问令牌';
+
+  @override
+  String get tailscaleApiTokenConfiguredDesc => '可以用这个令牌生成认证密钥。';
+
+  @override
+  String get tailscaleApiTokenHint =>
+      '来自 Tailscale 管理后台 → 设置 → Keys → API access tokens（或短期 OAuth access token）。';
+
+  @override
+  String get tailscaleApiTokenField => 'API 访问令牌';
+
+  @override
+  String get tailscaleApiTagsField => '标签（可选）';
+
+  @override
+  String get tailscaleApiTagsHint =>
+      '逗号分隔，如 tag:flclash。使用带 auth_keys 权限的 OAuth 客户端时必填。';
+
+  @override
+  String get tailscaleAuthKeyGenerate => '用 API 令牌生成认证密钥';
+
+  @override
+  String get tailscaleAuthKeyGenerating => '正在生成…';
+
+  @override
+  String get tailscaleAuthKeyGenerated => '已生成并保存认证密钥。';
 }

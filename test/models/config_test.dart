@@ -761,6 +761,20 @@ void main() {
       expect(await sentFor(['Pixel 8'], named), 'My_Laptop');
     });
 
+    test('does not send the API token to the core', () {
+      const tailscale = Tailscale(
+        enable: true,
+        authKey: 'tskey-auth',
+        apiAccessToken: 'tskey-api',
+        apiTags: ['tag:flclash'],
+      );
+      final json = tailscale.coreJson();
+      expect(json['auth-key'], 'tskey-auth');
+      expect(json.containsKey('apiAccessToken'), isFalse);
+      expect(json.containsKey('api-access-token'), isFalse);
+      expect(json.values, isNot(contains('tskey-api')));
+    });
+
     test('asks for no name while off', () async {
       Future<String> unexpected() => throw StateError('asked');
       const off = Tailscale();

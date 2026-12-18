@@ -5,6 +5,7 @@ import 'package:flutter/widgets.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 
 import 'models.dart';
+
 import 'package:prism_ui/prism_ui.dart';
 
 part 'generated/config.freezed.dart';
@@ -645,6 +646,8 @@ abstract class Tailscale with _$Tailscale {
     @Default(false) bool acceptRoutes,
     @Default('') String exitNode,
     @Default(false) bool exitNodeAllowLanAccess,
+    @Default('') String apiAccessToken,
+    @Default([]) List<String> apiTags,
   }) = _Tailscale;
 
   factory Tailscale.fromJson(Map<String, Object?> json) =>
