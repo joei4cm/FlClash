@@ -1596,7 +1596,7 @@
   "meshDevices": "Devices",
   "onlineOfTotal": "{online}/{total} online",
   "meshExitNodeNote": "The exit node only carries traffic that rules or proxy groups send to TAILSCALE.",
-  "meshSubnetBypassNote": "While private addresses are bypassed, subnet routes in 10.0.0.0/8 and 192.168.0.0/16 do not go through FlClash.",
+  "meshSubnetBypassNote": "While private addresses are bypassed, subnet routes the tailnet reports still go through FlClash.",
   "deviceName": "Device name",
   "controlServer": "Control server",
   "authKey": "Auth key",
@@ -1842,5 +1842,13 @@
   "tailscaleApiTagsHint": "Comma-separated tags such as tag:flclash. Required when using an OAuth client with auth_keys scope.",
   "tailscaleAuthKeyGenerate": "Generate auth key from API token",
   "tailscaleAuthKeyGenerating": "Generating…",
-  "tailscaleAuthKeyGenerated": "Auth key generated and saved."
+  "tailscaleAuthKeyGenerated": "Auth key generated and saved.",
+  "tailscaleDesktopModeTitle": "Desktop Tailscale",
+  "tailscaleDesktopModeDesc": "Pick whether FlClash joins the tailnet or the Tailscale app keeps it.",
+  "tailscaleDesktopModeEmbeddedTitle": "FlClash joins the tailnet",
+  "tailscaleDesktopModeEmbeddedBody": "FlClash runs the tailnet node. Turn the Tailscale app off so the two do not compete.",
+  "tailscaleDesktopModeSystemTitle": "Tailscale app",
+  "tailscaleDesktopModeSystemBody": "FlClash leaves the tailnet to the Tailscale app and sends Tailscale addresses and names direct.",
+  "tailscaleDesktopModeEmbeddedApplied": "FlClash is joining the tailnet.",
+  "tailscaleDesktopModeSystemApplied": "Tailscale traffic now stays with the Tailscale app."
 }

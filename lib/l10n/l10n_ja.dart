@@ -4607,7 +4607,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get meshSubnetBypassNote =>
-      'プライベートアドレスをバイパス中は、10.0.0.0/8 と 192.168.0.0/16 のサブネットルートは FlClash を経由しません。';
+      'プライベートアドレスをバイパスしていても、tailnet が報告したサブネットルートは FlClash を経由します。';
 
   @override
   String get deviceName => 'デバイス名';
@@ -5274,4 +5274,32 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get tailscaleAuthKeyGenerated => 'Auth key generated and saved.';
+
+  @override
+  String get tailscaleDesktopModeTitle => 'デスクトップの Tailscale';
+
+  @override
+  String get tailscaleDesktopModeDesc =>
+      'FlClash が tailnet に参加するか、Tailscale アプリに任せるかを選びます。';
+
+  @override
+  String get tailscaleDesktopModeEmbeddedTitle => 'FlClash が tailnet に参加';
+
+  @override
+  String get tailscaleDesktopModeEmbeddedBody =>
+      'FlClash が tailnet のノードを動かします。二重参加を避けるため Tailscale アプリはオフにしてください。';
+
+  @override
+  String get tailscaleDesktopModeSystemTitle => 'Tailscale アプリ';
+
+  @override
+  String get tailscaleDesktopModeSystemBody =>
+      'FlClash は tailnet を Tailscale アプリに任せ、Tailscale のアドレスと名前を直接送ります。';
+
+  @override
+  String get tailscaleDesktopModeEmbeddedApplied => 'FlClash が tailnet に参加します。';
+
+  @override
+  String get tailscaleDesktopModeSystemApplied =>
+      'Tailscale の通信は Tailscale アプリ側に残します。';
 }

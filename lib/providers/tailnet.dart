@@ -21,6 +21,44 @@ bool tailnetEnabled(Ref ref) {
   return ref.watch(tailscaleSettingProvider.select((state) => state.enable));
 }
 
+@riverpod
+List<String> tailnetRouteKeepCidrs(Ref ref) {
+  final setting = ref.watch(
+    tailscaleSettingProvider.select(
+      (state) => (
+        enable: state.enable,
+        acceptRoutes: state.acceptRoutes,
+        bypassTraffic: state.bypassTraffic,
+      ),
+    ),
+  );
+  if (!setting.enable || setting.bypassTraffic) {
+    return const [];
+  }
+  final key = ref.watch(
+    tailnetStatusProvider.select(
+      (status) => _subnetRouteKey(status.value, setting.acceptRoutes),
+    ),
+  );
+  return tailscaleRouteKeepCidrs(
+    enable: true,
+    bypassTraffic: false,
+    acceptRoutes: setting.acceptRoutes,
+    subnetRoutes: key.isEmpty ? const [] : key.split('\n'),
+  );
+}
+
+String _subnetRouteKey(MeshStatus? status, bool acceptRoutes) {
+  if (!acceptRoutes || status == null) {
+    return '';
+  }
+  final routes = <String>{
+    ...?status.own?.routes,
+    for (final peer in status.peers) ...peer.routes,
+  };
+  return (routes.toList()..sort()).join('\n');
+}
+
 /// The outbounds the Core adds for the joined networks.
 @riverpod
 List<String> meshOutbounds(Ref ref) {

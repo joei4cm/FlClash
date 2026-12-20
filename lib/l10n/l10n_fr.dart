@@ -4885,7 +4885,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get meshSubnetBypassNote =>
-      'Tant que les adresses privées sont contournées, les routes en 10.0.0.0/8 et 192.168.0.0/16 ne passent pas par FlClash.';
+      'Même si les adresses privées sont contournées, les routes de sous-réseau annoncées par le tailnet passent encore par FlClash.';
 
   @override
   String get deviceName => 'Nom de l’appareil';
@@ -5576,4 +5576,33 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get tailscaleAuthKeyGenerated => 'Auth key generated and saved.';
+
+  @override
+  String get tailscaleDesktopModeTitle => 'Tailscale sur l’ordinateur';
+
+  @override
+  String get tailscaleDesktopModeDesc =>
+      'Choisissez si FlClash rejoint le tailnet ou si l’application Tailscale le garde.';
+
+  @override
+  String get tailscaleDesktopModeEmbeddedTitle => 'FlClash rejoint le tailnet';
+
+  @override
+  String get tailscaleDesktopModeEmbeddedBody =>
+      'FlClash fait tourner le nœud du tailnet. Désactivez l’application Tailscale pour qu’ils ne se gênent pas.';
+
+  @override
+  String get tailscaleDesktopModeSystemTitle => 'Application Tailscale';
+
+  @override
+  String get tailscaleDesktopModeSystemBody =>
+      'FlClash laisse le tailnet à l’application Tailscale et envoie directement les adresses et noms Tailscale.';
+
+  @override
+  String get tailscaleDesktopModeEmbeddedApplied =>
+      'FlClash rejoint le tailnet.';
+
+  @override
+  String get tailscaleDesktopModeSystemApplied =>
+      'Le trafic Tailscale reste avec l’application Tailscale.';
 }

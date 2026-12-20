@@ -22,6 +22,8 @@ Future<YamlMap> _tunOf({
   ProfileOverrides overrides = _overrides,
   bool bypassPrivateRoute = false,
   String os = 'linux',
+  Tailscale tailscale = const Tailscale(),
+  List<String> tailscaleKeepCidrs = const [],
 }) async {
   final result = await makeRealProfileTask(
     MakeRealProfileState(
@@ -37,6 +39,8 @@ Future<YamlMap> _tunOf({
       rules: const [],
       addedRules: const [],
       defaultUA: 'FlClash-Test',
+      tailscale: tailscale,
+      tailscaleKeepCidrs: tailscaleKeepCidrs,
     ),
   );
   final config = loadYaml(result.yaml) as YamlMap;
@@ -121,6 +125,38 @@ void main() {
       ]);
     },
   );
+
+  test('keeps accepted subnet routes inside the TUN', () async {
+    final tun = await _tunOf(
+      rawConfig: const {},
+      overrides: const ProfileOverrides(),
+      bypassPrivateRoute: true,
+      tailscale: const Tailscale(enable: true, acceptRoutes: true),
+      tailscaleKeepCidrs: const ['192.168.10.0/24', 'fd7a:115c:a1e0::/48'],
+    );
+    final excluded = [
+      for (final route in tun['route-exclude-address'] as YamlList)
+        route.toString(),
+    ];
+
+    expect(excluded, isNot(contains('192.168.0.0/16')));
+    expect(subtractCidrs(const ['192.168.10.0/24'], excluded), [
+      '192.168.10.0/24',
+    ]);
+    expect(subtractCidrs(const ['fd7a:115c:a1e0::/48'], excluded), [
+      'fd7a:115c:a1e0::/48',
+    ]);
+  });
+
+  test('system Tailscale mode excludes the CGNAT ranges', () async {
+    final tun = await _tunOf(
+      rawConfig: const {},
+      overrides: const ProfileOverrides(),
+      tailscale: const Tailscale(bypassTraffic: true),
+    );
+
+    expect(tun['route-exclude-address'], tailscaleCgnatCidrs);
+  });
 
   test('leaves the profile alone without picked keys', () async {
     final tun = await _tunOf(

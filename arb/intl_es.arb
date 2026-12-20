@@ -1391,7 +1391,7 @@
   "meshDevices": "Dispositivos",
   "onlineOfTotal": "{online}/{total} en línea",
   "meshExitNodeNote": "El nodo de salida solo se usa para el tráfico que las reglas o grupos envían a TAILSCALE.",
-  "meshSubnetBypassNote": "Mientras se omiten las direcciones privadas, las rutas en 10.0.0.0/8 y 192.168.0.0/16 no pasan por FlClash.",
+  "meshSubnetBypassNote": "Aunque se omitan las direcciones privadas, las rutas de subred que anuncia la tailnet siguen pasando por FlClash.",
   "deviceName": "Nombre del dispositivo",
   "controlServer": "Servidor de control",
   "authKey": "Clave de autenticación",
@@ -1621,5 +1621,13 @@
   "tailscaleApiTagsHint": "Comma-separated tags such as tag:flclash. Required when using an OAuth client with auth_keys scope.",
   "tailscaleAuthKeyGenerate": "Generate auth key from API token",
   "tailscaleAuthKeyGenerating": "Generating…",
-  "tailscaleAuthKeyGenerated": "Auth key generated and saved."
+  "tailscaleAuthKeyGenerated": "Auth key generated and saved.",
+  "tailscaleDesktopModeTitle": "Tailscale en el escritorio",
+  "tailscaleDesktopModeDesc": "Elige si FlClash entra en la tailnet o si la aplicación Tailscale se queda con ella.",
+  "tailscaleDesktopModeEmbeddedTitle": "FlClash entra en la tailnet",
+  "tailscaleDesktopModeEmbeddedBody": "FlClash ejecuta el nodo de la tailnet. Apaga la aplicación Tailscale para que no compitan.",
+  "tailscaleDesktopModeSystemTitle": "Aplicación Tailscale",
+  "tailscaleDesktopModeSystemBody": "FlClash deja la tailnet a la aplicación Tailscale y envía directas las direcciones y nombres de Tailscale.",
+  "tailscaleDesktopModeEmbeddedApplied": "FlClash entra en la tailnet.",
+  "tailscaleDesktopModeSystemApplied": "El tráfico de Tailscale se queda en la aplicación Tailscale."
 }

@@ -4835,7 +4835,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get meshSubnetBypassNote =>
-      'Пока частные адреса идут в обход, маршруты в 10.0.0.0/8 и 192.168.0.0/16 не проходят через FlClash.';
+      'Даже при обходе частных адресов маршруты подсетей, которые сообщает tailnet, по-прежнему идут через FlClash.';
 
   @override
   String get deviceName => 'Имя устройства';
@@ -5529,4 +5529,32 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get tailscaleAuthKeyGenerated => 'Auth key generated and saved.';
+
+  @override
+  String get tailscaleDesktopModeTitle => 'Tailscale на компьютере';
+
+  @override
+  String get tailscaleDesktopModeDesc =>
+      'Выберите, входит ли FlClash в tailnet или его ведёт приложение Tailscale.';
+
+  @override
+  String get tailscaleDesktopModeEmbeddedTitle => 'FlClash входит в tailnet';
+
+  @override
+  String get tailscaleDesktopModeEmbeddedBody =>
+      'Узел tailnet запускает FlClash. Выключите приложение Tailscale, чтобы они не мешали друг другу.';
+
+  @override
+  String get tailscaleDesktopModeSystemTitle => 'Приложение Tailscale';
+
+  @override
+  String get tailscaleDesktopModeSystemBody =>
+      'FlClash оставляет tailnet приложению Tailscale и отправляет адреса и имена Tailscale напрямую.';
+
+  @override
+  String get tailscaleDesktopModeEmbeddedApplied => 'FlClash входит в tailnet.';
+
+  @override
+  String get tailscaleDesktopModeSystemApplied =>
+      'Трафик Tailscale остаётся у приложения Tailscale.';
 }

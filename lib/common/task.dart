@@ -281,12 +281,7 @@ Map<dynamic, dynamic> _applyTunConfig(
     ...realPatchConfig.tun.coreJson,
     'auto-detect-interface': true,
   };
-  if (data.bypassPrivateRoute) {
-    tun['route-exclude-address'] = [
-      if (tun['route-exclude-address'] case final List routes) ...routes,
-      ...privateRouteAddress,
-    ];
-  }
+  applyTailscaleTunExcludes(tun, data);
   rawConfig['tun'] = tun;
   return tun;
 }
@@ -449,6 +444,7 @@ void _applyDnsAndNtp(
   if (data.appendSystemDns) {
     rawConfig['dns']['append-system'] = true;
   }
+  applyTailscaleDns(rawConfig, data.tailscale);
 }
 
 void _applyRulesAndGroups(
@@ -506,7 +502,7 @@ void _applyRulesAndGroups(
       for (final policy in policies) policy: exitTarget(policy),
     };
   }
-  rawConfig['rules'] = rules;
+  rawConfig['rules'] = applyTailscaleRules(rules, data.tailscale);
   if (data.strategyLaneGroups.isNotEmpty) {
     final merged = mergeStrategyLaneGroupsInto({
       for (final entry in rawConfig.entries) entry.key.toString(): entry.value,

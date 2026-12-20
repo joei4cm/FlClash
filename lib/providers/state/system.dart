@@ -74,6 +74,7 @@ ConfigInputs configInputs(Ref ref) {
     strategyLanePolicies: ref.watch(
       appSettingProvider.select((state) => state.strategyLanePolicies),
     ),
+    tailscaleKeepCidrs: ref.watch(tailnetRouteKeepCidrsProvider),
   );
 }
 
@@ -318,6 +319,7 @@ Future<List<String>> vpnRouteAddress(Ref ref) async {
   final bypassPrivateRoute = ref.watch(
     networkSettingProvider.select((state) => state.bypassPrivateRoute),
   );
+  final keepCidrs = ref.watch(tailnetRouteKeepCidrsProvider);
   final network = await modules;
   return routes
       .copyWith(
@@ -329,7 +331,10 @@ Future<List<String>> vpnRouteAddress(Ref ref) async {
           ...?network.routeExcludeAddress?.values,
         }.toList(),
       )
-      .vpnRouteAddress(bypassPrivateRoute: bypassPrivateRoute);
+      .vpnRouteAddress(
+        bypassPrivateRoute: bypassPrivateRoute,
+        keepCidrs: keepCidrs,
+      );
 }
 
 @Riverpod(keepAlive: true)

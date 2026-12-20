@@ -648,6 +648,7 @@ abstract class Tailscale with _$Tailscale {
     @Default(false) bool exitNodeAllowLanAccess,
     @Default('') String apiAccessToken,
     @Default([]) List<String> apiTags,
+    @Default(false) bool bypassTraffic,
   }) = _Tailscale;
 
   factory Tailscale.fromJson(Map<String, Object?> json) =>

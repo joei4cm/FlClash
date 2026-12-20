@@ -1391,7 +1391,7 @@
   "meshDevices": "기기",
   "onlineOfTotal": "{online}/{total} 온라인",
   "meshExitNodeNote": "출구 노드는 규칙이나 프록시 그룹이 TAILSCALE로 보내는 트래픽에만 사용됩니다.",
-  "meshSubnetBypassNote": "사설 주소를 우회하는 동안에는 10.0.0.0/8 및 192.168.0.0/16의 서브넷 경로가 FlClash를 거치지 않습니다.",
+  "meshSubnetBypassNote": "사설 주소를 우회해도 tailnet이 알려 준 서브넷 경로는 계속 FlClash를 거칩니다.",
   "deviceName": "기기 이름",
   "controlServer": "제어 서버",
   "authKey": "인증 키",
@@ -1621,5 +1621,13 @@
   "tailscaleApiTagsHint": "Comma-separated tags such as tag:flclash. Required when using an OAuth client with auth_keys scope.",
   "tailscaleAuthKeyGenerate": "Generate auth key from API token",
   "tailscaleAuthKeyGenerating": "Generating…",
-  "tailscaleAuthKeyGenerated": "Auth key generated and saved."
+  "tailscaleAuthKeyGenerated": "Auth key generated and saved.",
+  "tailscaleDesktopModeTitle": "데스크톱 Tailscale",
+  "tailscaleDesktopModeDesc": "FlClash가 tailnet에 참여할지, Tailscale 앱에 맡길지 선택합니다.",
+  "tailscaleDesktopModeEmbeddedTitle": "FlClash가 tailnet에 참여",
+  "tailscaleDesktopModeEmbeddedBody": "FlClash가 tailnet 노드를 실행합니다. 둘이 겹치지 않도록 Tailscale 앱은 끄세요.",
+  "tailscaleDesktopModeSystemTitle": "Tailscale 앱",
+  "tailscaleDesktopModeSystemBody": "FlClash는 tailnet을 Tailscale 앱에 맡기고 Tailscale 주소와 이름을 직접 보냅니다.",
+  "tailscaleDesktopModeEmbeddedApplied": "FlClash가 tailnet에 참여합니다.",
+  "tailscaleDesktopModeSystemApplied": "Tailscale 트래픽은 Tailscale 앱에 둡니다."
 }

@@ -1526,15 +1526,25 @@ String _congestionControllerFromJson(String value) =>
     congestionControllers.contains(value) ? value : defaultCongestionController;
 
 extension TunExt on Tun {
-  List<String> excludedRoutes({required bool bypassPrivateRoute}) => [
+  List<String> excludedRoutes({
+    required bool bypassPrivateRoute,
+    List<String> keepCidrs = const [],
+  }) => [
     ...routeExcludeAddress,
-    if (bypassPrivateRoute) ...privateRouteAddress,
+    if (bypassPrivateRoute)
+      ...(keepCidrs.isEmpty
+          ? privateRouteAddress
+          : subtractCidrs(privateRouteAddress, keepCidrs)),
   ];
 
   Future<List<String>> vpnRouteAddress({
     required bool bypassPrivateRoute,
+    List<String> keepCidrs = const [],
   }) async {
-    final excluded = excludedRoutes(bypassPrivateRoute: bypassPrivateRoute);
+    final excluded = excludedRoutes(
+      bypassPrivateRoute: bypassPrivateRoute,
+      keepCidrs: keepCidrs,
+    );
     if (routeAddress.isEmpty && excluded.isEmpty) {
       return const [];
     }

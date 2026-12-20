@@ -595,6 +595,7 @@ _Tailscale _$TailscaleFromJson(Map<String, dynamic> json) => _Tailscale(
   apiTags:
       (json['apiTags'] as List<dynamic>?)?.map((e) => e as String).toList() ??
       const [],
+  bypassTraffic: json['bypassTraffic'] as bool? ?? false,
 );
 
 Map<String, dynamic> _$TailscaleToJson(_Tailscale instance) =>
@@ -609,6 +610,7 @@ Map<String, dynamic> _$TailscaleToJson(_Tailscale instance) =>
       'exitNodeAllowLanAccess': instance.exitNodeAllowLanAccess,
       'apiAccessToken': instance.apiAccessToken,
       'apiTags': instance.apiTags,
+      'bypassTraffic': instance.bypassTraffic,
     };
 
 _Config _$ConfigFromJson(Map<String, dynamic> json) => _Config(

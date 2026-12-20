@@ -21,6 +21,7 @@ void main() {
   Future<ProviderContainer> pumpView(
     WidgetTester tester, {
     List<Override> overrides = const [],
+    bool isAndroid = true,
   }) async {
     tester.view.physicalSize = const Size(800, 1600);
     tester.view.devicePixelRatio = 1;
@@ -42,9 +43,10 @@ void main() {
     await tester.pumpWidget(
       UncontrolledProviderScope(
         container: container,
-        child: const TestApp(
-          locale: Locale('en'),
-          child: TailscaleView(isAndroid: true),
+        child: TestApp(
+          locale: const Locale('en'),
+          child: TailscaleView(isAndroid: isAndroid),
+
         ),
       ),
     );
@@ -154,6 +156,26 @@ void main() {
 
     expect(container.read(vpnSettingProvider).enable, isTrue);
     expect(container.read(tailscaleSettingProvider).enable, isTrue);
+  });
+
+  testWidgets('desktop coexistence can hand the tailnet to the Tailscale app', (
+    tester,
+  ) async {
+    final container = await pumpView(tester, isAndroid: false);
+    expect(find.text('Desktop Tailscale'), findsOneWidget);
+    expect(find.text('Android VPN coexistence'), findsNothing);
+
+    await tester.tap(find.text('Tailscale app'));
+    await tester.pumpAndSettle();
+
+    expect(container.read(tailscaleSettingProvider).enable, isFalse);
+    expect(container.read(tailscaleSettingProvider).bypassTraffic, isTrue);
+
+    await tester.tap(find.text('FlClash joins the tailnet'));
+    await tester.pumpAndSettle();
+
+    expect(container.read(tailscaleSettingProvider).enable, isTrue);
+    expect(container.read(tailscaleSettingProvider).bypassTraffic, isFalse);
   });
 
   testWidgets('an API token can mint and save an auth key', (tester) async {

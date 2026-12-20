@@ -1391,7 +1391,7 @@
   "meshDevices": "设备",
   "onlineOfTotal": "{online}/{total} 在线",
   "meshExitNodeNote": "出口节点只用于规则或代理组中指向 TAILSCALE 的流量。",
-  "meshSubnetBypassNote": "开启“绕过私有路由地址”时，10.0.0.0/8 和 192.168.0.0/16 内的子网路由不经过 FlClash。",
+  "meshSubnetBypassNote": "开启“绕过私有路由地址”时，尾网报告的子网路由仍经过 FlClash。",
   "deviceName": "设备名称",
   "controlServer": "控制服务器",
   "authKey": "认证密钥",
@@ -1621,5 +1621,13 @@
   "tailscaleApiTagsHint": "逗号分隔，如 tag:flclash。使用带 auth_keys 权限的 OAuth 客户端时必填。",
   "tailscaleAuthKeyGenerate": "用 API 令牌生成认证密钥",
   "tailscaleAuthKeyGenerating": "正在生成…",
-  "tailscaleAuthKeyGenerated": "已生成并保存认证密钥。"
+  "tailscaleAuthKeyGenerated": "已生成并保存认证密钥。",
+  "tailscaleDesktopModeTitle": "桌面 Tailscale",
+  "tailscaleDesktopModeDesc": "选择由 FlClash 加入尾网，还是交给 Tailscale 应用。",
+  "tailscaleDesktopModeEmbeddedTitle": "FlClash 加入尾网",
+  "tailscaleDesktopModeEmbeddedBody": "由 FlClash 运行尾网节点。请关闭 Tailscale 应用，避免两边同时加入。",
+  "tailscaleDesktopModeSystemTitle": "Tailscale 应用",
+  "tailscaleDesktopModeSystemBody": "FlClash 把尾网交给 Tailscale 应用，并把 Tailscale 地址和名称直连。",
+  "tailscaleDesktopModeEmbeddedApplied": "已改为由 FlClash 加入尾网。",
+  "tailscaleDesktopModeSystemApplied": "Tailscale 流量已交给 Tailscale 应用。"
 }
