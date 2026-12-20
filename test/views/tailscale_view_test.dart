@@ -46,7 +46,6 @@ void main() {
         child: TestApp(
           locale: const Locale('en'),
           child: TailscaleView(isAndroid: isAndroid),
-
         ),
       ),
     );
