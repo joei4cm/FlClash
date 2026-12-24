@@ -1325,6 +1325,22 @@ void main() {
         'DOMAIN-SUFFIX,ts.net,TAILSCALE',
         'MATCH,DIRECT',
       ]);
+      expect(
+        config['dns']['fake-ip-filter'],
+        containsAll(tailscaleFakeIpFilters),
+      );
+    });
+
+    test('system Tailscale mode sends tailnet traffic direct', () async {
+      final config = await build(const Tailscale(bypassTraffic: true));
+
+      expect(config.containsKey('mesh'), isFalse);
+      expect(config['rules'], [...tailscaleBypassRules, 'MATCH,DIRECT']);
+      expect(
+        config['dns']['fake-ip-filter'],
+        containsAll(tailscaleFakeIpFilters),
+      );
+      expect(config['tun']['route-exclude-address'], tailscaleCgnatCidrs);
     });
   });
 

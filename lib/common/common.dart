@@ -59,6 +59,7 @@ export 'system.dart';
 export 'system_fonts.dart';
 export 'tailscale_android.dart';
 export 'tailscale_api.dart';
+export 'tailscale_routing.dart';
 export 'task.dart';
 export 'task_pool.dart';
 export 'tui_controller.dart';

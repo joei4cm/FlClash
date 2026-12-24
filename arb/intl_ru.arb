@@ -1391,7 +1391,7 @@
   "meshDevices": "Устройства",
   "onlineOfTotal": "{online}/{total} в сети",
   "meshExitNodeNote": "Выходной узел используется только для трафика, который правила или группы направляют в TAILSCALE.",
-  "meshSubnetBypassNote": "Пока частные адреса идут в обход, маршруты в 10.0.0.0/8 и 192.168.0.0/16 не проходят через FlClash.",
+  "meshSubnetBypassNote": "Даже при обходе частных адресов маршруты подсетей, которые сообщает tailnet, по-прежнему идут через FlClash.",
   "deviceName": "Имя устройства",
   "controlServer": "Сервер управления",
   "authKey": "Ключ авторизации",
@@ -1621,5 +1621,13 @@
   "tailscaleApiTagsHint": "Comma-separated tags such as tag:flclash. Required when using an OAuth client with auth_keys scope.",
   "tailscaleAuthKeyGenerate": "Generate auth key from API token",
   "tailscaleAuthKeyGenerating": "Generating…",
-  "tailscaleAuthKeyGenerated": "Auth key generated and saved."
+  "tailscaleAuthKeyGenerated": "Auth key generated and saved.",
+  "tailscaleDesktopModeTitle": "Tailscale на компьютере",
+  "tailscaleDesktopModeDesc": "Выберите, входит ли FlClash в tailnet или его ведёт приложение Tailscale.",
+  "tailscaleDesktopModeEmbeddedTitle": "FlClash входит в tailnet",
+  "tailscaleDesktopModeEmbeddedBody": "Узел tailnet запускает FlClash. Выключите приложение Tailscale, чтобы они не мешали друг другу.",
+  "tailscaleDesktopModeSystemTitle": "Приложение Tailscale",
+  "tailscaleDesktopModeSystemBody": "FlClash оставляет tailnet приложению Tailscale и отправляет адреса и имена Tailscale напрямую.",
+  "tailscaleDesktopModeEmbeddedApplied": "FlClash входит в tailnet.",
+  "tailscaleDesktopModeSystemApplied": "Трафик Tailscale остаётся у приложения Tailscale."
 }

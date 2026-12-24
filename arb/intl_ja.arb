@@ -1391,7 +1391,7 @@
   "meshDevices": "デバイス",
   "onlineOfTotal": "{online}/{total} オンライン",
   "meshExitNodeNote": "出口ノードは、ルールやプロキシグループが TAILSCALE に向けた通信にのみ使われます。",
-  "meshSubnetBypassNote": "プライベートアドレスをバイパス中は、10.0.0.0/8 と 192.168.0.0/16 のサブネットルートは FlClash を経由しません。",
+  "meshSubnetBypassNote": "プライベートアドレスをバイパスしていても、tailnet が報告したサブネットルートは FlClash を経由します。",
   "deviceName": "デバイス名",
   "controlServer": "コントロールサーバー",
   "authKey": "認証キー",
@@ -1621,5 +1621,13 @@
   "tailscaleApiTagsHint": "Comma-separated tags such as tag:flclash. Required when using an OAuth client with auth_keys scope.",
   "tailscaleAuthKeyGenerate": "Generate auth key from API token",
   "tailscaleAuthKeyGenerating": "Generating…",
-  "tailscaleAuthKeyGenerated": "Auth key generated and saved."
+  "tailscaleAuthKeyGenerated": "Auth key generated and saved.",
+  "tailscaleDesktopModeTitle": "デスクトップの Tailscale",
+  "tailscaleDesktopModeDesc": "FlClash が tailnet に参加するか、Tailscale アプリに任せるかを選びます。",
+  "tailscaleDesktopModeEmbeddedTitle": "FlClash が tailnet に参加",
+  "tailscaleDesktopModeEmbeddedBody": "FlClash が tailnet のノードを動かします。二重参加を避けるため Tailscale アプリはオフにしてください。",
+  "tailscaleDesktopModeSystemTitle": "Tailscale アプリ",
+  "tailscaleDesktopModeSystemBody": "FlClash は tailnet を Tailscale アプリに任せ、Tailscale のアドレスと名前を直接送ります。",
+  "tailscaleDesktopModeEmbeddedApplied": "FlClash が tailnet に参加します。",
+  "tailscaleDesktopModeSystemApplied": "Tailscale の通信は Tailscale アプリ側に残します。"
 }

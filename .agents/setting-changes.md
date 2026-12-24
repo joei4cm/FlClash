@@ -65,9 +65,13 @@ included. That leaves:
 - `PatchClashConfig.setupOnly`: the config with every field that update carries reset to its default.
 - `NetworkProps.appendSystemDns`.
 - `Config.tailscale`. The task writes it as the whole `mesh` section, or removes the section while it is off, whatever
-  the profile says, so only the app joins a network. A backup carries no auth key.
+  the profile says, so only the app joins a network. A backup carries no auth key. `bypassTraffic` stays off the mesh
+  section: while it is on, the task sends Tailscale destinations direct, skips fake-ip for Tailscale names, and leaves
+  the Tailscale address ranges out of the TUN.
+- The subnet routes the joined node reports, kept in `ConfigInputs.tailscaleKeepCidrs`. While the node accepts routes,
+  those CIDRs stay inside the TUN when private addresses are bypassed.
 - `NetworkProps.bypassPrivateRoute` on desktop, where the task adds the private ranges to the TUN's final
-  `route-exclude-address`.
+  `route-exclude-address`, minus the kept Tailscale subnet routes.
 
 A change to anything else in `PatchClashConfig` therefore reaches it. Today that is the DNS, TUN and general overrides
 (`dns`, `dnsOverrideKeys`, `tunOverride`, `tunOverrideKeys`, `generalOverrideKeys`), `hosts`, the

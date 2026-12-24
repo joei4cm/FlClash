@@ -8463,7 +8463,7 @@ abstract class AppLocalizations {
   /// No description provided for @meshSubnetBypassNote.
   ///
   /// In en, this message translates to:
-  /// **'While private addresses are bypassed, subnet routes in 10.0.0.0/8 and 192.168.0.0/16 do not go through FlClash.'**
+  /// **'While private addresses are bypassed, subnet routes the tailnet reports still go through FlClash.'**
   String get meshSubnetBypassNote;
 
   /// No description provided for @deviceName.
@@ -9635,6 +9635,54 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Auth key generated and saved.'**
   String get tailscaleAuthKeyGenerated;
+
+  /// No description provided for @tailscaleDesktopModeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Desktop Tailscale'**
+  String get tailscaleDesktopModeTitle;
+
+  /// No description provided for @tailscaleDesktopModeDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick whether FlClash joins the tailnet or the Tailscale app keeps it.'**
+  String get tailscaleDesktopModeDesc;
+
+  /// No description provided for @tailscaleDesktopModeEmbeddedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'FlClash joins the tailnet'**
+  String get tailscaleDesktopModeEmbeddedTitle;
+
+  /// No description provided for @tailscaleDesktopModeEmbeddedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'FlClash runs the tailnet node. Turn the Tailscale app off so the two do not compete.'**
+  String get tailscaleDesktopModeEmbeddedBody;
+
+  /// No description provided for @tailscaleDesktopModeSystemTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Tailscale app'**
+  String get tailscaleDesktopModeSystemTitle;
+
+  /// No description provided for @tailscaleDesktopModeSystemBody.
+  ///
+  /// In en, this message translates to:
+  /// **'FlClash leaves the tailnet to the Tailscale app and sends Tailscale addresses and names direct.'**
+  String get tailscaleDesktopModeSystemBody;
+
+  /// No description provided for @tailscaleDesktopModeEmbeddedApplied.
+  ///
+  /// In en, this message translates to:
+  /// **'FlClash is joining the tailnet.'**
+  String get tailscaleDesktopModeEmbeddedApplied;
+
+  /// No description provided for @tailscaleDesktopModeSystemApplied.
+  ///
+  /// In en, this message translates to:
+  /// **'Tailscale traffic now stays with the Tailscale app.'**
+  String get tailscaleDesktopModeSystemApplied;
 }
 
 class _AppLocalizationsDelegate

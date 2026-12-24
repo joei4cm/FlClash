@@ -4690,7 +4690,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get meshSubnetBypassNote =>
-      '사설 주소를 우회하는 동안에는 10.0.0.0/8 및 192.168.0.0/16의 서브넷 경로가 FlClash를 거치지 않습니다.';
+      '사설 주소를 우회해도 tailnet이 알려 준 서브넷 경로는 계속 FlClash를 거칩니다.';
 
   @override
   String get deviceName => '기기 이름';
@@ -5367,4 +5367,32 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get tailscaleAuthKeyGenerated => 'Auth key generated and saved.';
+
+  @override
+  String get tailscaleDesktopModeTitle => '데스크톱 Tailscale';
+
+  @override
+  String get tailscaleDesktopModeDesc =>
+      'FlClash가 tailnet에 참여할지, Tailscale 앱에 맡길지 선택합니다.';
+
+  @override
+  String get tailscaleDesktopModeEmbeddedTitle => 'FlClash가 tailnet에 참여';
+
+  @override
+  String get tailscaleDesktopModeEmbeddedBody =>
+      'FlClash가 tailnet 노드를 실행합니다. 둘이 겹치지 않도록 Tailscale 앱은 끄세요.';
+
+  @override
+  String get tailscaleDesktopModeSystemTitle => 'Tailscale 앱';
+
+  @override
+  String get tailscaleDesktopModeSystemBody =>
+      'FlClash는 tailnet을 Tailscale 앱에 맡기고 Tailscale 주소와 이름을 직접 보냅니다.';
+
+  @override
+  String get tailscaleDesktopModeEmbeddedApplied => 'FlClash가 tailnet에 참여합니다.';
+
+  @override
+  String get tailscaleDesktopModeSystemApplied =>
+      'Tailscale 트래픽은 Tailscale 앱에 둡니다.';
 }

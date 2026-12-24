@@ -775,6 +775,13 @@ void main() {
       expect(json.values, isNot(contains('tskey-api')));
     });
 
+    test('does not send the desktop bypass switch to the core', () {
+      const tailscale = Tailscale(enable: true, bypassTraffic: true);
+      final json = tailscale.coreJson();
+      expect(json.containsKey('bypassTraffic'), isFalse);
+      expect(json.containsKey('bypass-traffic'), isFalse);
+    });
+
     test('asks for no name while off', () async {
       Future<String> unexpected() => throw StateError('asked');
       const off = Tailscale();

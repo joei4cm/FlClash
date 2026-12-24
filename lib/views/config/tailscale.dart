@@ -217,14 +217,20 @@ class TailscaleView extends ConsumerWidget {
           bottom: 16 + context.bottomInset,
         ),
         children: [
-          if (isAndroid) const _AndroidCoexistenceSection(),
+          if (isAndroid)
+            const _AndroidCoexistenceSection()
+          else
+            const _DesktopCoexistenceSection(),
           generateSection(
             footer: tunOn ? null : appLocalizations.meshTunOffNote,
             items: [
               _tailscaleToggle(
                 title: (l) => l.enableTailscale,
                 select: (state) => state.enable,
-                update: (state, value) => state.copyWith(enable: value),
+                update: (state, value) => state.copyWith(
+                  enable: value,
+                  bypassTraffic: value ? false : state.bypassTraffic,
+                ),
               ),
               if (enabled) ..._statusItems(context, ref, phase, status),
             ],
@@ -232,7 +238,7 @@ class TailscaleView extends ConsumerWidget {
           generateSection(
             footer: [
               appLocalizations.meshExitNodeNote,
-              if (acceptRoutes && bypassPrivate)
+              if (enabled && acceptRoutes && bypassPrivate)
                 appLocalizations.meshSubnetBypassNote,
             ].join('\n'),
             items: [
@@ -336,6 +342,72 @@ class _ExitNodeItem extends ConsumerWidget {
       textBuilder: (value) =>
           value.isEmpty ? appLocalizations.none : names[value] ?? value,
       onChanged: (value) => unawaited(_selectExitNode(ref, value)),
+    );
+  }
+}
+
+class _DesktopCoexistenceSection extends ConsumerWidget {
+  const _DesktopCoexistenceSection();
+
+  void _apply(WidgetRef ref, DesktopTailscaleMode mode) {
+    final settings = desktopTailscaleModeSettings(mode);
+    _updateTailscale(
+      ref,
+      (state) => state.copyWith(
+        enable: settings.enable,
+        bypassTraffic: settings.bypassTraffic,
+      ),
+    );
+    dialogs.showBanner(
+      mode == DesktopTailscaleMode.embedded
+          ? currentAppLocalizations.tailscaleDesktopModeEmbeddedApplied
+          : currentAppLocalizations.tailscaleDesktopModeSystemApplied,
+    );
+  }
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final appLocalizations = context.appLocalizations;
+    final setting = ref.watch(
+      tailscaleSettingProvider.select(
+        (state) => (enable: state.enable, bypassTraffic: state.bypassTraffic),
+      ),
+    );
+    final selected = resolveDesktopTailscaleMode(
+      enable: setting.enable,
+      bypassTraffic: setting.bypassTraffic,
+    );
+    return generateSection(
+      title: appLocalizations.tailscaleDesktopModeTitle,
+      footer: appLocalizations.tailscaleDesktopModeDesc,
+      items: [
+        for (final mode in DesktopTailscaleMode.values)
+          DecorationListItem(
+            isSelected: mode == selected,
+            leading: GlyphIcon(
+              mode == DesktopTailscaleMode.embedded
+                  ? AppGlyphs.vpn
+                  : AppGlyphs.devices,
+            ),
+            title: Text(
+              mode == DesktopTailscaleMode.embedded
+                  ? appLocalizations.tailscaleDesktopModeEmbeddedTitle
+                  : appLocalizations.tailscaleDesktopModeSystemTitle,
+            ),
+            subtitle: Text(
+              mode == DesktopTailscaleMode.embedded
+                  ? appLocalizations.tailscaleDesktopModeEmbeddedBody
+                  : appLocalizations.tailscaleDesktopModeSystemBody,
+            ),
+            trailing: mode == selected ? const SelectionBadge(size: 24) : null,
+            onPressed: () {
+              if (mode == selected) {
+                return;
+              }
+              _apply(ref, mode);
+            },
+          ),
+      ],
     );
   }
 }

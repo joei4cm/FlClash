@@ -75,6 +75,20 @@ void main() {
     );
   });
 
+  test(
+    'kept subnet routes stay in the VPN while private ranges leave',
+    () async {
+      final routes = await const Tun().vpnRouteAddress(
+        bypassPrivateRoute: true,
+        keepCidrs: const ['192.168.10.0/24', 'fd7a:115c:a1e0::/48'],
+      );
+
+      expect(routes, contains('192.168.10.0/24'));
+      expect(routes, contains('fd7a:115c:a1e0::/48'));
+      expect(routes, isNot(contains('192.168.0.0/16')));
+    },
+  );
+
   test('an include list wholly excluded leaves that family unrouted', () async {
     final routes = await const Tun(
       routeAddress: ['192.168.1.0/24'],

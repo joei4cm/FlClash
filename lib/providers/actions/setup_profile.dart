@@ -100,6 +100,7 @@ class _SetupProfileBuilder {
         tailscale: await inputs.tailscale.withDefaultHostname(
           () => _ref.read(tailnetDefaultHostnameProvider.future),
         ),
+        tailscaleKeepCidrs: inputs.tailscaleKeepCidrs,
         keepOverlay: profileBase != null,
         strategyLaneGroups: strategyInjection.groups,
         strategyLaneRules: strategyInjection.rules,

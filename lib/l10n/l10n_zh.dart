@@ -4560,8 +4560,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get meshExitNodeNote => '出口节点只用于规则或代理组中指向 TAILSCALE 的流量。';
 
   @override
-  String get meshSubnetBypassNote =>
-      '开启“绕过私有路由地址”时，10.0.0.0/8 和 192.168.0.0/16 内的子网路由不经过 FlClash。';
+  String get meshSubnetBypassNote => '开启“绕过私有路由地址”时，尾网报告的子网路由仍经过 FlClash。';
 
   @override
   String get deviceName => '设备名称';
@@ -5221,4 +5220,31 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get tailscaleAuthKeyGenerated => '已生成并保存认证密钥。';
+
+  @override
+  String get tailscaleDesktopModeTitle => '桌面 Tailscale';
+
+  @override
+  String get tailscaleDesktopModeDesc => '选择由 FlClash 加入尾网，还是交给 Tailscale 应用。';
+
+  @override
+  String get tailscaleDesktopModeEmbeddedTitle => 'FlClash 加入尾网';
+
+  @override
+  String get tailscaleDesktopModeEmbeddedBody =>
+      '由 FlClash 运行尾网节点。请关闭 Tailscale 应用，避免两边同时加入。';
+
+  @override
+  String get tailscaleDesktopModeSystemTitle => 'Tailscale 应用';
+
+  @override
+  String get tailscaleDesktopModeSystemBody =>
+      'FlClash 把尾网交给 Tailscale 应用，并把 Tailscale 地址和名称直连。';
+
+  @override
+  String get tailscaleDesktopModeEmbeddedApplied => '已改为由 FlClash 加入尾网。';
+
+  @override
+  String get tailscaleDesktopModeSystemApplied =>
+      'Tailscale 流量已交给 Tailscale 应用。';
 }

@@ -49,6 +49,48 @@ final class TailnetEnabledProvider extends $FunctionalProvider<bool, bool, bool>
 
 String _$tailnetEnabledHash() => r'e8ecc083913e6f24a28d3cbf92bd76cc1207094c';
 
+@ProviderFor(tailnetRouteKeepCidrs)
+final tailnetRouteKeepCidrsProvider = TailnetRouteKeepCidrsProvider._();
+
+final class TailnetRouteKeepCidrsProvider
+    extends $FunctionalProvider<List<String>, List<String>, List<String>>
+    with $Provider<List<String>> {
+  TailnetRouteKeepCidrsProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'tailnetRouteKeepCidrsProvider',
+        isAutoDispose: true,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$tailnetRouteKeepCidrsHash();
+
+  @$internal
+  @override
+  $ProviderElement<List<String>> $createElement($ProviderPointer pointer) =>
+      $ProviderElement(pointer);
+
+  @override
+  List<String> create(Ref ref) {
+    return tailnetRouteKeepCidrs(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(List<String> value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<List<String>>(value),
+    );
+  }
+}
+
+String _$tailnetRouteKeepCidrsHash() =>
+    r'e621d3433d58efe99e9badb6ce401660c38c3239';
+
 /// The outbounds the Core adds for the joined networks.
 
 @ProviderFor(meshOutbounds)
