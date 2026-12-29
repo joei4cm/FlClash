@@ -10,6 +10,7 @@ import 'package:fl_clash/providers/core.dart';
 import 'package:fl_clash/providers/route_state.dart';
 import 'package:fl_clash/providers/routed_probe.dart';
 import 'package:fl_clash/providers/service_status.dart';
+import 'package:fl_clash/providers/state.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -52,6 +53,8 @@ void main() {
             live: synced,
           ),
         ),
+        runTimeProvider.overrideWithBuild((_, _) => 1),
+        suspendProvider.overrideWithValue(false),
         coreHandlerProvider.overrideWithValue(mocks.controller),
       ],
     );

@@ -5236,44 +5236,43 @@ class AppLocalizationsJa extends AppLocalizations {
       'Tailscale アプリを検出しました。FlClash VPN はオフで、Tailscale がトンネルを所有します。';
 
   @override
-  String get tailscaleApiTokenTitle => 'API access token';
+  String get tailscaleApiTokenTitle => 'API アクセストークン';
 
   @override
   String get tailscaleApiTokenDesc =>
-      'Paste a Tailscale API access token to mint an auth key automatically. You can still paste an auth key by hand.';
+      'Tailscale の API アクセストークンを貼ると、認証キーを自動で作成できます。認証キーを手で入力することもできます。';
 
   @override
-  String get tailscaleApiTokenAdd => 'Add API access token';
+  String get tailscaleApiTokenAdd => 'API アクセストークンを追加';
 
   @override
-  String get tailscaleApiTokenConfigured => 'API access token saved';
+  String get tailscaleApiTokenConfigured => 'API アクセストークンを保存しました';
 
   @override
-  String get tailscaleApiTokenConfiguredDesc =>
-      'The auth key can be generated from this token.';
+  String get tailscaleApiTokenConfiguredDesc => 'このトークンから認証キーを生成できます。';
 
   @override
   String get tailscaleApiTokenHint =>
-      'From Tailscale admin → Settings → Keys → API access tokens (or a short-lived OAuth access token).';
+      'Tailscale 管理画面 → Settings → Keys → API access tokens（または短時間有効な OAuth access token）。';
 
   @override
-  String get tailscaleApiTokenField => 'API access token';
+  String get tailscaleApiTokenField => 'API アクセストークン';
 
   @override
-  String get tailscaleApiTagsField => 'Tags (optional)';
+  String get tailscaleApiTagsField => 'タグ（任意）';
 
   @override
   String get tailscaleApiTagsHint =>
-      'Comma-separated tags such as tag:flclash. Required when using an OAuth client with auth_keys scope.';
+      'カンマ区切り。例: tag:flclash。auth_keys 権限の OAuth クライアントでは必須です。';
 
   @override
-  String get tailscaleAuthKeyGenerate => 'Generate auth key from API token';
+  String get tailscaleAuthKeyGenerate => 'API トークンから認証キーを生成';
 
   @override
-  String get tailscaleAuthKeyGenerating => 'Generating…';
+  String get tailscaleAuthKeyGenerating => '生成しています…';
 
   @override
-  String get tailscaleAuthKeyGenerated => 'Auth key generated and saved.';
+  String get tailscaleAuthKeyGenerated => '認証キーを生成して保存しました。';
 
   @override
   String get tailscaleDesktopModeTitle => 'デスクトップの Tailscale';

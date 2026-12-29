@@ -163,11 +163,8 @@ class RouteTracker extends _$RouteTracker {
       _cancelRetry();
       unawaited(_feed?.cancel());
     });
-    final safeMode = ref.read(safeModeProvider);
-    if (safeMode) {
-      ref.listen(isStartProvider, (_, _) => _scheduleSyncProxied());
-      ref.listen(suspendProvider, (_, _) => _scheduleSyncProxied());
-    }
+    ref.listen(isStartProvider, (_, _) => _scheduleSyncProxied());
+    ref.listen(suspendProvider, (_, _) => _scheduleSyncProxied());
     ref.listen(initProvider, (_, _) => _subscribe());
     ref.listen(appVisibleProvider, (_, visible) {
       if (visible) {
@@ -183,12 +180,23 @@ class RouteTracker extends _$RouteTracker {
         _dropSync();
       }
     });
-    return RouteState(proxied: safeMode && _hostProxied);
+    return RouteState(proxied: _proxied);
   }
 
-  /// Followed only in safe mode, where the Core never starts its listeners.
+  bool _coreRunning = false;
+
   bool get _hostProxied =>
       ref.read(isStartProvider) && !ref.read(suspendProvider);
+
+  /// A stopped or suspended host is never proxied, even if the Core still
+  /// reports its listeners. Safe mode follows the host because those listeners
+  /// never start.
+  bool get _proxied {
+    if (!_hostProxied) {
+      return false;
+    }
+    return ref.read(safeModeProvider) || _coreRunning;
+  }
 
   bool get _ready =>
       _watchers > 0 &&
@@ -216,10 +224,11 @@ class RouteTracker extends _$RouteTracker {
   void resync() => _subscribe();
 
   void applySnapshot(RouteSnapshot snapshot) {
+    _coreRunning = snapshot.running;
     state = state.copyWith(
       coreEpoch: snapshot.coreEpoch,
       routeVersion: snapshot.routeVersion,
-      proxied: ref.read(safeModeProvider) ? null : snapshot.running,
+      proxied: _proxied,
       hostEpoch: state.synced ? state.hostEpoch : state.hostEpoch + 1,
       synced: true,
       live: true,
@@ -249,7 +258,7 @@ class RouteTracker extends _$RouteTracker {
   }
 
   void _syncProxied() {
-    final proxied = _hostProxied;
+    final proxied = _proxied;
     if (proxied != state.proxied) {
       state = state.copyWith(proxied: proxied);
     }

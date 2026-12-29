@@ -37,7 +37,7 @@ extension type CoreController._(CoreBackend _backend) implements CoreBackend {
 
   static Future<void> initGeo() async {
     final homePath = await appPath.homeDirPath;
-    const geoFileNameList = [MMDB, GEOSITE];
+    const geoFileNameList = [MMDB, GEOSITE, ASN];
     try {
       for (final geoFileName in geoFileNameList) {
         final geoFile = File(join(homePath, geoFileName));

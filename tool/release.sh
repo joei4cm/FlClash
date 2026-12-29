@@ -12,6 +12,7 @@ do_push=0
 remote=origin
 assume_yes=0
 dry_run=0
+skip_geo=0
 
 usage() {
   cat <<'EOF'
@@ -36,6 +37,7 @@ Options:
   --remote NAME      Remote to push to (default origin).
   --yes              Skip the confirmation prompt and the changelog pause.
   --dry-run          Report the plan and exit without changing anything.
+  --skip-geo         Do not refresh MMDB/ASN/GEOSITE before tagging.
   -h, --help         Show this help.
 
 Examples:
@@ -71,6 +73,7 @@ while (($#)); do
     --remote=*) remote="${1#*=}" ;;
     --yes | -y) assume_yes=1 ;;
     --dry-run) dry_run=1 ;;
+    --skip-geo) skip_geo=1 ;;
     -h | --help)
       usage
       exit 0
@@ -161,13 +164,18 @@ else
   echo "changelog : CHANGELOG.md + changelog.json regenerated and committed"
   echo "publishes : GitHub release with artifacts, SHA256SUMS, Homebrew cask, Telegram link"
 fi
+if ((skip_geo)); then
+  echo "geo       : skipped (--skip-geo)"
+else
+  echo "geo       : refresh MMDB/ASN/GEOSITE from MetaCubeX latest"
+fi
 echo "push      : $([[ $do_push == 1 ]] && echo "yes, to $remote" || echo 'no (printed at the end)')"
 echo
 
 committed=0
 restore() {
   ((committed)) && return 0
-  git checkout -- pubspec.yaml changelog.json CHANGELOG.md 2>/dev/null || true
+  git checkout -- pubspec.yaml changelog.json CHANGELOG.md assets/data 2>/dev/null || true
 }
 trap restore EXIT
 
@@ -177,7 +185,11 @@ if ((bumped)); then
 fi
 
 echo "--- release notes for $tag ---"
-if build_error="$(dart run tool/changelog.dart build --unreleased 2>&1 >/dev/null)"; then
+unreleased_args=(build --unreleased)
+if [[ "$mode" != "stable" ]]; then
+  unreleased_args+=(--tag "$tag")
+fi
+if build_error="$(dart run tool/changelog.dart "${unreleased_args[@]}" 2>&1 >/dev/null)"; then
   dart run tool/changelog.dart render release 2>/dev/null |
     sed -n '/changelog:begin/,/changelog:end/p' | sed '1d;$d'
 else
@@ -209,6 +221,12 @@ if ((assume_yes == 0)); then
       *) echo "Please answer y or n." ;;
     esac
   done
+fi
+
+if ((skip_geo == 0)); then
+  echo "Refreshing bundled geo databases..."
+  bash "$script_dir/update_geo_assets.sh"
+  echo
 fi
 
 if [[ "$mode" == "stable" ]]; then
