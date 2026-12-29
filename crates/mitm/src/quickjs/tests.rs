@@ -19,6 +19,8 @@ use crate::script::{
 };
 use crate::testing::{Reply, start_server};
 
+mod engine;
+
 pub(super) struct Loopback(pub(super) Option<SocketAddr>);
 
 #[async_trait]
@@ -560,6 +562,10 @@ async fn failures_name_what_went_wrong() {
             "Error: late",
         ),
         (
+            "queueMicrotask(() => { throw new Error('queued') }); setTimeout($done, 1)",
+            "Error: queued",
+        ),
+        (
             "for (let i = 0; i < 65; i++) setTimeout(() => {}, 1000);",
             "more than 64 timers",
         ),
@@ -581,15 +587,12 @@ async fn failures_name_what_went_wrong() {
             .await
             .is_err()
     );
-    assert!(
-        run(
-            &rig,
-            "$done({}); throw new Error('after')",
-            request_invocation()
-        )
-        .await
-        .is_ok()
-    );
+    for source in [
+        "$done({}); throw new Error('after')",
+        "$done({}); queueMicrotask(() => { throw new Error('after') })",
+    ] {
+        assert!(run(&rig, source, request_invocation()).await.is_ok());
+    }
 }
 
 #[tokio::test]

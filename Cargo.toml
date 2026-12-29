@@ -189,7 +189,7 @@ toml_edit = { version = "0.25", default-features = false, features = ["parse"] }
 rcgen = { version = "0.14", default-features = false, features = ["aws_lc_rs", "pem"] }
 brotli-decompressor = "6.2"
 x509-parser = { version = "0.18", default-features = false }
-rquickjs = { version = "0.14", default-features = false }
+rquickjs = { version = "0.15", default-features = false }
 jaq-core = { version = "3.1", default-features = false, features = ["std"] }
 jaq-std = { version = "3.0", default-features = false, features = ["std", "format", "log", "math", "regex", "time"] }
 jaq-json = { version = "2.0", default-features = false, features = ["std", "sync"] }

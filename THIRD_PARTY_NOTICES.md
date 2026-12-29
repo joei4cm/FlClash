@@ -59,7 +59,7 @@ Dependencies that need a note:
   the BSD-3-Clause terms below. Concord uses the unmodified crate from crates.io; its source is at
   https://github.com/mullvad/gotatun.
 - **russh 0.65** (SSH outbound): Apache-2.0.
-- **rquickjs 0.14** (MITM scripts): MIT, Copyright (c) 2020 Mees Delzenne. It embeds QuickJS, which is MIT.
+- **rquickjs 0.15** (MITM scripts): MIT, Copyright (c) 2020 Mees Delzenne. It embeds QuickJS, which is MIT.
 - **boring / boring-sys 5.4** (BoringSSL for client fingerprints): `boring` is Apache-2.0 and `boring-sys` is MIT. The
   BoringSSL sources `boring-sys` builds were not audited for this file. `aws-lc-rs` and `aws-lc-sys` declare ISC, MIT, MIT-0,
   BSD-3-Clause and Apache-2.0 terms; the `fips` feature stays off because `aws-lc-fips-sys` declares the OpenSSL licence.

@@ -498,7 +498,7 @@ fn install(
     native.set("cancel", Func::from(cancel))?;
     let log = setup.clone();
     let line = move |level: String, text: rquickjs::CString<'_>| {
-        let line = console_line(super::bytecode::string_bytes(&text));
+        let line = console_line(text.as_bytes());
         match level.as_str() {
             "debug" => tracing::debug!("[MITM] {}: {line}", log.name),
             "warn" => tracing::warn!("[MITM] {}: {line}", log.name),
@@ -628,21 +628,17 @@ fn run_thread(mut setup: Setup) -> Result<ScriptResult, ScriptError> {
     started.map_err(fail)?;
 
     loop {
-        loop {
-            match runtime.execute_pending_job() {
-                Ok(true) => {}
-                Ok(false) => break,
-                Err(_) if state.done.borrow().is_some() => break,
-                Err(job) => {
-                    let message = job.0.with(|ctx| {
-                        let value = ctx.catch();
-                        value
-                            .as_exception()
-                            .map_or_else(|| "a job failed".to_string(), describe_exception)
-                    });
-                    return Err(fail(message));
-                }
+        let failed = context.with(|ctx| {
+            let job = ctx.drain_jobs().err()?;
+            if state.done.borrow().is_some() {
+                return None;
             }
+            let thrown = job.into_value(&ctx).ok();
+            let exception = thrown.as_ref().and_then(Value::as_exception);
+            Some(exception.map_or_else(|| "a job failed".to_string(), describe_exception))
+        });
+        if let Some(message) = failed {
+            return Err(fail(message));
         }
         if setup.cancel.load(Ordering::Relaxed) {
             return Err(fail(CANCELLED.to_string()));
