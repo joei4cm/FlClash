@@ -14,6 +14,9 @@ const (
 	// Racing every source at once would take every probe slot.
 	outboundIpConcurrency = 3
 	outboundIpStagger     = 800 * time.Millisecond
+	// A hung source must free its slot while the lookup still has time for
+	// the sources behind it.
+	outboundIpSourceTimeout = 3 * time.Second
 
 	outboundIpMaxBody = 4096
 
@@ -53,6 +56,10 @@ func handleOutboundIp(params *OutboundIpParams) *OutboundIpResult {
 	}
 
 	timeout := timeoutFromMillis(params.Timeout, defaultProbeTimeout)
+	sourceTimeout := timeout
+	if sourceTimeout > outboundIpSourceTimeout {
+		sourceTimeout = outboundIpSourceTimeout
+	}
 	ctx, cancel := context.WithTimeout(context.Background(), timeout)
 	defer cancel()
 	defer claimOutboundIp(epoch, cancel)()
@@ -68,7 +75,7 @@ func handleOutboundIp(params *OutboundIpParams) *OutboundIpResult {
 		next++
 		inFlight++
 		go func() {
-			answers <- probeOutboundIpSource(ctx, url, params.ProxyName, timeout, hits)
+			answers <- probeOutboundIpSource(ctx, url, params.ProxyName, sourceTimeout, hits)
 		}()
 	}
 

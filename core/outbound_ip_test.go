@@ -205,3 +205,26 @@ func TestHandleOutboundIpRejectsAnEmptySourceList(t *testing.T) {
 		t.Errorf("error = %q, want %q", result.Error, probeErrorFailed)
 	}
 }
+
+func TestHandleOutboundIpReachesALaterSourceWhenTheFirstOnesHang(t *testing.T) {
+	withProbeProxies(t, "node-a")
+	hang := probeServer(t, func(w http.ResponseWriter, r *http.Request) {
+		select {
+		case <-r.Context().Done():
+		case <-time.After(8 * time.Second):
+		}
+	})
+	quick := probeServer(t, func(w http.ResponseWriter, _ *http.Request) {
+		_, _ = w.Write([]byte("ip=203.0.113.7"))
+	})
+
+	result := handleOutboundIp(&OutboundIpParams{
+		ProxyName: "node-a",
+		Urls:      []string{hang.URL, hang.URL, hang.URL, quick.URL},
+		Timeout:   5000,
+	})
+
+	if result.Error != "" || result.Body != "ip=203.0.113.7" {
+		t.Fatalf("result = %+v, want the later source", result)
+	}
+}
