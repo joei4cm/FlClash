@@ -105,7 +105,11 @@ ProbeAnswer<String> _ok(String host, {int routeVersion = 1}) => ProbeAnswer(
 void main() {
   ProviderContainer build({RouteState route = _route}) {
     final container = ProviderContainer(
-      overrides: [routeTrackerProvider.overrideWithBuild((_, _) => route)],
+      overrides: [
+        routeTrackerProvider.overrideWithBuild((_, _) => route),
+        runTimeProvider.overrideWithBuild((_, _) => 1),
+        suspendProvider.overrideWithValue(false),
+      ],
     );
     addTearDown(container.dispose);
     container.listen(_probeProvider, (_, _) {});
