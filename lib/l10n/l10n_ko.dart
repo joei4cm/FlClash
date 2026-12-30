@@ -5292,81 +5292,80 @@ class AppLocalizationsKo extends AppLocalizations {
   String get launcherIconSectionAnimal => '다른 동물';
 
   @override
-  String get tailscaleAndroidModeTitle => 'Android VPN coexistence';
+  String get tailscaleAndroidModeTitle => 'Android VPN 공존 방식';
 
   @override
   String get tailscaleAndroidModeDesc =>
-      'Android allows only one VPN at a time. Pick how FlClash and the Tailscale app should share this phone.';
+      'Android는 한 번에 VPN을 하나만 허용합니다. FlClash와 Tailscale 앱이 이 기기를 어떻게 나눌지 선택하세요.';
 
   @override
-  String get tailscaleAndroidModeFlclashTitle => 'FlClash as VPN (recommended)';
+  String get tailscaleAndroidModeFlclashTitle => 'FlClash를 VPN으로 사용(권장)';
 
   @override
   String get tailscaleAndroidModeFlclashBody =>
-      'Keep FlClash\'s VPN on and let FlClash join the tailnet. Turn the Tailscale app\'s VPN switch off.';
+      'FlClash VPN을 유지하고 FlClash가 tailnet에 참여합니다. Tailscale 앱의 VPN은 끄세요.';
 
   @override
-  String get tailscaleAndroidModeAppTitle => 'Tailscale app as VPN';
+  String get tailscaleAndroidModeAppTitle => 'Tailscale 앱을 VPN으로 사용';
 
   @override
   String get tailscaleAndroidModeAppBody =>
-      'Turn FlClash VPN off so the Tailscale app can own the tunnel. FlClash will not route system traffic until you switch back.';
+      'FlClash VPN을 끄고 Tailscale 앱이 터널을 맡습니다. 다시 전환하기 전까지 FlClash는 시스템 트래픽을 다루지 않습니다.';
 
   @override
   String get tailscaleAndroidModeFlclashApplied =>
-      'Applied: FlClash VPN + embedded Tailscale. Disable VPN inside the Tailscale app if it is installed.';
+      '적용됨: FlClash VPN + 내장 Tailscale. Tailscale 앱이 설치되어 있으면 그 VPN을 끄세요.';
 
   @override
   String get tailscaleAndroidModeAppApplied =>
-      'Applied: FlClash VPN off. Start the Tailscale app VPN if you need the tunnel there; start FlClash only as a local proxy if needed.';
+      '적용됨: FlClash VPN을 껐습니다. 터널이 필요하면 Tailscale 앱에서 VPN을 켜고, FlClash는 필요할 때만 로컬 프록시로 사용하세요.';
 
   @override
   String get tailscaleAndroidConflictBuiltin =>
-      'Tailscale app detected. Keep its VPN off while FlClash VPN is on, or this VPN will drop when Tailscale connects.';
+      'Tailscale 앱을 감지했습니다. FlClash VPN을 쓰는 동안 그 앱의 VPN은 끄세요. 켜면 이 VPN이 끊깁니다.';
 
   @override
   String get tailscaleAndroidConflictApp =>
-      'Tailscale app detected. FlClash VPN is off so Tailscale can own the tunnel.';
+      'Tailscale 앱을 감지했습니다. FlClash VPN은 꺼져 있고 Tailscale이 터널을 맡습니다.';
 
   @override
-  String get tailscaleApiTokenTitle => 'API access token';
+  String get tailscaleApiTokenTitle => 'API 액세스 토큰';
 
   @override
   String get tailscaleApiTokenDesc =>
-      'Paste a Tailscale API access token to mint an auth key automatically. You can still paste an auth key by hand.';
+      'Tailscale API 액세스 토큰을 붙여 넣으면 인증 키를 자동으로 만들 수 있습니다. 인증 키를 직접 붙여 넣을 수도 있습니다.';
 
   @override
-  String get tailscaleApiTokenAdd => 'Add API access token';
+  String get tailscaleApiTokenAdd => 'API 액세스 토큰 추가';
 
   @override
-  String get tailscaleApiTokenConfigured => 'API access token saved';
+  String get tailscaleApiTokenConfigured => 'API 액세스 토큰을 저장했습니다';
 
   @override
-  String get tailscaleApiTokenConfiguredDesc =>
-      'The auth key can be generated from this token.';
+  String get tailscaleApiTokenConfiguredDesc => '이 토큰으로 인증 키를 생성할 수 있습니다.';
 
   @override
   String get tailscaleApiTokenHint =>
-      'From Tailscale admin → Settings → Keys → API access tokens (or a short-lived OAuth access token).';
+      'Tailscale 관리 콘솔 → Settings → Keys → API access tokens(또는 짧은 수명의 OAuth access token).';
 
   @override
-  String get tailscaleApiTokenField => 'API access token';
+  String get tailscaleApiTokenField => 'API 액세스 토큰';
 
   @override
-  String get tailscaleApiTagsField => 'Tags (optional)';
+  String get tailscaleApiTagsField => '태그(선택)';
 
   @override
   String get tailscaleApiTagsHint =>
-      'Comma-separated tags such as tag:flclash. Required when using an OAuth client with auth_keys scope.';
+      '쉼표로 구분합니다. 예: tag:flclash. auth_keys 권한이 있는 OAuth 클라이언트를 쓸 때 필요합니다.';
 
   @override
-  String get tailscaleAuthKeyGenerate => 'Generate auth key from API token';
+  String get tailscaleAuthKeyGenerate => 'API 토큰으로 인증 키 생성';
 
   @override
-  String get tailscaleAuthKeyGenerating => 'Generating…';
+  String get tailscaleAuthKeyGenerating => '생성 중…';
 
   @override
-  String get tailscaleAuthKeyGenerated => 'Auth key generated and saved.';
+  String get tailscaleAuthKeyGenerated => '인증 키를 생성해 저장했습니다.';
 
   @override
   String get tailscaleDesktopModeTitle => '데스크톱 Tailscale';

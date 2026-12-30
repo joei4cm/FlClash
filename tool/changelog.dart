@@ -16,13 +16,13 @@ Future<void> main(List<String> arguments) async {
     ..addOption('version', help: 'Version being released, without the v.')
     ..addOption('date', help: 'Release date, defaults to today.');
 
-  parser
-      .addCommand('build')
-      .addFlag(
-        'unreleased',
-        negatable: false,
-        help: 'Include commits made after the newest stable tag.',
-      );
+  parser.addCommand('build')
+    ..addFlag(
+      'unreleased',
+      negatable: false,
+      help: 'Include commits made after the newest stable tag.',
+    )
+    ..addOption('tag', help: 'Prerelease tag the unreleased notes belong to.');
 
   parser.addCommand('render')
     ..addOption('tag', help: 'Version tag to render, defaults to the newest.')
@@ -81,16 +81,25 @@ int _build(String root, ArgResults command) {
   final git = Git(workingDirectory: root);
   PendingVersion? pending;
   if (unreleased) {
+    final version = readPubspecVersion(pubspec);
+    final releaseTag = command.option('tag');
+    if (releaseTag != null) {
+      final parsed = VersionTag.tryParse(releaseTag);
+      if (parsed == null || !parsed.isPrerelease || parsed.version != version) {
+        _fail(
+          'build --unreleased --tag needs a prerelease of $version, '
+          'got $releaseTag',
+        );
+      }
+    }
     pending = PendingVersion(
-      version: readPubspecVersion(pubspec),
+      version: version,
       date: today(),
       prerelease: true,
+      releaseTag: releaseTag,
     );
-    // The builder drops a pending version whose tag already exists, which for a
-    // prerelease build is silent and wrong: render then picks the newest
-    // version in the file, and the prerelease ships the previous release's
-    // notes under its own name.
-    if (git.tagExists(pending.tag)) {
+    final named = VersionTag.tryParse(pending.tag);
+    if ((named == null || !named.isPrerelease) && git.tagExists(pending.tag)) {
       _fail(
         'build --unreleased has nothing to collect: ${pending.tag} is already '
         'tagged. Bump the version in pubspec.yaml first, or this build would '
@@ -202,7 +211,7 @@ Usage: dart run tool/changelog.dart <command> [options]
 
 Commands:
   release --version X   Rewrite CHANGELOG.md and changelog.json.
-  build [--unreleased]  Rewrite changelog.json only.
+  build [--unreleased] [--tag vX]  Rewrite changelog.json only.
   markdown              Rewrite CHANGELOG.md from changelog.json.
   render release [--tag vX] [--out file]
   verify                Check the committed changelog against git.

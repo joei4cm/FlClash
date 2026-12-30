@@ -42,6 +42,7 @@ void main() {
     commit('fix(b): first fix');
     git(['tag', 'backup-pre-squash-deadbee']);
     git(['tag', 'v1.1.0-pre.1']);
+    git(['tag', 'v1.1.0-rs.1']);
 
     commit('feat(c)!: second feature\n\nBREAKING CHANGE: The old flag is gone');
     git(['tag', 'v1.1.0']);
@@ -107,7 +108,12 @@ void main() {
   test('ignores tags that are not release tags', () {
     final tags = Git(workingDirectory: repo.path).versionTags();
 
-    expect(tags.map((tag) => tag.name), ['v1.1.0', 'v1.1.0-pre.1', 'v1.0.0']);
+    expect(tags.map((tag) => tag.name), [
+      'v1.1.0',
+      'v1.1.0-rs.1',
+      'v1.1.0-pre.1',
+      'v1.0.0',
+    ]);
   });
 
   test('lifts breaking changes into their own group', () {
@@ -125,6 +131,21 @@ void main() {
     expect(versions.map((version) => version.tag), ['v1.2.0', 'v1.1.0']);
     expect(versions.first.date, '2026-02-03');
     expect(versions.first.isEmpty, isTrue);
+  });
+
+  test('a pending prerelease keeps its own tag after that tag exists', () {
+    git(['tag', 'v1.2.0-rs.1']);
+    final versions = build(
+      pending: const PendingVersion(
+        version: '1.2.0',
+        date: '2026-02-03',
+        prerelease: true,
+        releaseTag: 'v1.2.0-rs.1',
+      ),
+    ).changelog.versions;
+
+    expect(versions.first.tag, 'v1.2.0-rs.1');
+    expect(versions.first.prerelease, isTrue);
   });
 
   test('a pending version is skipped once its tag exists', () {

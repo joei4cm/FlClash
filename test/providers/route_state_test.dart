@@ -142,7 +142,7 @@ void main() {
     RouteState stateOf(ProviderContainer container) =>
         container.read(routeTrackerProvider);
 
-    test('proxied is what the Core reports with its counters', () async {
+    test('proxied needs both the host run and the Core listeners', () async {
       final container = build(running: false);
       final tracker = trackerOf(container)..attach();
       await pumpEventQueue();
@@ -159,9 +159,18 @@ void main() {
 
       container.read(runTimeProvider.notifier).value = null;
       await pumpEventQueue();
+      expect(stateOf(container).proxied, isFalse);
+
+      tracker.applySnapshot(
+        const RouteSnapshot(coreEpoch: 5, routeVersion: 3, running: true),
+      );
+      expect(stateOf(container).proxied, isFalse);
+
+      container.read(runTimeProvider.notifier).value = 1;
+      await pumpEventQueue();
       expect(stateOf(container).proxied, isTrue);
 
-      tracker.applySnapshot(const RouteSnapshot(coreEpoch: 5, routeVersion: 3));
+      tracker.applySnapshot(const RouteSnapshot(coreEpoch: 6, routeVersion: 4));
       expect(stateOf(container).proxied, isFalse);
     });
 

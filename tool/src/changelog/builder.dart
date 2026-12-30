@@ -19,13 +19,15 @@ class PendingVersion {
     required this.version,
     required this.date,
     this.prerelease = false,
+    this.releaseTag,
   });
 
   final String version;
   final String date;
   final bool prerelease;
+  final String? releaseTag;
 
-  String get tag => 'v$version';
+  String get tag => releaseTag ?? 'v$version';
 }
 
 class ChangelogBuildResult {
@@ -66,7 +68,8 @@ class ChangelogBuilder {
     final versions = <ChangelogVersion>[];
     final commitIdsByTag = <String, Set<String>>{};
 
-    if (pending != null && !git.tagExists(pending.tag)) {
+    if (pending != null &&
+        (pending.prerelease || !git.tagExists(pending.tag))) {
       final commits = git.commits(
         from: stable.isEmpty ? boundaryTag?.name : stable.first.name,
         to: 'HEAD',
