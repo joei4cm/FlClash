@@ -21,9 +21,33 @@ env:
   GO_VERSION: '1.27.1'
 
 jobs:
+  check-existing:
+    name: check existing arm64 DMG
+    if: github.repository == 'joei4cm/FlClash'
+    runs-on: ubuntu-latest
+    outputs:
+      needed: ${{ steps.check.outputs.needed }}
+    steps:
+      - name: See whether the release already has the DMG
+        id: check
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          names="$(gh release view "$TAG" --json assets --jq '.assets[].name')"
+          if printf '%s\n' "$names" | grep -qx 'FlClash-0.9.31-macos-arm64.dmg' && \
+             printf '%s\n' "$names" | grep -qx 'FlClash-0.9.31_73e8f2-macos-arm64.dmg'; then
+            echo "Release already has the Apple Silicon DMG"
+            echo "needed=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "needed=true" >> "$GITHUB_OUTPUT"
+          fi
+
   build-round-1:
     name: build round 1 (${{ matrix.runner }})
-    if: github.repository == 'joei4cm/FlClash'
+    needs: [check-existing]
+    if: github.repository == 'joei4cm/FlClash' && needs.check-existing.outputs.needed == 'true'
     continue-on-error: true
     strategy:
       fail-fast: false
@@ -135,8 +159,8 @@ jobs:
 
   wait-round-2:
     name: wait before round 2
-    needs: [build-round-1]
-    if: always() && !cancelled() && github.repository == 'joei4cm/FlClash'
+    needs: [check-existing, build-round-1]
+    if: always() && !cancelled() && github.repository == 'joei4cm/FlClash' && needs.check-existing.outputs.needed == 'true'
     runs-on: ubuntu-latest
     outputs:
       needed: ${{ steps.publish.outputs.needed }}
@@ -226,7 +250,7 @@ jobs:
     name: attach to release
     permissions:
       contents: write
-    needs: [build-round-1, wait-round-2, build-round-2, wait-round-3, build-round-3]
+    needs: [check-existing, build-round-1, wait-round-2, build-round-2, wait-round-3, build-round-3]
     if: always() && !cancelled() && github.repository == 'joei4cm/FlClash'
     runs-on: ubuntu-latest
     steps:
@@ -236,6 +260,7 @@ jobs:
           ref: v0.9.31_73e8f2
 
       - name: Download macOS arm64 artifacts
+        if: needs.check-existing.outputs.needed == 'true'
         uses: actions/download-artifact@v4
         with:
           pattern: artifact-macos-arm64-*
@@ -243,6 +268,7 @@ jobs:
           merge-multiple: false
 
       - name: Stage and verify DMG
+        if: needs.check-existing.outputs.needed == 'true'
         run: |
           set -euo pipefail
           python3 .github/scripts/stage_artifacts.py stage \
@@ -255,6 +281,7 @@ jobs:
           compgen -G './dist/*macos-arm64*.dmg' > /dev/null
 
       - name: Attach assets and refresh checksums
+        if: needs.check-existing.outputs.needed == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
@@ -281,9 +308,15 @@ jobs:
             --out /tmp/SHA256SUMS
           gh release upload "$TAG" /tmp/SHA256SUMS --clobber
 
+      - name: Drop the stale Apple Silicon warning
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
           body="$(gh release view "$TAG" --json body -q .body)"
           printf '%s\n' "$body" | \
-            sed '/macOS Apple Silicon: the arm64 DMG was not ready/d' > /tmp/body.md
+            sed '/the arm64 DMG was not ready when this release published/d' > /tmp/body.md
           gh release edit "$TAG" --notes-file /tmp/body.md
 
       - name: Confirm the published Apple Silicon assets
@@ -299,5 +332,9 @@ jobs:
             -p 'FlClash-0.9.31_73e8f2-SHA256SUMS' \
             -p 'FlClash-0.9.31-macos-amd64.dmg'
           grep -F 'FlClash-0.9.31-macos-arm64.dmg' /tmp/check/FlClash-0.9.31-SHA256SUMS
-          grep -F 'FlClash-0.9.31_73e8f2-macos-arm64.dmg' /tmp/check/FlClash-0.9.31_73e8f2-SHA256SUMS
+          grep -F 'FlClash-0.9.31-macos-arm64.dmg' /tmp/check/FlClash-0.9.31_73e8f2-SHA256SUMS
           gh release view "$TAG" --json assets --jq '.assets[].name' | grep -qx 'FlClash-0.9.31-macos-amd64.dmg'
+          if gh release view "$TAG" --json body --jq .body | grep -q 'the arm64 DMG was not ready when this release published'; then
+            echo "Release notes still say the arm64 DMG was not ready" >&2
+            exit 1
+          fi
