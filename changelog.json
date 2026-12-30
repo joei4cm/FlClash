@@ -2,6 +2,24 @@
   "schemaVersion": 2,
   "versions": [
     {
+      "version": "0.9.31",
+      "tag": "v0.9.31",
+      "date": "2026-12-30",
+      "prerelease": false,
+      "groups": [
+        {
+          "type": "fix",
+          "entries": [
+            {
+              "id": "924f76c",
+              "scope": "probe",
+              "text": "Keep the network check off a stopped or hung route"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "version": "0.9.30",
       "tag": "v0.9.30",
       "date": "2026-12-16",
