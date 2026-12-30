@@ -489,7 +489,7 @@ Quick Settings, notification, revoke, and Always-on VPN paths converge on the sa
 
 ### Concord Core
 
-`concord/` is the Rust core: its own git repository (remote `concord-net/concord`), checked out in the FlClash root and not
+`concord/` is the Rust core: its own git repository (remote `joei4cm/FlClash`, branch `cursor/concord-rquickjs-78f9`, until that commit is on `concord-net/concord`), checked out in the FlClash root and not
 tracked by it. It reads Clash YAML and speaks JSON-RPC 2.0 on every platform. `concord_dir` in `build_config.yaml` names
 the workspace (default `concord`). Both platforms build the Core with Concord's `cargo run -p xtask -- dist`: on desktop
 `plugins/setup/setup_hooks/lib/src/dist.dart` runs it and the hook publishes the `concord` it builds as `FlClashCore`; on Android the `:core` module's `cargoCore` task runs it per ABI for `libconcord.so` and builds the JNI
