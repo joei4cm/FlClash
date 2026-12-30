@@ -1,5 +1,11 @@
 # Changelog
 
+## v0.9.31 (2026-12-30)
+
+**Bug Fixes**
+
+- **probe** Keep the network check off a stopped or hung route (924f76c)
+
 ## v0.9.30 (2026-12-16)
 
 **Bug Fixes**
