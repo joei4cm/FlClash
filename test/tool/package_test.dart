@@ -174,7 +174,7 @@ hooks:
       });
       expect(
         steps.map((step) => step.describe()),
-        contains('# check that the app and its Core are $slice'),
+        contains('# check that the app, its Core, and the TUI are $slice'),
       );
     }
   });
