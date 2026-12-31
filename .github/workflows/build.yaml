@@ -18,6 +18,8 @@ permissions:
 
 env:
   IS_STABLE: ${{ !contains(github.ref, '-') }}
+  # Bare 2.x tags are the Concord line. GitHub latest stays on production 0.9.
+  CONCORD_RELEASE: ${{ startsWith(github.ref, 'refs/tags/v2.') }}
   # See CI Caches in .agents/commands.md.
   BRANCH_CACHE: ${{ !startsWith(github.ref, 'refs/tags/') }}
   FLUTTER_VERSION: '3.50.2'
@@ -922,10 +924,10 @@ jobs:
           files: ./dist/*
           body_path: './release.md'
           prerelease: ${{ env.IS_STABLE != 'true' }}
-          make_latest: ${{ env.IS_STABLE == 'true' }}
+          make_latest: ${{ env.IS_STABLE == 'true' && env.CONCORD_RELEASE != 'true' }}
 
       - name: Create Homebrew Cask Source Dir
-        if: ${{ env.IS_STABLE == 'true' }}
+        if: ${{ env.IS_STABLE == 'true' && env.CONCORD_RELEASE != 'true' }}
         run: |
           dmg() {
             jq -er --arg arch "$1" '.artifacts[] | select(.os == "macos" and .arch == $arch)' dist/manifest.json
@@ -942,7 +944,7 @@ jobs:
             ./.github/homebrew_cask_template.rb > ./brew/Casks/flclash.rb
 
       - name: Push to Homebrew tap
-        if: ${{ env.IS_STABLE == 'true' }}
+        if: ${{ env.IS_STABLE == 'true' && env.CONCORD_RELEASE != 'true' }}
         uses: cpina/github-action-push-to-another-repository@v1.7.2
         env:
           SSH_DEPLOY_KEY: ${{ secrets.HOMEBREW_SSH_DEPLOY_KEY }}
@@ -957,14 +959,14 @@ jobs:
           target-directory: /
 
       - name: Create Fdroid Source Dir
-        if: ${{ env.IS_STABLE == 'true' }}
+        if: ${{ env.IS_STABLE == 'true' && env.CONCORD_RELEASE != 'true' }}
         run: |
           mkdir -p ./tmp
           apk=$(jq -er '.artifacts[] | select(.os == "android" and .arch == "arm64") | .name' dist/manifest.json)
           cp "./dist/$apk" ./tmp/
 
       - name: Push to fdroid repo
-        if: ${{ env.IS_STABLE == 'true' }}
+        if: ${{ env.IS_STABLE == 'true' && env.CONCORD_RELEASE != 'true' }}
         uses: cpina/github-action-push-to-another-repository@v1.7.2
         env:
           SSH_DEPLOY_KEY: ${{ secrets.SSH_DEPLOY_KEY }}

@@ -174,7 +174,7 @@ hooks:
       });
       expect(
         steps.map((step) => step.describe()),
-        contains('# check that the app and its Core are $slice'),
+        contains('# check that the app, its Core, and the TUI are $slice'),
       );
     }
   });
@@ -209,6 +209,7 @@ hooks:
       'v0.9.6-pre.1+2',
       'v0.9.5-rs.1',
       'v0.9.5-rs.1+2',
+      'v2.0.1_abcdef',
     ]) {
       expect(checkReleaseTag(tag), tag);
     }

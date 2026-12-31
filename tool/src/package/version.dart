@@ -61,7 +61,8 @@ Future<ResolvedVersion> resolveVersion(String root, {String? tag}) async {
   tag ??= _tagFromEnvironment() ?? await _tagAtHead(root);
   if (tag != null) {
     final version = releaseVersionOfTag(checkReleaseTag(tag));
-    if (isRsReleaseVersion(version) != (line == ReleaseLine.rs)) {
+    final tagLine = ReleaseVersion.tryParse(tag)!.line;
+    if (tagLine != line) {
       throw PackageError(
         'tag $tag does not name the ${line.name} line, and both lines '
         'publish under the same file names',

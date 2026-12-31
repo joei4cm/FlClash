@@ -42,8 +42,12 @@ final class ReleaseVersion implements Comparable<ReleaseVersion> {
 
   bool get isPrerelease => prerelease.isNotEmpty;
 
+  /// Concord prereleases are `-rs.N`. A bare `2.x` release is that same line:
+  /// the production updater already treats a bare `0.9` tag as its own.
   ReleaseLine get line =>
-      prerelease.firstOrNull == 'rs' ? ReleaseLine.rs : ReleaseLine.dev;
+      prerelease.firstOrNull == 'rs' || (prerelease.isEmpty && major >= 2)
+      ? ReleaseLine.rs
+      : ReleaseLine.dev;
 
   /// Numbered `-pre.N` / `-rs.N` (and rebuilds) and bare releases only.
   bool get isPublished => switch (prerelease) {

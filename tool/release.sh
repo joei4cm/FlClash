@@ -254,6 +254,9 @@ if [[ "$mode" == "stable" ]]; then
   committed=1
 fi
 
+if [[ "$mode" == "stable" ]]; then
+  tag="${tag}_$(git rev-parse HEAD | cut -c1-6)"
+fi
 git tag "$tag"
 echo "tagged $tag at $(git rev-parse --short HEAD)"
 
