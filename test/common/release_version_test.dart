@@ -126,6 +126,26 @@ void main() {
       expect(releaseTagsNewestFirst(['v1.2.0-rs.1'], ReleaseLine.dev), isEmpty);
       expect(releaseTagsNewestFirst(['v1.2.0-pre.1'], ReleaseLine.rs), isEmpty);
     });
+
+    test('a bare 2.x release stays on the Concord line', () {
+      expect(_v('v2.0.1_abcdef').line, ReleaseLine.rs);
+      expect(_v('v0.9.31_73e8f2').line, ReleaseLine.dev);
+      expect(
+        releaseTagsNewestFirst([
+          'v0.9.31_73e8f2',
+          'v1.0.0-rs.1+1',
+          'v2.0.1_abcdef',
+        ], ReleaseLine.rs),
+        ['v2.0.1_abcdef', 'v1.0.0-rs.1+1'],
+      );
+      expect(
+        releaseTagsNewestFirst([
+          'v2.0.1_abcdef',
+          'v0.9.31_73e8f2',
+        ], ReleaseLine.dev),
+        ['v0.9.31_73e8f2'],
+      );
+    });
   });
 
   group('installedReleaseVersion', () {
