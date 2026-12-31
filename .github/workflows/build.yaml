@@ -896,7 +896,8 @@ jobs:
         run: |
           target=()
           if [[ "$IS_STABLE" == 'true' ]]; then
-            target=(--tag "$TAG")
+            notes_tag=$(printf '%s' "$TAG" | sed -E 's/_[0-9a-fA-F]{6}$//')
+            target=(--tag "$notes_tag")
           else
             dart run tool/changelog.dart build --unreleased --tag "$TAG"
           fi

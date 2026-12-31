@@ -178,6 +178,29 @@ void main() {
     expect(problems.single, contains('does not match'));
   });
 
+  test(
+    'a recorded stable version stays when its tag is not on this branch',
+    () {
+      const recorded = Changelog(
+        versions: [
+          ChangelogVersion(
+            version: '0.9.5',
+            tag: 'v0.9.5',
+            date: '2026-11-26',
+            groups: [],
+          ),
+        ],
+      );
+      final built = builder().build(
+        pending: const PendingVersion(version: '2.0.1', date: '2026-12-31'),
+        recorded: recorded,
+      );
+      expect([
+        for (final version in built.changelog.versions) version.tag,
+      ], contains('v0.9.5'));
+    },
+  );
+
   test('a recorded stable version survives the next build as written', () {
     commit('feat(d): next feature');
     final recorded = Changelog(

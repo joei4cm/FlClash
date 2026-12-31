@@ -108,6 +108,14 @@ class ChangelogBuilder {
       );
     }
 
+    // This line can release without the production tags those notes belong to.
+    final emitted = {for (final version in versions) version.tag};
+    for (final version in recorded?.versions ?? const <ChangelogVersion>[]) {
+      if (!version.prerelease && emitted.add(version.tag)) {
+        versions.add(version);
+      }
+    }
+
     return ChangelogBuildResult(
       changelog: Changelog(versions: versions),
       warnings: parser.warnings,
