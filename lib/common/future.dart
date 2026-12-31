@@ -49,6 +49,8 @@ class ResolveOnce<T> {
 
   ResolveOnce(this._resolve);
 
+  bool get isAsked => _pending != null;
+
   Future<T> get value async {
     if (_resolved case (:final value)) return value;
     final value = await (_pending ??= _resolve());
