@@ -245,13 +245,7 @@ class _IpChips extends StatelessWidget {
                 ),
               ],
             },
-            if (place != null)
-              Text(
-                place,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: DashboardText.label(context),
-              ),
+            if (place != null) DashboardChip(label: place, large: large),
           ],
         ),
       ),

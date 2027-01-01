@@ -415,15 +415,21 @@ void main() {
       );
       await tester.pump();
 
-      expect(find.text('London'), findsOneWidget);
-      final city = tester.getRect(find.text('London'));
+      expect(_chip(tester, 'London').tone, DashboardChipTone.idle);
+      final city = tester.getRect(
+        find.ancestor(
+          of: find.text('London'),
+          matching: find.byType(DashboardChip),
+        ),
+      );
       final type = tester.getRect(
         find.ancestor(
           of: find.text('Home'),
           matching: find.byType(DashboardChip),
         ),
       );
-      expect(city.top, moreOrLessEquals(type.top, epsilon: 4));
+      expect(city.top, moreOrLessEquals(type.top, epsilon: 1));
+      expect(city.height, type.height);
       expect(city.left, greaterThan(type.right));
     });
 
@@ -1178,12 +1184,17 @@ void main() {
 
     testWidgets('fits a phone', (tester) async {
       await tester.pumpWidget(
-        _app((_, _) async => _residential, density: DashboardDensity.mobile),
+        _app(
+          (_, _) async => _residential,
+          density: DashboardDensity.mobile,
+          city: 'London',
+        ),
       );
       await tester.pump();
 
       expect(find.text(_ip), findsOneWidget);
       expect(find.text('Home'), findsOneWidget);
+      expect(find.text('London'), findsOneWidget);
       expect(tester.takeException(), isNull);
     });
 
