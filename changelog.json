@@ -2,6 +2,531 @@
   "schemaVersion": 2,
   "versions": [
     {
+      "version": "2.0.3",
+      "tag": "v2.0.3",
+      "date": "2027-01-02",
+      "prerelease": false,
+      "groups": [
+        {
+          "type": "feat",
+          "entries": [
+            {
+              "id": "a5602c4",
+              "scope": "dashboard",
+              "text": "Show the exit IP city beside its type and quality",
+              "merges": [
+                "a747ac7"
+              ]
+            },
+            {
+              "id": "963b2be",
+              "scope": "host",
+              "text": "The Windows portable version shows when it copies existing data"
+            },
+            {
+              "id": "deed6c1",
+              "scope": "dashboard",
+              "text": "Show the real exit IP while the VPN is off"
+            },
+            {
+              "id": "4b27622",
+              "scope": "host",
+              "text": "Rules now see rule set downloads as FlClash's own"
+            },
+            {
+              "id": "476fd0f",
+              "scope": "host",
+              "text": "Keep url-test results when the app is opened after a tile start"
+            },
+            {
+              "id": "c183ff4",
+              "scope": "mcp",
+              "text": "Other devices reach MCP only with Allow LAN access on"
+            },
+            {
+              "id": "543c9e1",
+              "scope": "icon",
+              "text": "Redrawn Android splash screen and launcher icon, with launcher shortcuts in the app's coral"
+            },
+            {
+              "id": "28f7d99",
+              "scope": "dashboard",
+              "text": "The exit flag turns over on a sphere when the exit country changes"
+            },
+            {
+              "id": "b6d444e",
+              "scope": "dashboard",
+              "text": "The exit flag on the dashboard fades through to the new country's flag"
+            },
+            {
+              "id": "2b71ac8",
+              "scope": "icon",
+              "text": "A whiter app icon background"
+            }
+          ]
+        },
+        {
+          "type": "fix",
+          "entries": [
+            {
+              "id": "d3055d0",
+              "scope": "host",
+              "text": "A subscription saved just as all of them start to update is no longer overwritten by the download"
+            },
+            {
+              "id": "80399b0",
+              "scope": "mitm",
+              "text": "The warning about unverified hosts writes IPv6 addresses with a port correctly"
+            },
+            {
+              "id": "d693658",
+              "scope": "dynamic_color",
+              "text": "Fix a wrong or random accent color on Windows and some Linux themes"
+            },
+            {
+              "id": "c8032e6",
+              "scope": "editor",
+              "text": "Regex search in the editor treats an emoji as one character, and line commands leave the next line alone"
+            },
+            {
+              "id": "cab9db2",
+              "scope": "editor",
+              "text": "On long lines the editor keeps its menu and the text being composed in sight"
+            },
+            {
+              "id": "5686868",
+              "scope": "host",
+              "text": "Keep a pinned node when clearing it fails"
+            },
+            {
+              "id": "25d8716",
+              "scope": "ui",
+              "text": "Fix dark lines between list rows at fractional display scales"
+            },
+            {
+              "id": "b149cdd",
+              "scope": "app",
+              "text": "A full disk or an interrupted upgrade no longer duplicates profiles or offers to clear the data"
+            },
+            {
+              "id": "90b15c8",
+              "scope": "host",
+              "text": "HTTPS decryption modules keep their exit when its proxy group is renamed"
+            },
+            {
+              "id": "e1d7f83",
+              "scope": "dns",
+              "text": "DNS servers keep following a proxy that is renamed or whose name has spaces, other scripts or an escaped &"
+            },
+            {
+              "id": "a50ccb7",
+              "scope": "host",
+              "text": "Updating an HTTPS decryption module by hand also updates its scripts"
+            },
+            {
+              "id": "c56ff7b",
+              "scope": "host",
+              "text": "Clearing the DNS nameservers is no longer ignored"
+            },
+            {
+              "id": "e1b394e",
+              "scope": "host",
+              "text": "The copied proxy command works in PowerShell"
+            },
+            {
+              "id": "29a95df",
+              "scope": "host",
+              "text": "Failures while the app is not open are told in your language"
+            },
+            {
+              "id": "1734fad",
+              "scope": "android",
+              "text": "Android system backups leave out the HTTPS decryption certificate and the Tailscale node; sign in to Tailscale again on a new phone"
+            },
+            {
+              "id": "77d5d0e",
+              "scope": "host",
+              "text": "TUN turns on again after the core restarted without the helper"
+            },
+            {
+              "id": "0dc2392",
+              "scope": "host",
+              "text": "An update that downloads nothing no longer replaces a rule set or a script"
+            },
+            {
+              "id": "240c204",
+              "scope": "host",
+              "text": "A system proxy left on by a crash or a shutdown is turned off when the app starts (desktop)"
+            },
+            {
+              "id": "d9958df",
+              "scope": "proxy",
+              "text": "Windows: an address range such as 100.64.0.0/10 in the bypass domains works and no longer keeps the system proxy from being set"
+            },
+            {
+              "id": "f9b01aa",
+              "scope": "host",
+              "text": "Fix a click in an open tray menu doing another item after the menu changed"
+            },
+            {
+              "id": "92f718d",
+              "scope": "host",
+              "text": "A login item you removed in the system stays removed, and auto launch is hidden on macOS 12"
+            },
+            {
+              "id": "ff1b661",
+              "scope": "host",
+              "text": "Sites open again when fake-ip uses a private address range"
+            },
+            {
+              "id": "f4bb794",
+              "scope": "editor",
+              "text": "Recognize TUN MAC address filters as supported in the profile editor"
+            },
+            {
+              "id": "998d17f",
+              "scope": "build",
+              "text": "Fix a crash, which also stopped the VPN, after the system switched between light and dark while the app was in the background"
+            },
+            {
+              "id": "f792b5b",
+              "scope": "theme",
+              "text": "Removed the red theme preset that looked the same as the default color; anyone who had picked it moves to the default"
+            },
+            {
+              "id": "5adb764",
+              "scope": "macos",
+              "text": "The app icon glyph no longer has a hard white rim, and the macOS dark icon style matches the light one"
+            },
+            {
+              "id": "7039a77",
+              "scope": "macos",
+              "text": "On macOS, the app icon has a dark background in the dark icon style"
+            },
+            {
+              "id": "2ca04d7",
+              "scope": "linux",
+              "text": "The app icon shows in the KDE Plasma overview on Wayland"
+            },
+            {
+              "id": "80e484e",
+              "scope": "android",
+              "text": "Keep connections open when the Android network stays the same"
+            },
+            {
+              "id": "39dd23c",
+              "scope": "helper",
+              "text": "Fix LAN devices unable to reach the proxy port on Windows with the Helper service installed"
+            },
+            {
+              "id": "9def2ad",
+              "scope": "network",
+              "text": "Fixed all connections dropping every 30 seconds on Windows with Teredo enabled"
+            },
+            {
+              "id": "eaa2443",
+              "scope": "dashboard",
+              "text": "Simplify the dashboard traffic usage card on mobile and desktop"
+            }
+          ]
+        },
+        {
+          "type": "perf",
+          "entries": [
+            {
+              "id": "6b3e4ce",
+              "scope": "android",
+              "text": "The notification updates the network speed every 3 seconds, to save power"
+            },
+            {
+              "id": "ef44da8",
+              "scope": "host",
+              "text": "The app wakes the computer less while its window is closed"
+            }
+          ]
+        }
+      ],
+      "omit": [
+        "1781851",
+        "35a6184",
+        "d294611",
+        "5bea083",
+        "5610e28",
+        "fbc1dba",
+        "161cfc1",
+        "fc8f03f",
+        "72f062a",
+        "71a298a",
+        "405fd28",
+        "ac0ae13",
+        "635f2a1",
+        "8b40283",
+        "05f72e3",
+        "a62f561",
+        "62e0289",
+        "4bb07da",
+        "5e68d4d",
+        "e82882c",
+        "cb19338",
+        "28b3a46",
+        "a747ac7",
+        "e1ec634",
+        "3a98e79",
+        "5099df8",
+        "9b521a7",
+        "72839b8",
+        "04bd7d7",
+        "16f423e",
+        "4f8baf3",
+        "525c8d8",
+        "a6fbbeb",
+        "4e8dd47",
+        "a7abd45",
+        "590c7a1",
+        "2820515",
+        "342bb50",
+        "e4e954d",
+        "28c5ded",
+        "914b13a",
+        "9b611aa",
+        "55c1bf3",
+        "db5d18c",
+        "fc92fc2",
+        "8eb2dfc",
+        "a8ced02",
+        "55c037f",
+        "fbf2057",
+        "2db7b48",
+        "54c89ca",
+        "1e5a42d",
+        "6f008cf",
+        "591d77f",
+        "f7b0190",
+        "fc0ec2f",
+        "c2058c7",
+        "857242b",
+        "3da2701",
+        "7720f2f",
+        "787e262",
+        "aa03fd3",
+        "09e8dba",
+        "dd7d664",
+        "623c935",
+        "f2fb770",
+        "a9569c1",
+        "1fab1c9",
+        "b6f3312",
+        "cf96603",
+        "0c6ca26",
+        "b23874d",
+        "261f84a",
+        "362e321",
+        "1951468",
+        "0981835",
+        "73a0182",
+        "2d1126f",
+        "94288d7",
+        "617223a",
+        "bf6c3c2",
+        "a27fab5",
+        "83214b6",
+        "219bc95",
+        "32e40e4",
+        "7b97a68",
+        "0db670d",
+        "ef7dc6e",
+        "9c931f7",
+        "562e11f",
+        "8fc8909",
+        "0eb1e11",
+        "79d5a59",
+        "46522eb",
+        "888a1df",
+        "f18f92e",
+        "8736f48",
+        "afe7136",
+        "c85bf3a",
+        "1b2ea11",
+        "f3df1b6",
+        "e409406",
+        "016dc8b",
+        "c8b34f2",
+        "ea458b5",
+        "e57e5ac",
+        "ca2693a",
+        "695bd9e",
+        "c6d1b4d",
+        "848583d",
+        "a89b339",
+        "79a6f91",
+        "aacc062",
+        "4e8499f",
+        "698468e",
+        "16c788d",
+        "a5695af",
+        "846b772",
+        "7e38f81",
+        "f1532ff",
+        "cab3591",
+        "6445b6f",
+        "3141d7e",
+        "e197493",
+        "2f6d607",
+        "9e45b68",
+        "78267b6",
+        "ca2a1cc",
+        "9e1c883",
+        "beb9833",
+        "20ed0af",
+        "c7a8768",
+        "58a4f34",
+        "2a0c67a",
+        "2cc15c9",
+        "5b31133",
+        "a5d5b32",
+        "c0e33bc",
+        "eccd268",
+        "63f3652",
+        "52b7bab",
+        "63f932a",
+        "a38b722",
+        "9fd2dcb",
+        "fd14024",
+        "e7c4603",
+        "8cbd140",
+        "0e442d3",
+        "737bec9",
+        "26d6811",
+        "2753b31",
+        "00ab71b",
+        "80d0ec7",
+        "6c5cbda",
+        "199ca74",
+        "7ad432a",
+        "cc66b51",
+        "5378447",
+        "b306fc9",
+        "0fe4454",
+        "64e4fc8",
+        "76bb607",
+        "829b33d",
+        "a7abd28",
+        "976b7eb",
+        "9b6d730",
+        "14b015b",
+        "13dfadb",
+        "3aa9739",
+        "18e7b70",
+        "66a55f4",
+        "64ab6b9",
+        "2abb4c0",
+        "10ed038",
+        "2175758",
+        "d395179",
+        "cc396f7",
+        "e224c17",
+        "0d2be41",
+        "177de01",
+        "0105a4f",
+        "4abbd15",
+        "8682368",
+        "da96bd0",
+        "9b01010",
+        "6df8325",
+        "14e87f4",
+        "06643c3",
+        "932826b",
+        "f95f0f1",
+        "7a63bb4",
+        "a588140",
+        "fee1b89",
+        "1a57072",
+        "fac7b07",
+        "18eaaea",
+        "a47cac5",
+        "d45da9d",
+        "21846fc",
+        "e3b13e7",
+        "e3ebcf1",
+        "30817b4",
+        "6611671",
+        "0ff56e5",
+        "746f7b0",
+        "0d3a33f",
+        "b16e2db",
+        "80a86bc",
+        "e7b017e",
+        "80cc61b",
+        "ce13953",
+        "a8c4144",
+        "474920c",
+        "6be6fde",
+        "99bc411",
+        "5c5964f",
+        "044f5b5",
+        "7140e37",
+        "7801976",
+        "f29013b",
+        "f1623e1",
+        "0a55a31",
+        "2d31f10",
+        "3d05b37",
+        "96b405f",
+        "57b9b6c",
+        "a0eda19",
+        "036f462",
+        "f124cf6",
+        "0fdd955",
+        "e56d779",
+        "cafc288",
+        "fc3e8bb",
+        "609dfc3",
+        "396f2b5",
+        "153a04b",
+        "65de33a",
+        "8298573",
+        "49becb3",
+        "b08bcd9",
+        "fad47df",
+        "47824d4",
+        "c620dc9",
+        "408aaa9",
+        "b13cf52",
+        "39a54ac",
+        "e1669a6",
+        "43a7af8",
+        "fa5663f",
+        "4f4bff8",
+        "3ddcdf6",
+        "c1c9332",
+        "26747be",
+        "1a0ab61",
+        "e750293",
+        "8605122",
+        "9a869a1",
+        "22c9fa4",
+        "68f6c3d",
+        "975afef",
+        "84aa9d3",
+        "4bb746f",
+        "25d8866",
+        "b4a9919",
+        "d9ec2dc",
+        "c175dab",
+        "c5c7ef0",
+        "c8d1e9d",
+        "9281e12",
+        "b2267cb",
+        "7393ea4",
+        "8eb40a9",
+        "edc6709",
+        "e21abb4",
+        "49df9ea",
+        "19fb1b0",
+        "df8b684"
+      ]
+    },
+    {
       "version": "2.0.2",
       "tag": "v2.0.2",
       "date": "2027-01-01",

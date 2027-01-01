@@ -490,7 +490,7 @@ class CoreClientTest {
         val params = core.sent.first { it.get("method").asString == "traffic.watch" }.getAsJsonObject("params")
         assertTrue(params.get("changesOnly").asBoolean)
         assertTrue(params.get("onlyProxy").asBoolean)
-        assertEquals(1000, params.get("intervalMs").asInt)
+        assertEquals(3000, params.get("intervalMs").asInt)
     }
 
     @Test
