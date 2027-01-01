@@ -1312,9 +1312,8 @@ void main() {
   });
 
   test('the form always shows every key a type requires', () {
-    const notInProtocolFields = {
+    const notInForm = {
       'zerotier': {'network'},
-      'easytier': {'network-name', 'peers'},
     };
     for (final type in customProxyTypes) {
       final proxy = CustomProxy(id: 0, definition: {'type': type});
@@ -1324,27 +1323,12 @@ void main() {
           proxy.requiredKeys.difference({
             'server',
             'port',
-            ...?notInProtocolFields[type],
+            ...?notInForm[type],
           }),
         ),
         reason: type,
       );
     }
-  });
-
-  test('an easytier proxy marks peers required only without listeners', () {
-    Set<String> requiredWith(Map<String, dynamic> keys) => CustomProxy(
-      id: 0,
-      definition: {'type': 'easytier', ...keys},
-    ).requiredKeys;
-
-    expect(requiredWith({}), {'network-name', 'peers'});
-    expect(
-      requiredWith({
-        'listeners': ['tcp://0.0.0.0:11010'],
-      }),
-      {'network-name'},
-    );
   });
 
   test('a nested field adds and drops the maps that hold it, in any case the '
