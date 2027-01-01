@@ -113,8 +113,8 @@ class _Ips extends OutboundIpProbe {
 }
 
 OutboundIp _address({int coreEpoch = 1}) => OutboundIp(
-  url: 'https://www.cloudflare.com/cdn-cgi/trace',
-  body: 'ip=$_ip\nloc=GB\n',
+  url: 'https://get.geojs.io/v1/ip/geo.json',
+  body: '{"ip":"$_ip","country_code":"GB","city":"London","region":"England"}',
   delay: 0,
   chains: const [],
   stamp: RouteStampDto(epoch: coreEpoch, version: 1),
@@ -174,6 +174,7 @@ Widget _app(
   DashboardDensity density = DashboardDensity.standard,
   bool root = false,
   String countryCode = 'GB',
+  String? city,
   double? width,
   Locale locale = const Locale('en'),
 }) {
@@ -187,7 +188,7 @@ Widget _app(
         (_, _) => RoutedProbeState({
           routedOutbound: ProbeEntry(
             phase: ProbePhase.fresh,
-            value: IpInfo(ip: _ip, countryCode: countryCode),
+            value: IpInfo(ip: _ip, countryCode: countryCode, city: city),
           ),
         }),
       ),
@@ -361,6 +362,24 @@ void main() {
       expect(find.text('100'), findsNothing);
       expect(find.text('Status'), findsOneWidget);
       expect(find.byGlyph(AppGlyphs.refresh), findsNothing);
+    });
+
+    testWidgets('shows the city beside the type and quality', (tester) async {
+      await tester.pumpWidget(
+        _app((_, _) async => _residential, city: 'London'),
+      );
+      await tester.pump();
+
+      expect(find.text('London'), findsOneWidget);
+      final city = tester.getRect(find.text('London'));
+      final type = tester.getRect(
+        find.ancestor(
+          of: find.text('Home'),
+          matching: find.byType(DashboardChip),
+        ),
+      );
+      expect(city.top, moreOrLessEquals(type.top, epsilon: 4));
+      expect(city.left, greaterThan(type.right));
     });
 
     testWidgets('a little wider than its card shrinks to fit', (tester) async {

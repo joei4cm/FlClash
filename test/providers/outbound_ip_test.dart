@@ -12,8 +12,9 @@ import '../helpers/core_mocks.dart';
 import '../helpers/probe_dtos.dart';
 
 final _answer = outboundIpOf(
-  url: 'https://www.cloudflare.com/cdn-cgi/trace',
-  body: 'ip=2.2.2.2\nloc=US\n',
+  url: 'https://get.geojs.io/v1/ip/geo.json',
+  body:
+      '{"ip":"2.2.2.2","country_code":"US","city":"Ashburn","region":"Virginia"}',
   chains: const ['HK-01'],
 );
 
@@ -67,12 +68,13 @@ void main() {
 
       final params = await asked();
       expect(params.proxy, isEmpty);
-      expect(params.urls, ipInfoSources.keys.toList());
+      expect(params.urls, cityIpInfoUrls);
       final entry = container
           .read(outboundIpProbeProvider)
           .entryOf(routedOutbound);
       expect(entry.phase, ProbePhase.fresh);
       expect(entry.value?.ip, '2.2.2.2');
+      expect(entry.value?.city, 'Ashburn');
     },
   );
 
@@ -101,8 +103,9 @@ void main() {
   test('the routed answer fills in the node it left through', () async {
     answer(
       outboundIpOf(
-        url: 'https://www.cloudflare.com/cdn-cgi/trace',
-        body: 'ip=2.2.2.2\nloc=US\n',
+        url: 'https://get.geojs.io/v1/ip/geo.json',
+        body:
+            '{"ip":"2.2.2.2","country_code":"US","city":"Ashburn","region":"Virginia"}',
         chains: const ['HK-01', 'Balance', 'Proxy'],
         hits: const [
           RouteHitDto(host: 'www.cloudflare.com:443', exit: 'Balance'),
@@ -145,11 +148,11 @@ void main() {
       container.read(outboundIpProbeProvider).entryOf(routedOutbound).phase,
       ProbePhase.failed,
     );
-    verifyOutboundIp(mocks.api).called(1);
+    verifyOutboundIp(mocks.api).called(2);
 
     probe.refresh([routedOutbound]);
     await pumpEventQueue();
 
-    verifyOutboundIp(mocks.api).called(1);
+    verifyOutboundIp(mocks.api).called(2);
   });
 }

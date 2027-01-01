@@ -24,11 +24,12 @@ class OutboundIpProbe extends _$OutboundIpProbe
     final proxyName = target == routedOutbound && !route.proxied
         ? directOutbound
         : target;
-    final result = await lookupOutboundIp(
+    final located = await locateOutboundIp(
       ref.read(coreHandlerProvider),
       proxyName,
     );
-    final value = parseOutboundIp(result);
+    final result = located.result;
+    final value = located.info;
     final exit = result.chains.firstOrNull;
     return {
       target: ProbeAnswer(
