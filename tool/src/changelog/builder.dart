@@ -115,6 +115,14 @@ class ChangelogBuilder {
         versions.add(version);
       }
     }
+    versions.sort((left, right) {
+      final leftTag = VersionTag.tryParse(left.tag);
+      final rightTag = VersionTag.tryParse(right.tag);
+      if (leftTag == null || rightTag == null) {
+        return 0;
+      }
+      return rightTag.compareTo(leftTag);
+    });
 
     return ChangelogBuildResult(
       changelog: Changelog(versions: versions),

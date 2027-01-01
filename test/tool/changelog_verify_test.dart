@@ -195,9 +195,10 @@ void main() {
         pending: const PendingVersion(version: '2.0.1', date: '2026-12-31'),
         recorded: recorded,
       );
-      expect([
-        for (final version in built.changelog.versions) version.tag,
-      ], contains('v0.9.5'));
+      expect(
+        [for (final version in built.changelog.versions) version.tag],
+        ['v2.0.1', 'v1.1.0', 'v0.9.5'],
+      );
     },
   );
 
