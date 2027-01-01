@@ -76,8 +76,8 @@ ServiceCheckItem _item(
 );
 
 OutboundIpResult _address(String ip, String country) => OutboundIpResult(
-  url: 'https://www.cloudflare.com/cdn-cgi/trace',
-  body: 'ip=$ip\nloc=$country\n',
+  url: 'https://get.geojs.io/v1/ip/geo.json',
+  body: '{"ip":"$ip","country_code":"$country","city":"London"}',
   coreEpoch: 1,
   routeVersion: 1,
 );

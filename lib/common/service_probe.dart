@@ -174,28 +174,105 @@ IpInfo Function(String) _json(IpInfo Function(Map<String, dynamic>) parse) {
 }
 
 final Map<String, IpInfo Function(String)> ipInfoSources = {
-  'https://www.cloudflare.com/cdn-cgi/trace': IpInfo.fromCloudflareTrace,
   'https://api.ip.sb/geoip': _json(IpInfo.fromIpSbJson),
   'https://ipinfo.io/json': _json(IpInfo.fromIpInfoIoJson),
   'https://ipwho.is': _json(IpInfo.fromIpWhoIsJson),
   'https://get.geojs.io/v1/ip/geo.json': _json(IpInfo.fromGeoJsJson),
-  'https://api.country.is': _json(IpInfo.fromCountryIsJson),
   'https://api.ipquery.io/?format=json': _json(IpInfo.fromIpQueryJson),
   'https://ident.me/json': _json(IpInfo.fromIdentMeJson),
+  'https://www.cloudflare.com/cdn-cgi/trace': IpInfo.fromCloudflareTrace,
+  'https://api.country.is': _json(IpInfo.fromCountryIsJson),
 };
+
+const countryOnlyIpInfoUrls = [
+  'https://www.cloudflare.com/cdn-cgi/trace',
+  'https://api.country.is',
+];
+
+List<String> get cityIpInfoUrls => [
+  for (final url in ipInfoSources.keys)
+    if (!countryOnlyIpInfoUrls.contains(url)) url,
+];
 
 /// Raw so the route stamp survives; [parseOutboundIp] reads the address.
 Future<OutboundIpResult> lookupOutboundIp(
   CoreController core,
   String proxyName, {
   Duration timeout = outboundIpTimeoutDuration,
+  List<String>? urls,
 }) {
   return core.api.probeOutboundIp(
     OutboundIpParams(
       proxyName: proxyName,
-      urls: ipInfoSources.keys.toList(),
+      urls: urls ?? ipInfoSources.keys.toList(),
       timeout: timeout.inMilliseconds,
     ),
+  );
+}
+
+class LocatedOutboundIp {
+  const LocatedOutboundIp(this.result, this.info);
+
+  final OutboundIpResult result;
+  final IpInfo? info;
+}
+
+Future<LocatedOutboundIp> locateOutboundIp(
+  CoreController core,
+  String proxyName, {
+  Duration timeout = outboundIpTimeoutDuration,
+}) async {
+  final placed = await _locate(core, proxyName, cityIpInfoUrls, timeout);
+  if (placed.info?.city != null) {
+    return placed;
+  }
+  if (placed.info != null) {
+    final detail = await _locate(core, proxyName, cityIpInfoUrls, timeout);
+    return LocatedOutboundIp(
+      placed.result,
+      _withPlace(placed.info!, detail.info),
+    );
+  }
+  final fallback = await _locate(
+    core,
+    proxyName,
+    countryOnlyIpInfoUrls,
+    timeout,
+  );
+  if (fallback.info == null || fallback.info!.city != null) {
+    return fallback;
+  }
+  final detail = await _locate(core, proxyName, cityIpInfoUrls, timeout);
+  return LocatedOutboundIp(
+    fallback.result,
+    _withPlace(fallback.info!, detail.info),
+  );
+}
+
+Future<LocatedOutboundIp> _locate(
+  CoreController core,
+  String proxyName,
+  List<String> urls,
+  Duration timeout,
+) async {
+  final result = await lookupOutboundIp(
+    core,
+    proxyName,
+    timeout: timeout,
+    urls: urls,
+  );
+  return LocatedOutboundIp(result, parseOutboundIp(result));
+}
+
+IpInfo _withPlace(IpInfo base, IpInfo? place) {
+  if (place == null || place.ip != base.ip) {
+    return base;
+  }
+  return base.copyWith(
+    city: place.city ?? base.city,
+    region: place.region ?? base.region,
+    latitude: place.latitude ?? base.latitude,
+    longitude: place.longitude ?? base.longitude,
   );
 }
 

@@ -266,6 +266,25 @@ void main() {
     const api = 'api.github.com/repos/$repository/releases';
     const feed = 'github.com/$repository/releases.atom';
 
+    test(
+      'stable reads the newest 2.0 release and ignores GitHub latest',
+      () async {
+        final request = requestAnswering({
+          '$api/latest': () => json({'tag_name': 'v0.9.31_73e8f2'}),
+          api: () => json([
+            listed('v0.9.31_73e8f2', body: 'production'),
+            listed('v2.0.2_abcdef', body: 'concord'),
+            listed('v2.0.1_123456', body: 'older'),
+          ]),
+        });
+
+        final release = await request.newestRelease(UpdateChannel.stable);
+
+        expect(release['tag_name'], 'v2.0.2_abcdef');
+        expect(release['body'], 'concord');
+      },
+    );
+
     test('stable reads the newest rs release from the list', () async {
       final request = requestAnswering({
         '$api/latest': () => json({'tag_name': 'v1.2.0'}),

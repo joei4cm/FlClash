@@ -209,6 +209,50 @@ void main() {
       expect(ipInfo, const IpInfo(ip: '198.51.100.4', countryCode: 'DE'));
     });
 
+    test('asks city sources before a country-only fallback', () async {
+      final asks = <List<String>>[];
+      stubOutboundIp(mocks.api, (ask) async {
+        asks.add(ask.urls);
+        if (asks.length == 1) {
+          return outboundIpOf(error: 'timeout');
+        }
+        return outboundIpOf(
+          url: 'https://www.cloudflare.com/cdn-cgi/trace',
+          body: 'ip=203.0.113.7\nloc=US\n',
+        );
+      });
+
+      final located = await locateOutboundIp(controller, 'HK-01');
+
+      expect(asks, [cityIpInfoUrls, countryOnlyIpInfoUrls, cityIpInfoUrls]);
+      expect(located.info, const IpInfo(ip: '203.0.113.7', countryCode: 'US'));
+    });
+
+    test('fills the city in when the first answer only has a country', () async {
+      var asks = 0;
+      stubOutboundIp(mocks.api, (ask) async {
+        asks++;
+        if (asks == 1) {
+          return outboundIpOf(
+            url: 'https://www.cloudflare.com/cdn-cgi/trace',
+            body: 'ip=203.0.113.7\nloc=US\n',
+          );
+        }
+        expect(ask.urls, cityIpInfoUrls);
+        return outboundIpOf(
+          url: 'https://get.geojs.io/v1/ip/geo.json',
+          body:
+              '{"ip":"203.0.113.7","country_code":"US","city":"Ashburn","region":"Virginia"}',
+        );
+      });
+
+      final located = await locateOutboundIp(controller, 'HK-01');
+
+      expect(asks, 2);
+      expect(located.info?.city, 'Ashburn');
+      expect(located.info?.ip, '203.0.113.7');
+    });
+
     test('gives up on an error, an empty body or an unparseable one', () async {
       final answers = <OutboundIp>[
         outboundIpOf(error: 'timeout'),

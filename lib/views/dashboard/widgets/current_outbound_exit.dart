@@ -151,7 +151,12 @@ class OutboundExitRow extends StatelessWidget {
                   ),
                 )
               else
-                _IpChips(quality: quality, loading: loading, large: large),
+                _IpChips(
+                  quality: quality,
+                  loading: loading,
+                  large: large,
+                  place: _placeOf(info),
+                ),
             ],
           ),
         ),
@@ -177,20 +182,35 @@ class _IpText extends ConsumerWidget {
 
 double _chipHeight(bool large) => large ? 28 : 24;
 
+String? _placeOf(IpInfo? info) {
+  final city = info?.city?.trim();
+  if (city != null && city.isNotEmpty) {
+    return city;
+  }
+  final region = info?.region?.trim();
+  if (region != null && region.isNotEmpty) {
+    return region;
+  }
+  return null;
+}
+
 class _IpChips extends StatelessWidget {
   const _IpChips({
     required this.quality,
     required this.loading,
     required this.large,
+    required this.place,
   });
 
   final IpQuality? quality;
   final bool loading;
   final bool large;
+  final String? place;
 
   @override
   Widget build(BuildContext context) {
     final height = _chipHeight(large);
+    final place = this.place;
     return SizedBox(
       height: height,
       child: FittedBox(
@@ -198,30 +218,39 @@ class _IpChips extends StatelessWidget {
         alignment: AlignmentDirectional.centerStart,
         child: Row(
           spacing: 6,
-          children: switch (quality) {
-            final quality? => [
-              Semantics(
-                label: quality.type.label(context),
-                excludeSemantics: true,
-                child: DashboardChip(
-                  label: quality.type.shortLabel(context),
+          children: [
+            ...switch (quality) {
+              final quality? => [
+                Semantics(
+                  label: quality.type.label(context),
+                  excludeSemantics: true,
+                  child: DashboardChip(
+                    label: quality.type.shortLabel(context),
+                    large: large,
+                  ),
+                ),
+                if (quality.level case final level?)
+                  _QualityChip(level: level, large: large),
+              ],
+              null when loading => [
+                for (var i = 0; i < 2; i++)
+                  SkeletonPill(width: 48, height: height),
+              ],
+              null => [
+                DashboardChip(
+                  label: context.appLocalizations.ipTypeUnknown,
                   large: large,
                 ),
+              ],
+            },
+            if (place != null)
+              Text(
+                place,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: DashboardText.label(context),
               ),
-              if (quality.level case final level?)
-                _QualityChip(level: level, large: large),
-            ],
-            null when loading => [
-              for (var i = 0; i < 2; i++)
-                SkeletonPill(width: 48, height: height),
-            ],
-            null => [
-              DashboardChip(
-                label: context.appLocalizations.ipTypeUnknown,
-                large: large,
-              ),
-            ],
-          },
+          ],
         ),
       ),
     );
