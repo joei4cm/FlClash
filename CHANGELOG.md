@@ -1,5 +1,11 @@
 # Changelog
 
+## v2.0.2 (2027-01-01)
+
+**Bug Fixes**
+
+- **ui** Keep strategy tip and geo capture values visible (846b772)
+
 ## v2.0.1 (2026-12-31)
 
 **Features**
