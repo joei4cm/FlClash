@@ -4939,6 +4939,9 @@ class AppLocalizationsJa extends AppLocalizations {
   String get geoIdentityCaptureModeBoth => 'システムプロキシ + TUN';
 
   @override
+  String get geoIdentityCaptureModeBothValue => 'プロキシ + TUN';
+
+  @override
   String get geoIdentityUsAcceptLanguage => '米国 Accept-Language で探査';
 
   @override

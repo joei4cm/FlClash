@@ -410,7 +410,10 @@ class _StrategyLanesViewState extends ConsumerState<StrategyLanesView> {
     return PrismListView(
       itemCount: items.length,
       itemBuilder: (_, index) => items[index],
-      padding: const EdgeInsets.only(bottom: 20),
+      padding: context.listInsets.page(
+        top: context.contentTopPadding,
+        bottom: 20 + context.bottomInset,
+      ),
     );
   }
 }

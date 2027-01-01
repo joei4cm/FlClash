@@ -1522,6 +1522,7 @@
   "geoIdentityCaptureModeTun": "仅虚拟网卡（TUN）",
   "geoIdentityCaptureModeSystemProxy": "仅系统代理",
   "geoIdentityCaptureModeBoth": "系统代理 + 虚拟网卡",
+  "geoIdentityCaptureModeBothValue": "代理 + 虚拟网卡",
   "geoIdentityUsAcceptLanguage": "用美区 Accept-Language 探测",
   "geoIdentityNeedStart": "请先启动 FlClash，再验证网络环境。",
   "geoIdentityCheckFailed": "网络检测失败",

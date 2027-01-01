@@ -589,6 +589,27 @@ class _GeoIdentityViewState extends ConsumerState<GeoIdentityView> {
     };
   }
 
+  String _captureModeValue(AppLocalizations l10n, GeoIdentityCaptureMode mode) {
+    return switch (mode) {
+      GeoIdentityCaptureMode.auto => l10n.auto,
+      GeoIdentityCaptureMode.tun => l10n.tun,
+      GeoIdentityCaptureMode.systemProxy => l10n.systemProxy,
+      GeoIdentityCaptureMode.both => l10n.geoIdentityCaptureModeBothValue,
+    };
+  }
+
+  String _captureModeMenuLabel(
+    AppLocalizations l10n,
+    GeoIdentityCaptureMode mode,
+  ) {
+    return switch (mode) {
+      GeoIdentityCaptureMode.auto => l10n.auto,
+      GeoIdentityCaptureMode.tun ||
+      GeoIdentityCaptureMode.systemProxy ||
+      GeoIdentityCaptureMode.both => _captureModeLabel(l10n, mode),
+    };
+  }
+
   @override
   Widget build(BuildContext context) {
     final l10n = context.appLocalizations;
@@ -629,7 +650,8 @@ class _GeoIdentityViewState extends ConsumerState<GeoIdentityView> {
             value: ref.watch(
               geoIdentitySettingProvider.select((s) => s.captureMode),
             ),
-            textBuilder: (mode) => _captureModeLabel(l10n, mode),
+            textBuilder: (mode) => _captureModeMenuLabel(l10n, mode),
+            valueBuilder: (mode) => _captureModeValue(l10n, mode),
             onChanged: (mode) {
               if (_busy) {
                 return;

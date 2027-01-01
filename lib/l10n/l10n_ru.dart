@@ -5184,6 +5184,9 @@ class AppLocalizationsRu extends AppLocalizations {
   String get geoIdentityCaptureModeBoth => 'Системный прокси + TUN';
 
   @override
+  String get geoIdentityCaptureModeBothValue => 'Прокси + TUN';
+
+  @override
   String get geoIdentityUsAcceptLanguage => 'Проверять с US Accept-Language';
 
   @override

@@ -5028,6 +5028,9 @@ class AppLocalizationsKo extends AppLocalizations {
   String get geoIdentityCaptureModeBoth => 'System proxy + TUN';
 
   @override
+  String get geoIdentityCaptureModeBothValue => '프록시 + TUN';
+
+  @override
   String get geoIdentityUsAcceptLanguage => 'Probe with US Accept-Language';
 
   @override

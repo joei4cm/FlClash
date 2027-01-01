@@ -1522,6 +1522,7 @@
   "geoIdentityCaptureModeTun": "TUN / 仮想 NIC のみ",
   "geoIdentityCaptureModeSystemProxy": "システムプロキシのみ",
   "geoIdentityCaptureModeBoth": "システムプロキシ + TUN",
+  "geoIdentityCaptureModeBothValue": "プロキシ + TUN",
   "geoIdentityUsAcceptLanguage": "米国 Accept-Language で探査",
   "geoIdentityNeedStart": "ネットワーク環境を検証する前に FlClash を開始してください。",
   "geoIdentityCheckFailed": "ネットワークチェックに失敗",

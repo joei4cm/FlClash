@@ -9036,6 +9036,12 @@ abstract class AppLocalizations {
   /// **'System proxy + TUN'**
   String get geoIdentityCaptureModeBoth;
 
+  /// No description provided for @geoIdentityCaptureModeBothValue.
+  ///
+  /// In en, this message translates to:
+  /// **'Proxy + TUN'**
+  String get geoIdentityCaptureModeBothValue;
+
   /// No description provided for @geoIdentityUsAcceptLanguage.
   ///
   /// In en, this message translates to:

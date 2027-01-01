@@ -50,12 +50,14 @@ final class _OptionsAction<T> extends _ListItemAction {
   final List<T> options;
   final T value;
   final String Function(T value) textBuilder;
+  final String Function(T value)? valueBuilder;
   final ValueChanged<T> onChanged;
   final Set<T> sectionStarts;
 
   const _OptionsAction({
     required this.options,
     required this.textBuilder,
+    this.valueBuilder,
     required this.value,
     required this.onChanged,
     required this.sectionStarts,
@@ -148,6 +150,7 @@ class ListItem<T> extends StatelessWidget {
     required List<T> options,
     required T value,
     required String Function(T value) textBuilder,
+    String Function(T value)? valueBuilder,
     required ValueChanged<T> onChanged,
     Set<T> sectionStarts = const {},
     this.horizontalTitleGap,
@@ -158,6 +161,7 @@ class ListItem<T> extends StatelessWidget {
          options: options,
          value: value,
          textBuilder: textBuilder,
+         valueBuilder: valueBuilder,
          onChanged: onChanged,
          sectionStarts: sectionStarts,
        ),
@@ -305,6 +309,45 @@ class ListItem<T> extends StatelessWidget {
     input.onChanged(value);
   }
 
+  Widget _buildOptions(
+    BuildContext context,
+    ItemPosition? position,
+    _OptionsAction<T> options,
+  ) {
+    PopupOpen? openMenu;
+    return _buildRow(
+      context,
+      position: position,
+      // As an iOS pop-up row does, a tap anywhere on the row opens the
+      // menu out of its value.
+      onTap: () => openMenu?.call(),
+      trailingInset: _OptionsValueButton.endInset,
+      trailing: PopupAnchor(
+        targetBuilder: (open) {
+          openMenu = open;
+          final valueLabel = options.valueBuilder ?? options.textBuilder;
+          return _OptionsValueButton(
+            label: valueLabel(options.value),
+            onPressed: open,
+          );
+        },
+        popupBuilder: (_) => PopupMenu(
+          items: [
+            for (final option in options.options)
+              PopupMenuItem(
+                label: options.textBuilder(option),
+                checked: option == options.value,
+                section: options.sectionStarts.contains(option)
+                    ? const PopupMenuSection()
+                    : null,
+                onPressed: () => options.onChanged(option),
+              ),
+          ],
+        ),
+      ),
+    );
+  }
+
   Widget get _pageTrailing =>
       trailing ?? const GlyphIcon(Glyphs.chevronForward);
 
@@ -378,38 +421,7 @@ class ListItem<T> extends StatelessWidget {
           },
         );
       case final _OptionsAction options:
-        final optionsDelegate = options as _OptionsAction<T>;
-        PopupOpen? openMenu;
-        return _buildRow(
-          context,
-          position: position,
-          // As an iOS pop-up row does, a tap anywhere on the row opens the
-          // menu out of its value.
-          onTap: () => openMenu?.call(),
-          trailingInset: _OptionsValueButton.endInset,
-          trailing: PopupAnchor(
-            targetBuilder: (open) {
-              openMenu = open;
-              return _OptionsValueButton(
-                label: optionsDelegate.textBuilder(optionsDelegate.value),
-                onPressed: open,
-              );
-            },
-            popupBuilder: (_) => PopupMenu(
-              items: [
-                for (final option in optionsDelegate.options)
-                  PopupMenuItem(
-                    label: optionsDelegate.textBuilder(option),
-                    checked: option == optionsDelegate.value,
-                    section: optionsDelegate.sectionStarts.contains(option)
-                        ? const PopupMenuSection()
-                        : null,
-                    onPressed: () => optionsDelegate.onChanged(option),
-                  ),
-              ],
-            ),
-          ),
-        );
+        return _buildOptions(context, position, options as _OptionsAction<T>);
       case final _InputAction inputDelegate:
         return _buildRow(
           context,
