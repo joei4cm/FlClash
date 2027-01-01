@@ -364,8 +364,7 @@ extension MitmModuleDetailsExt on MitmModuleDetails {
     for (final line in lists[list] ?? const <MitmModuleLine>[])
       if (line.view case MitmHostsView(:final entries))
         for (final entry in entries)
-          if (!entry.exclude && entry.reason == null)
-            entry.port == null ? entry.host : '${entry.host}:${entry.port}',
+          if (!entry.exclude && entry.reason == null) mitmHostText(entry),
   ];
 
   List<MitmHostRow> get hostRows => _hostRows[lists] ??= [
