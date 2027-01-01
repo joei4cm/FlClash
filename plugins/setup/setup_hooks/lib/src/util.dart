@@ -108,20 +108,17 @@ Future<void> runCommandStream(
     includeParentEnvironment: true,
     runInShell: Platform.isWindows,
   );
-  final output = process.stdout
-      .transform(utf8.decoder)
-      .transform(const LineSplitter())
-      .forEach((line) {
-        if (line.isNotEmpty) _log.info(line);
-      });
-  final errors = process.stderr
-      .transform(utf8.decoder)
-      .transform(const LineSplitter())
-      .forEach((line) {
-        if (line.isNotEmpty) _log.warning(line);
-      });
+  process.stdout.transform(utf8.decoder).transform(const LineSplitter()).listen(
+    (line) {
+      if (line.isNotEmpty) _log.info(line);
+    },
+  );
+  process.stderr.transform(utf8.decoder).transform(const LineSplitter()).listen(
+    (line) {
+      if (line.isNotEmpty) _log.warning(line);
+    },
+  );
   final exitCode = await process.exitCode;
-  await Future.wait([output, errors]);
   if (exitCode != 0) {
     throw CommandFailedException(
       executable: executable,

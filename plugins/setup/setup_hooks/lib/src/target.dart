@@ -1,7 +1,6 @@
 import 'package:code_assets/code_assets.dart';
 
 import 'error.dart';
-import 'ohos.dart';
 
 class Target {
   const Target(this.os, this.architecture);
@@ -23,15 +22,10 @@ class Target {
   String toString() => '$os/$architecture';
 }
 
-String rustTargetTriple(CodeConfig code) => ohosSdk(code) != null
-    ? ohosTriple
-    : rustTriple(
-        code.targetOS,
-        code.targetArchitecture,
-        iosSdk: code.targetOS == OS.iOS ? code.iOS.targetSdk : null,
-      );
+String rustTargetTriple(CodeConfig code) =>
+    rustTriple(code.targetOS, code.targetArchitecture);
 
-String rustTriple(OS os, Architecture architecture, {IOSSdk? iosSdk}) {
+String rustTriple(OS os, Architecture architecture) {
   final arch = switch (architecture) {
     Architecture.arm64 => 'aarch64',
     Architecture.x64 => 'x86_64',
@@ -42,10 +36,6 @@ String rustTriple(OS os, Architecture architecture, {IOSSdk? iosSdk}) {
     OS.android when arch == 'armv7' => 'armv7-linux-androideabi',
     OS.android => '$arch-linux-android',
     OS.macOS => '$arch-apple-darwin',
-    OS.iOS when arch == 'aarch64' =>
-      iosSdk == IOSSdk.iPhoneSimulator
-          ? 'aarch64-apple-ios-sim'
-          : 'aarch64-apple-ios',
     OS.linux => '$arch-unknown-linux-gnu',
     OS.windows => '$arch-pc-windows-msvc',
     final other => throw BuildException('No Rust target for $other'),
