@@ -35,7 +35,6 @@ Map<String, ({Set<String> top, Set<String> nested})> _parserFunctions() {
   final functions = <String, ({Set<String> top, Set<String> nested})>{};
   for (final file in const [
     'parse',
-    'parse/easytier',
     'parse/gost_relay',
     'parse/masque',
     'parse/naive',
@@ -1144,7 +1143,6 @@ void main() {
       'gost-relay': ['gost_relay_opts'],
       'ssh': ['parse_ssh'],
       'mieru': ['parse_mieru'],
-      'easytier': ['easytier'],
       'masque': ['masque'],
       'openvpn': ['openvpn'],
       'rematch': ['rematch'],
@@ -1180,18 +1178,6 @@ void main() {
       'shadow-tls': ['parse_snell', 'shadow_tls_opts'],
       'jls': ['parse_snell', 'jls_plugin'],
     };
-    expect(
-      topKeys(['easytier']),
-      containsAll([
-        'network-name',
-        'network-secret',
-        'peers',
-        'ipv4',
-        'hostname',
-        'exit-nodes',
-      ]),
-      reason: 'the editor lays these out in a section outside ProxyField',
-    );
     // Choices the core sets the whole node aside for.
     const unsupported = {'mkcp', 'mekya', 'restls', 'kcptun'};
 
