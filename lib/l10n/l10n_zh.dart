@@ -4887,6 +4887,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get geoIdentityCaptureModeBoth => '系统代理 + 虚拟网卡';
 
   @override
+  String get geoIdentityCaptureModeBothValue => '代理 + 虚拟网卡';
+
+  @override
   String get geoIdentityUsAcceptLanguage => '用美区 Accept-Language 探测';
 
   @override

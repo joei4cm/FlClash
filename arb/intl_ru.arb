@@ -1522,6 +1522,7 @@
   "geoIdentityCaptureModeTun": "Только TUN / виртуальный NIC",
   "geoIdentityCaptureModeSystemProxy": "Только системный прокси",
   "geoIdentityCaptureModeBoth": "Системный прокси + TUN",
+  "geoIdentityCaptureModeBothValue": "Прокси + TUN",
   "geoIdentityUsAcceptLanguage": "Проверять с US Accept-Language",
   "geoIdentityNeedStart": "Запустите FlClash перед проверкой сетевой среды.",
   "geoIdentityCheckFailed": "Сетевая проверка не удалась",

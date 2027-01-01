@@ -1733,6 +1733,7 @@
   "geoIdentityCaptureModeTun": "TUN / virtual NIC only",
   "geoIdentityCaptureModeSystemProxy": "System proxy only",
   "geoIdentityCaptureModeBoth": "System proxy + TUN",
+  "geoIdentityCaptureModeBothValue": "Proxy + TUN",
   "geoIdentityUsAcceptLanguage": "Probe with US Accept-Language",
   "geoIdentityNeedStart": "Start FlClash before verifying the network environment.",
   "geoIdentityCheckFailed": "Network check failed",

@@ -5231,6 +5231,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String get geoIdentityCaptureModeBoth => 'System proxy + TUN';
 
   @override
+  String get geoIdentityCaptureModeBothValue => 'Proxy + TUN';
+
+  @override
   String get geoIdentityUsAcceptLanguage => 'Probe with US Accept-Language';
 
   @override
