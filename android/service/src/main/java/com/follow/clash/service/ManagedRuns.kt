@@ -18,7 +18,7 @@ interface Tunnel {
 
     fun discard()
 
-    fun detach(): Boolean
+    fun detach()
 }
 
 /** [end] invalidates the run at once, never waiting for a start in flight, and releases only what it took. */
@@ -32,18 +32,16 @@ class ManagedRuns(private val resources: RunResources) {
     private val current = AtomicReference<Run?>()
     private var opened: Run? = null
 
-    fun start(id: RunId, options: VpnOptions, paused: Boolean, admitted: () -> Boolean) {
+    fun start(id: RunId, options: VpnOptions, admitted: () -> Boolean) {
         val run = Run(id)
         try {
             synchronized(lock) {
-                val last = opened
-                current.set(run)
-                check(last == null || detach(last)) { STILL_UP }
+                opened?.let(::release)
                 opened = run
-                if (last?.modules == true) last.modules = false else resources.startModules()
+                current.set(run)
+                resources.startModules()
                 run.modules = true
             }
-            if (paused) return
             val tunnel = resources.openTunnel(options) ?: return
             synchronized(lock) {
                 // Taken before the Core has it: a Core that fails to take the descriptor still
@@ -62,37 +60,28 @@ class ManagedRuns(private val resources: RunResources) {
         }
     }
 
+    fun holds(id: RunId): Boolean = current.get()?.id == id
+
     fun end(): RunId? {
         val run = current.getAndSet(null) ?: return null
         synchronized(lock) { release(run) }
         return run.id
     }
 
-    /** An [end] that fails while the Core has the tunnel still. The next one tries again. */
-    fun stop() {
-        val run = current.getAndSet(null) ?: return
-        check(synchronized(lock) { release(run) }) { STILL_UP }
-    }
-
-    private fun release(run: Run): Boolean {
+    private fun release(run: Run) {
+        if (opened === run) {
+            opened = null
+        }
         try {
             if (run.modules) {
                 run.modules = false
                 resources.stopModules()
             }
         } finally {
-            if (detach(run) && opened === run) opened = null
-            opened?.takeIf { it.tunnel != null }?.let { current.compareAndSet(null, it) }
+            run.tunnel?.let { tunnel ->
+                run.tunnel = null
+                tunnel.detach()
+            }
         }
-        return run.tunnel == null
-    }
-
-    private fun detach(run: Run): Boolean {
-        if (run.tunnel?.detach() != false) run.tunnel = null
-        return run.tunnel == null
-    }
-
-    private companion object {
-        const val STILL_UP = "The Core still has the tunnel"
     }
 }
