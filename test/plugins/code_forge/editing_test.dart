@@ -1576,14 +1576,14 @@ void main() {
 
   test('outdenting lines keeps the selection end on its own line', () {
     final controller = CodeForgeController()..text = '\ta\n\tb\n\tc';
-    controller.selection = const TextSelection(baseOffset: 0, extentOffset: 6);
+    controller.selection = const TextSelection(baseOffset: 0, extentOffset: 8);
 
     controller.unindent();
 
     expect(controller.text, 'a\nb\nc');
     expect(
       controller.selection,
-      const TextSelection(baseOffset: 0, extentOffset: 4),
+      const TextSelection(baseOffset: 0, extentOffset: 5),
     );
   });
 

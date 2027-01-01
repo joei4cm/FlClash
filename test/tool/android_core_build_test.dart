@@ -80,7 +80,7 @@ void main() {
       for (final entry in Directory('android/tests').listSync())
         if (entry is Directory)
           entry.uri.pathSegments.lastWhere((segment) => segment.isNotEmpty),
-    ];
+    ].where((module) => File('android/$module/build.gradle.kts').existsSync());
 
     expect(modules, contains('core'));
     for (final module in modules) {

@@ -177,7 +177,8 @@ extension _RendererCaret on _CodeFieldRenderer {
     final screenX = _screenX(offset, anchorX);
     final screenY = _screenY(
       offset,
-      _lineTop(anchorLine) + _rowTopForBox(anchorBox),
+      _lineTop(anchorLine) +
+          (anchorBox == null ? 0.0 : _rowTopForBox(anchorBox)),
     );
     if (screenY + _lineHeight < offset.dy ||
         screenY > offset.dy + viewportHeight) {

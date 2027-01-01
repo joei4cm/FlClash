@@ -42,12 +42,34 @@ void main() {
       contains('android:dataExtractionRules="@xml/data_extraction_rules"'),
     );
 
-    expect(
-      excluded(read('res/xml/backup_rules.xml'), 'full-backup-content'),
-      files,
+    final backup = excluded(
+      read('res/xml/backup_rules.xml'),
+      'full-backup-content',
     );
     final extraction = read('res/xml/data_extraction_rules.xml');
-    expect(excluded(extraction, 'cloud-backup'), files);
-    expect(excluded(extraction, 'device-transfer'), files);
+    final cloud = excluded(extraction, 'cloud-backup');
+    final transfer = excluded(extraction, 'device-transfer');
+    expect(backup, containsAll(files));
+    expect(cloud, containsAll(files));
+    expect(transfer, containsAll(files));
   });
+
+  test(
+    'private keys and the smart-group cache stay out of Android backups',
+    () {
+      const private = {
+        'mitm/ca.key',
+        'mitm/ca.crt',
+        'tailscale',
+        'smart.cache',
+      };
+      expect(
+        excluded(read('res/xml/backup_rules.xml'), 'full-backup-content'),
+        containsAll(private),
+      );
+      final extraction = read('res/xml/data_extraction_rules.xml');
+      expect(excluded(extraction, 'cloud-backup'), containsAll(private));
+      expect(excluded(extraction, 'device-transfer'), containsAll(private));
+    },
+  );
 }

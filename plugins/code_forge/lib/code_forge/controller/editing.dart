@@ -253,8 +253,8 @@ extension CodeForgeControllerEditing on CodeForgeController {
       final lines = getLinesRange(first, last + 1);
       final newSelection = _withEnds(
         selection,
-        selection.start + CodeForgeController.tabSize,
-        selection.end + CodeForgeController.tabSize * lines.length,
+        selection.start + tabSize,
+        selection.end + tabSize * lines.length,
       );
 
       replaceRange(
@@ -303,7 +303,7 @@ extension CodeForgeControllerEditing on CodeForgeController {
   }
 
   int _outdentWidth(String line) => line.startsWith(tabSpace)
-      ? CodeForgeController.tabSize
+      ? tabSize
       : RegExp(r'^ +').stringMatch(line)?.length ?? 0;
 
   TextSelection _withEnds(TextSelection selection, int start, int end) =>

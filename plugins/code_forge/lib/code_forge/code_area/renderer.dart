@@ -560,7 +560,7 @@ class _CodeFieldRenderer extends RenderBox implements MouseTrackerAnnotation {
       );
     }
 
-    _drawImeComposition(canvas, offset, hasActiveFolds);
+    _drawImeComposition(canvas, offset);
 
     if (!_readOnly &&
         focusNode.hasFocus &&

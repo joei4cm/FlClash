@@ -16,7 +16,7 @@ void main() {
     controller
       ..selection = firstLine
       ..indent();
-    expect(controller.text, '  a\nb\nc');
+    expect(controller.text, '\ta\nb\nc');
     controller.unindent();
     expect(controller.text, 'a\nb\nc');
 
