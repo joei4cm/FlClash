@@ -1,5 +1,60 @@
 # Changelog
 
+## v2.0.3 (2027-01-02)
+
+**Features**
+
+- **dashboard** Show the exit IP city beside its type and quality (a5602c4)
+- **host** The Windows portable version shows when it copies existing data (963b2be)
+- **dashboard** Show the real exit IP while the VPN is off (deed6c1)
+- **host** Rules now see rule set downloads as FlClash's own (4b27622)
+- **host** Keep url-test results when the app is opened after a tile start (476fd0f)
+- **mcp** Other devices reach MCP only with Allow LAN access on (c183ff4)
+- **icon** Redrawn Android splash screen and launcher icon, with launcher shortcuts in the app's coral (543c9e1)
+- **dashboard** The exit flag turns over on a sphere when the exit country changes (28f7d99)
+- **dashboard** The exit flag on the dashboard fades through to the new country's flag (b6d444e)
+- **icon** A whiter app icon background (2b71ac8)
+
+**Bug Fixes**
+
+- **host** A subscription saved just as all of them start to update is no longer overwritten by the download (d3055d0)
+- **mitm** The warning about unverified hosts writes IPv6 addresses with a port correctly (80399b0)
+- **dynamic_color** Fix a wrong or random accent color on Windows and some Linux themes (d693658)
+- **editor** Regex search in the editor treats an emoji as one character, and line commands leave the next line alone (c8032e6)
+- **editor** On long lines the editor keeps its menu and the text being composed in sight (cab9db2)
+- **host** Keep a pinned node when clearing it fails (5686868)
+- **ui** Fix dark lines between list rows at fractional display scales (25d8716)
+- **app** A full disk or an interrupted upgrade no longer duplicates profiles or offers to clear the data (b149cdd)
+- **host** HTTPS decryption modules keep their exit when its proxy group is renamed (90b15c8)
+- **dns** DNS servers keep following a proxy that is renamed or whose name has spaces, other scripts or an escaped & (e1d7f83)
+- **host** Updating an HTTPS decryption module by hand also updates its scripts (a50ccb7)
+- **host** Clearing the DNS nameservers is no longer ignored (c56ff7b)
+- **host** The copied proxy command works in PowerShell (e1b394e)
+- **host** Failures while the app is not open are told in your language (29a95df)
+- **android** Android system backups leave out the HTTPS decryption certificate and the Tailscale node; sign in to Tailscale again on a new phone (1734fad)
+- **host** TUN turns on again after the core restarted without the helper (77d5d0e)
+- **host** An update that downloads nothing no longer replaces a rule set or a script (0dc2392)
+- **host** A system proxy left on by a crash or a shutdown is turned off when the app starts (desktop) (240c204)
+- **proxy** Windows: an address range such as 100.64.0.0/10 in the bypass domains works and no longer keeps the system proxy from being set (d9958df)
+- **host** Fix a click in an open tray menu doing another item after the menu changed (f9b01aa)
+- **host** A login item you removed in the system stays removed, and auto launch is hidden on macOS 12 (92f718d)
+- **host** Sites open again when fake-ip uses a private address range (ff1b661)
+- **editor** Recognize TUN MAC address filters as supported in the profile editor (f4bb794)
+- **build** Fix a crash, which also stopped the VPN, after the system switched between light and dark while the app was in the background (998d17f)
+- **theme** Removed the red theme preset that looked the same as the default color; anyone who had picked it moves to the default (f792b5b)
+- **macos** The app icon glyph no longer has a hard white rim, and the macOS dark icon style matches the light one (5adb764)
+- **macos** On macOS, the app icon has a dark background in the dark icon style (7039a77)
+- **linux** The app icon shows in the KDE Plasma overview on Wayland (2ca04d7)
+- **android** Keep connections open when the Android network stays the same (80e484e)
+- **helper** Fix LAN devices unable to reach the proxy port on Windows with the Helper service installed (39dd23c)
+- **network** Fixed all connections dropping every 30 seconds on Windows with Teredo enabled (9def2ad)
+- **dashboard** Simplify the dashboard traffic usage card on mobile and desktop (eaa2443)
+
+**Performance**
+
+- **android** The notification updates the network speed every 3 seconds, to save power (6b3e4ce)
+- **host** The app wakes the computer less while its window is closed (ef44da8)
+
 ## v2.0.2 (2027-01-01)
 
 **Bug Fixes**
