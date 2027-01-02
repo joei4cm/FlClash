@@ -80,6 +80,11 @@ jobs:
         run: |
           yq -i '.hooks.user_defines.setup.build_assets = false' pubspec.yaml
 
+      # The fork has no v0.9.3 tag, and verify bounds the pending notes with it.
+      - name: Fetch the v0.9.3 tag
+        if: github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/')
+        run: git fetch --no-tags https://github.com/chen08209/FlClash.git refs/tags/v0.9.3:refs/tags/v0.9.3
+
       - name: Verify changelog
         if: github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/')
         run: dart run tool/changelog.dart verify
